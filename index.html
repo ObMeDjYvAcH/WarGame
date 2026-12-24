@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Танковий бій 2×2</title>
-<meta name="claude:search" content="Танкова тактика Другої світової для телефона: навчання, кампанія за США зі своєю ротою, прокачка танків і піхоти, полігон на 5 хвиль. Є мультиплеєр удвох із кодом лобі.">
+<meta name="claude:search" content="Танкова тактика Другої світової для телефона: навчання, кампанія за США зі своєю ротою, прокачка танків і піхоти, полігон на 5 хвиль. Мультиплеєр удвох із кодом лобі: похід на 15 хвиль через п'ять точок, погода змінюється сама.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <style>
@@ -191,6 +191,15 @@ body.idle :is(#top,#menu,#mhint,#feed,#bars,#labels,#capm){display:none}
 #mpHud[hidden]{display:none}#mpHud span{display:flex;align-items:center;gap:5px;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
 #mpHud i{width:9px;height:9px;border-radius:50%;flex:none}#mpHud .gd{background:var(--g)}#mpHud .bd{background:#4a90ff}
 body.mpg #tcard{pointer-events:none;background:transparent;align-items:flex-start;padding-top:120px}
+#mrReady{position:fixed;left:calc(50% + 5px);top:calc(max(10px,env(safe-area-inset-top)) + 122px);z-index:2;min-height:46px;padding:0 14px;font-size:15px;border-radius:14px;background:#4f7a34;color:#f4f8ec;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap}
+#mrReady[aria-pressed=true]{background:#2f3a26;color:#cdf0a6}#mrReady[hidden],#mrpick[hidden],#mrLob[hidden],#mpCont[hidden]{display:none}
+body.mp #frUp{left:calc(50% - 5px);transform:translateX(-100%);top:calc(max(10px,env(safe-area-inset-top)) + 122px);font-size:15px;padding:0 14px}body.mp.front #feed{top:186px}body.mp.front #feed>:nth-child(n+3){display:none}#mpCont{height:auto;min-height:48px;padding:8px 12px;margin-bottom:8px;font-size:15px;line-height:1.25}body.mp #lab{top:auto;left:auto;right:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 92px)}body.mp #labC{min-height:40px;margin:0}body.mp:has(#frtree:not([hidden])) :is(#mpHud,#lab){visibility:hidden}body.mpg #tcard small{display:none}
+#mpCont[aria-pressed=true]{background:#ffd24a;color:#21190c}
+#mrpick{position:fixed;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 122px);z-index:3;width:min(94vw,420px);background:rgba(28,24,16,.94);border-radius:14px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:center}
+#mrpick b{display:block;margin:0 0 8px;font-family:'Russo One',sans-serif;font-weight:400;font-size:16px;color:#ffd24a}
+#mrpick div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#mrpick button{min-height:64px;width:auto;margin:0;padding:4px 2px;font-size:12.5px;line-height:1.1;background:#2c3138;color:#eef0f2;border:1px solid #4b5058;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
+#mrpick img{width:100%;height:auto;display:block}
 body.mp #spd,body.mp #prestart,body.mp #again,body.mp #next{display:none!important}
 
 .b{color:#5aa8ff}
@@ -276,8 +285,10 @@ body.front #feed{top:150px}
 #supG{position:fixed;width:44px;height:44px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 2px 4px #000)}#supG.no{opacity:.4}
 #lab{position:fixed;left:8px;top:calc(max(10px,env(safe-area-inset-top)) + 112px)}
 #labT{min-height:44px;font-size:14px;padding:0 12px;background:rgba(28,24,16,.78);color:var(--ink)}
+#labC{min-height:44px;font-size:14px;padding:0 12px;margin-left:6px;background:rgba(28,24,16,.78);color:var(--ink)}#labC[hidden]{display:none}#labC[aria-pressed=true]{background:var(--acc);color:#21190c}
 #labA{margin-top:6px;display:grid;gap:5px;width:186px;padding:6px;border-radius:12px;background:rgba(28,24,16,.82);max-height:calc(100vh - 330px);overflow-y:auto}
 #labA button{min-height:40px;padding:2px 8px;font-size:13px;background:rgba(255,255,255,.12);color:var(--ink);border-radius:8px}
+#labA .wx{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#labA .wx button{padding:4px 0;line-height:1.25}#labA .wx i{display:block;font-style:normal;font-size:18px}#labA button[aria-pressed=true]{background:var(--acc);color:#21190c}
 #labA button[data-lab=tree]{background:var(--acc);color:#21190c}
 #labA span{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#labA svg{display:block;width:22px;height:22px;margin:auto}#labA span button{padding:0}
 body.labm #feed{top:auto;bottom:240px;left:8px;right:100px}
@@ -420,7 +431,7 @@ body.idle :is(#lab,#sup){display:none}
 <div id="feed"></div>
 <div id="mhint" hidden></div>
 <div id="menu"></div>
-<div id="lab" hidden><button id="labT" aria-expanded="false" aria-controls="labA">⚙ Тест</button><div id="labA" hidden></div></div>
+<div id="lab" hidden><button id="labT" aria-expanded="false" aria-controls="labA">⚙ Тест</button><button id="labC" aria-pressed="false" hidden>🎥 До танка</button><div id="labA" hidden></div></div>
 <div id="sup" hidden>
   <div id="supL" hidden><button id="supI"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M37 2l1.200 3.500 6.800 1.700v1.300l-6.800-.6-.3 2.200 1.600 1v.8L37 11.300l-2.500.6v-.8l1.600-1-.3-2.200-6.800.6V7.200l6.800-1.700z" fill="#e9dfc4" opacity=".75"/><g transform="rotate(28 22 27)"><path d="M14 8l8 5 8-5v8l-4 3h-8l-4-3z" fill="#8e8a74" stroke="#1b1a14" stroke-width="1"/><path d="M16 18h12c3 7 2 16-6 24-8-8-9-17-6-24z" fill="#5b6148" stroke="#1b1a14" stroke-width="1.200"/><path d="M14.800 24.500h14.400" stroke="#f2b33d" stroke-width="3"/><path d="M18.500 28c0 3 .8 6 2.200 8.500" stroke="#8a9170" stroke-width="1.600" fill="none" stroke-linecap="round"/></g><path d="M30 14l2.500-4M36 18l2.500-4" stroke="#fff" stroke-opacity=".6" stroke-width="1.800" stroke-linecap="round"/></svg><b>Авіаудар</b><small id="supT"></small></button></div>
   <button id="supB" aria-expanded="false" aria-controls="supL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zM17 10V3M7 13.500h5M7 16.500h3M20 3a5 5 0 0 1 0 0M13.500 2.500a5 5 0 0 0 0 4M20.500 2.500a5 5 0 0 1 0 4"/><circle cx="16" cy="15" r="1.800"/></svg><span id="supN">Підтримка</span></button>
@@ -441,10 +452,10 @@ body.idle :is(#lab,#sup){display:none}
       <button id="toCo" class="sec" disabled><b>Рота</b><small></small></button>
       <button data-nav="tuts" class="sec" disabled><b>Навчання</b><small></small></button>
       <div class="two">
-        <button data-nav="mpm" class="sec" disabled><b>Мультиплеєр</b><small>Полігон удвох: у кожного свій пристрій</small></button>
+        <button data-nav="mpm" class="sec" disabled><b>Мультиплеєр</b><small>похід удвох: 15 хвиль, 5 точок</small></button>
         <button id="toFront" class="sec" disabled><b>Полігон</b><small id="frsub">тестовий бій: 5 хвиль</small></button>
       </div>
-      <button id="toLab" class="sec" disabled><b>Тест механік</b><small>авіаудар і поломки танків, без хвиль</small></button>
+      <button id="toLab" class="sec" disabled><b>Тест механік</b><small>дощ, туман, ніч, новий вигляд бою</small></button>
     </div>
     <div class="fonb" role="group" aria-label="Звук"><button data-f="all">Звук</button><button data-f="mus">Музика</button><button data-f="nat">Природа</button></div>
   </div>
@@ -464,7 +475,7 @@ body.idle :is(#lab,#sup){display:none}
   <div class="card">
     <h2>Мультиплеєр</h2>
     <div id="mpA">
-      <p>«Полігон» удвох із другом: проти тих самих хвиль німців. У кожного свій танк і свої ★ за знищених ворогів.</p>
+      <p>Похід удвох: п'ять точок і 15 хвиль. У кожного свої танки, чотири бійці та свої ★ за знищених ворогів.</p>
       <label class="mpl" for="mpNick">Твій нік</label>
       <input id="mpNick" maxlength="16" autocomplete="nickname" placeholder="наприклад, Сокіл">
       <div class="modes" style="margin-top:12px">
@@ -478,8 +489,9 @@ body.idle :is(#lab,#sup){display:none}
           <li>Ти тиснеш «Створити лобі» і бачиш код із 4 знаків. Кнопка «Копіювати посилання» дає готове посилання з кодом.</li>
           <li>Друг відкриває це посилання або вводить код і тисне «Увійти».</li>
           <li>Кожен обирає свій танк і тисне «Готово». Коли готові обидва, через 3 секунди починається бій.</li>
-          <li>Твій танк із <b class="g">зеленим</b> колом і прапорцем, друга — із <b class="b">синім</b>. Керуєш лише своїм: торкнись картки танка внизу або самого танка, потім точки на мапі чи ворога.</li>
-          <li>Якщо зв'язок пропав, гра стає на паузу. Друг вийшов — його танк переходить до тебе.</li>
+          <li>Твій танк із <b class="g">зеленим</b> колом і прапорцем, друга — із <b class="b">синім</b>. Керуєш лише своїми танками й бійцями: торкнись картки внизу або самого танка, потім точки на мапі чи ворога. Над твоїми бійцями й бійцями друга кружечки того ж кольору.</li>
+          <li>Після 5-ї хвилі кожен обирає другий танк, після 10-ї третій. Між хвилями тиснеш «Прокачка» або «Готовий».</li>
+          <li>Якщо зв'язок пропав, гра стає на паузу. Друг вийшов — його танки й бійці переходять до того, хто створив лобі. З останньої відкритої точки можна продовжити іншим разом.</li>
         </ol>
       </details>
     </div>
@@ -489,6 +501,7 @@ body.idle :is(#lab,#sup){display:none}
       <p class="snote" id="mpCopyMsg" hidden></p>
       <div id="mpPl"></div>
       <div class="frrow" id="mpNat"><button data-nat="us">США</button><button data-nat="uk">Британія</button></div>
+      <button id="mpCont" class="ghost" aria-pressed="false" hidden></button>
       <div id="mpCls"></div>
       <button id="mpReady">Готово</button>
     </div>
@@ -523,6 +536,8 @@ body.idle :is(#lab,#sup){display:none}
   </div>
 </div>
 <button id="frUp" hidden>★ Прокачка</button>
+<button id="mrReady" hidden>Готовий</button>
+<div id="mrpick" hidden></div>
 <div id="frtree" class="ov" hidden><div class="card"></div></div>
 <div id="frpick" class="ov sub" hidden><div class="card"></div></div>
 <div id="pausem" class="ov" hidden>
@@ -544,6 +559,7 @@ body.idle :is(#lab,#sup){display:none}
     <div class="stats" id="wstats"></div>
     <button id="next" hidden>Наступна місія</button>
     <button id="again">Ще бій</button>
+    <button id="mrLob" hidden>До лобі</button>
     <button id="tomenu" class="ghost">Меню</button>
   </div>
 </div>
@@ -609,19 +625,25 @@ scene.fog = new THREE.Fog(SKY, 110, 230);
 // Туман ще й по боках поля і за його краями. Межі туману — у FOGB (x0, x1, z0, z1): у режимі «Фронт» вони
 // зсуваються, коли відкривається нова частина мапи (масив спільний для всіх матеріалів, тож міняється одразу скрізь)
 const FOGB = new Float32Array([-CFG.fieldW / 2, CFG.fieldW / 2, -CFG.fieldL / 2, CFG.fieldL / 2]);
+const FOGW = new Float32Array(4); // туман, що стелиться землею: сила, час (лише погода в «Тест механік»)
 const FOGT = Array.from(FOGB); // куди туман плавно рухається
 {
   const C = THREE.ShaderChunk;
-  for (const k in THREE.ShaderLib) { const u = THREE.ShaderLib[k].uniforms; if (u && u.fogColor) u.fogBox = { value: FOGB }; }
+  for (const k in THREE.ShaderLib) { const u = THREE.ShaderLib[k].uniforms; if (u && u.fogColor) { u.fogBox = { value: FOGB }; u.fogW = { value: FOGW }; } }
   C.fog_pars_vertex = '#ifdef USE_FOG\nvarying float fogDepth;\nvarying vec3 vFogW;\n#endif';
   C.fog_vertex = '#ifdef USE_FOG\nfogDepth = - mvPosition.z;\nvec4 fw = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nfw = instanceMatrix * fw;\n#endif\nvFogW = (modelMatrix * fw).xyz;\n#endif';
   // у спрайтах нема transformed — туман рахується по центру спрайта
   THREE.ShaderLib.sprite.vertexShader = THREE.ShaderLib.sprite.vertexShader.replace('#include <fog_vertex>', 'vec3 transformed = vec3(0.0);\n#include <fog_vertex>');
-  C.fog_pars_fragment = '#ifdef USE_FOG\nuniform vec3 fogColor;\nvarying float fogDepth;\nvarying vec3 vFogW;\nuniform float fogNear;\nuniform float fogFar;\nuniform vec4 fogBox;\n#endif';
+  C.fog_pars_fragment = '#ifdef USE_FOG\nuniform vec3 fogColor;\nvarying float fogDepth;\nvarying vec3 vFogW;\nuniform float fogNear;\nuniform float fogFar;\nuniform vec4 fogBox;\nuniform vec4 fogW;\n#endif';
   C.fog_fragment = `#ifdef USE_FOG
 float fogFactor = smoothstep(fogNear, fogFar, fogDepth);
 fogFactor = max(fogFactor, smoothstep(-4.0, 14.0, max(fogBox.x - vFogW.x, vFogW.x - fogBox.y)));
 fogFactor = max(fogFactor, smoothstep(-4.0, 30.0, max(fogBox.z - vFogW.z, vFogW.z - fogBox.w)));
+if (fogW.x > 0.0) {
+  vec2 fq = vFogW.xz * .1 + vec2(fogW.y * .16, fogW.y * .07);
+  float fm = .5 + .27 * sin(fq.x + 1.7 * sin(fq.y * .8)) + .23 * sin(fq.y * 1.3 - 1.2 * sin(fq.x * .7) + 1.0);
+  fogFactor = 1.0 - (1.0 - fogFactor) * (1.0 - fogW.x * (.22 + .78 * fm) * exp(-max(vFogW.y, 0.0) * .3));
+}
 gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, fogFactor);
 #endif`;
 }
@@ -629,7 +651,7 @@ function fogTo(x0, x1, z0, z1, now) { FOGT[0] = x0; FOGT[1] = x1; FOGT[2] = z0; 
 function stepFog(dt) { const k = 1 - Math.exp(-1.4 * dt); for (let i = 0; i < 4; i++) FOGB[i] += (FOGT[i] - FOGB[i]) * k; }
 const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 500);
 
-scene.add(new THREE.HemisphereLight(0xfff0d0, 0x5a4a28, 0.7));
+const hemi = new THREE.HemisphereLight(0xfff0d0, 0x5a4a28, 0.7); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffd9a0, 1.0);
 sun.position.set(-40, 38, -25);
 sun.castShadow = true;
@@ -737,12 +759,12 @@ let cratI = 0;
 function clearCraters() { dummy.position.set(0, -5, 0); dummy.scale.set(0, 0, 0); dummy.updateMatrix(); for (let i = 0; i < CRAT; i++) craters.setMatrixAt(i, dummy.matrix); craters.instanceMatrix.needsUpdate = true; }
 clearCraters(); scene.add(craters);
 function addCrater(x, z, k = 1) {
-  const s = rnd(.7, 1.2) * k;
+  const s = rnd(.7, 1.2) * k; if (lookMap()) { grassCut(x, z, s * .75); fenceBlast(x, z, s * 1.2); }
   dummy.position.set(x, gY({ x, z }) + .035, z); dummy.rotation.set(0, rnd(0, TAU), 0, 'YXZ'); if (TERR.on) { const a = dummy.rotation.y, s = Math.sin(a), c = Math.cos(a), gx = (th(x + 1, z) - th(x - 1, z)) / 2, gz = (th(x, z + 1) - th(x, z - 1)) / 2; dummy.rotation.x = -Math.atan(gx * s + gz * c); dummy.rotation.z = Math.atan(gx * c - gz * s); dummy.position.y += .03; } dummy.scale.set(s, 1, s * rnd(.7, 1)); dummy.updateMatrix();
   craters.setMatrixAt(cratI, dummy.matrix); cratI = (cratI + 1) % CRAT; craters.instanceMatrix.needsUpdate = true;
 }
 function addMark(x, z, h, t) {
-  dummy.position.set(x, .03 + (TERR.on ? hv(x, z) + .03 : 0), z); dummy.rotation.set(t && TERR.on ? t.pitch || 0 : 0, h, t && TERR.on ? t.roll || 0 : 0, 'YXZ'); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+  dummy.position.set(x, .03 + (TERR.on ? hv(x, z) + .03 : 0), z); dummy.rotation.set(t && TERR.on ? t.pitch || 0 : 0, h, t && TERR.on ? t.roll || 0 : 0, 'YXZ'); dummy.scale.set(1, 1, lookOn() ? 1.4 : 1); dummy.updateMatrix();
   marks.setMatrixAt(markI, dummy.matrix); markI = (markI + 1) % MARKS; marks.instanceMatrix.needsUpdate = true;
 }
 
@@ -911,7 +933,7 @@ function kitMesh(list, mat) {
   if (!list.length) return null;
   const P = [], N = [], C = [];
   for (const [w, h, d, m, col] of list) {
-    const g = new THREE.BoxGeometry(w, h, d).toNonIndexed().applyMatrix4(m), c = new THREE.Color(col);
+    const g = (w.isBufferGeometry ? w : new THREE.BoxGeometry(w, h, d)).toNonIndexed().applyMatrix4(m), c = new THREE.Color(col);
     P.push(...g.attributes.position.array); N.push(...g.attributes.normal.array);
     for (let i = 0; i < g.attributes.position.count; i++) C.push(c.r, c.g, c.b);
   }
@@ -994,6 +1016,7 @@ function puff(pos, o) {
   if (fx.length > (TERR.fx ? 480 : 380)) { const old = fx.shift(); scene.remove(old.m); old.m.material.dispose(); }
   // тестова мапа: прості багатогранні хмарки стають м'якими (вогонь — світиться), грудки землі лишаються
   if (TERR.fx && !o.spr && !o.geo && !o.spark && !o.grav) { const hot = ((o.color >> 16) & 255) > 200 && (o.color & 255) < 200; o = Object.assign({}, o, { spr: true, size: (o.size ?? 1) * 2.2, add: hot || o.add, tex: hot ? fireTex() : o.tex, fi: hot ? 0 : .04 }); }
+  if (WX.k && !o.add && !o.spark) o = Object.assign({}, o, { color: wxTint(o.color) }); // уночі й у дощ дим темніший
   const bl = o.add ? THREE.AdditiveBlending : THREE.NormalBlending;
   // spr — м'яка хмарка-спрайт (нова графіка), geo — своя форма (язик полум'я)
   const m = o.spr ? new THREE.Sprite(new THREE.SpriteMaterial({ map: o.tex || smokeTex(), color: o.color, transparent: true, opacity: o.fi ? 0 : o.op ?? 1, depthWrite: false, fog: false, blending: bl, rotation: rnd(0, TAU) }))
@@ -1128,8 +1151,9 @@ function terrMesh() {
   pa.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.computeVertexNormals();
 }
 // розмір сітки: звичайна мапа 220×220 м через 1 м; «Фронт» — 120×460 м через 1.5 м (менше вершин — легше для телефона)
+const MP_MAP = () => { try { return mrOn(); } catch (e) { return false; } }; // MP з'являється нижче у файлі
 function terrLayout(fr) {
-  const L = fr ? { ox: -66, oz: -400, cs: 1.5, NX: 89, NZ: 315 } : { ox: -110, oz: -110, cs: 1, NX: 221, NZ: 221 };
+  const L = fr && MP_MAP() ? { ox: -66, oz: -300, cs: 1.5, NX: 89, NZ: 376 } : fr ? { ox: -66, oz: -400, cs: 1.5, NX: 89, NZ: 315 } : { ox: -110, oz: -110, cs: 1, NX: 221, NZ: 221 };
   const key = L.ox + ':' + L.oz + ':' + L.cs;
   if (TERR.lay === key) return;
   TERR.lay = key; Object.assign(TERR, L); TERR.h = new Float32Array(L.NX * L.NZ);
@@ -1321,6 +1345,7 @@ function terrRay(ray, out) {
 const FL = [];
 for (let i = 0; i < 3; i++) { const l = new THREE.PointLight(0xffb060, 0, 18, 2); scene.add(l); FL.push({ l, t: 0, max: 0, I: 0 }); }
 function flashLight(p, I, max, dist = 18) {
+  if (WX.n) { I *= 1 + 1.7 * WX.n; dist *= 1 + .9 * WX.n; max *= 1 + .7 * WX.n; } // уночі спалахи видно далеко
   const f = FL.reduce((a, b) => (a.max ? 1 - a.t / a.max : 0) <= (b.max ? 1 - b.t / b.max : 0) ? a : b);
   f.l.position.copy(p); f.l.distance = dist; f.I = I; f.t = 0; f.max = max; f.l.intensity = I;
 }
@@ -1346,11 +1371,13 @@ function gunFx(t, p, a, big) {
   const d = V(Math.sin(a), 0, Math.cos(a));
   flashLight(p.clone().addScaledVector(d, .8), big ? 1.8 : .9, big ? .12 : .06, big ? 12 : 7);
   const s = big ? 1 : .45;
-  puff(p, { geo: flameGeo, add: true, color: 0xffc050, size: s, rot: a, max: .07, grow: 9 });
-  if (big) for (const sd of [-1, 1]) puff(p, { geo: flameGeo, add: true, color: 0xff9a30, size: .45, rot: a + sd * 1.5, max: .06, grow: 8 });
+  if (lookOn()) for (let i = 0; i < 5; i++) puff(p.clone().addScaledVector(d, i * .42 * s), { spr: true, add: true, tex: fireTex(), color: i < 2 ? 0xfff0b0 : 0xffa838, size: (1.5 - i * .2) * s, v: d.clone().multiplyScalar(6), max: .1 + .012 * i, grow: 3 });
+  else puff(p, { geo: flameGeo, add: true, color: 0xffc050, size: s, rot: a, max: .07, grow: 9 });
+  if (big && !lookOn()) for (const sd of [-1, 1]) puff(p, { geo: flameGeo, add: true, color: 0xff9a30, size: .45, rot: a + sd * 1.5, max: .06, grow: 8 });
   puff(p.clone().addScaledVector(d, .4), { spr: true, add: true, tex: fireTex(), color: 0xfff0c0, size: big ? 2.6 : 1, max: .08, grow: 5 });
   if (!big) { puff(p.clone().addScaledVector(d, .5), { spr: true, color: 0xcfc6b0, size: .7, v: d.clone().multiplyScalar(1.5).setY(.4), drag: 2, max: .9, grow: .8, op: .4 }); return true; }
   for (let i = 0; i < 6; i++) puff(p.clone().addScaledVector(d, rnd(.3, 1.6)), { spr: true, color: 0xc9bfa8, size: rnd(1.1, 1.7), v: d.clone().multiplyScalar(rnd(2, 5.5)).add(V(rnd(-.6, .6), rnd(.2, .9), rnd(-.6, .6))), drag: 1.6, max: rnd(1.8, 2.8), grow: .7, op: .5, fi: .05 });
+  if (lookOn()) lookShot(t, p, a);
   const gp = upY(p, .35);
   for (let i = 0; i < 8; i++) { const an = a + rnd(-1.4, 1.4), v = rnd(2.2, 4.5); puff(gp.clone().add(V(Math.sin(an) * rnd(.4, 1.4), 0, Math.cos(an) * rnd(.4, 1.4))), { spr: true, color: 0xb59f74, size: rnd(1, 1.7), v: V(Math.sin(an) * v, rnd(.3, .9), Math.cos(an) * v), drag: 1.8, max: rnd(1.3, 2.1), grow: .8, op: .42, fi: .05 }); }
   return true;
@@ -1381,15 +1408,16 @@ function waterSplash(p) {
 // кілки межі поля й кущі за полем, що потрапили в річку, на тестовій мапі ховаються
 // який рельєф на мапі: 'river' — «Переправа», 'hill' — «Висота», 'gen' — пагорби на звичайній мапі з церквою
 function terrSetup() {
+  if (LOOK.gm && TERR.mesh && TERR.mesh.material === LOOK.gm) TERR.mesh.material = LOOK.gm0;
   const fr = frOn();
-  TERR.riv = MODE === 'test' || fr; TERR.on = MODE !== 'tut'; TERR.fx = MODE === 'test' || TMAP === 'hill';
+  TERR.riv = MODE === 'test' || fr; TERR.on = MODE !== 'tut'; TERR.fx = MODE === 'test' || TMAP === 'hill' || lookOn();
   TERR.prof = !TERR.on ? null : fr ? 'front' : TERR.riv ? 'river' : TMAP === 'hill' ? 'hill' : 'gen';
   RIV.z0 = fr ? (cmOn() && cmM().riv !== undefined ? cmM().riv : FRM.riv) : 0;
   if (TERR.on) { terrBuild(); terrLayout(fr); TERR.water.position.z = TERR.deco.position.z = RIV.z0; }
   ground.visible = !TERR.on;
   if (TERR.built) { TERR.mesh.visible = TERR.on; TERR.water.visible = TERR.deco.visible = TERR.riv; }
   if (TERR.on) { // текстура: на «Переправі» своя, на інших — та сама, що на звичайній мапі (дороги, кільце)
-    const want = cmOn() ? cmTexOf() : labOn() ? labTex() : fr ? (TERR.frTex || (TERR.frTex = frTex())) : TERR.riv ? (TERR.rivTex || (TERR.rivTex = terrTex())) : ground.material.map;
+    const want = cmOn() ? cmTexOf() : labOn() ? labTex() : MP_MAP() ? mrTex() : fr ? (TERR.frTex || (TERR.frTex = frTex())) : TERR.riv ? (TERR.rivTex || (TERR.rivTex = terrTex())) : ground.material.map;
     if (TERR.mesh.material.map !== want) { TERR.mesh.material.map = want; TERR.mesh.material.needsUpdate = true; }
   }
   sun.shadow.bias = TERR.on ? -.0012 : 0;
@@ -1866,7 +1894,7 @@ function fonUpdate() {
   }
   // пташки замовкають, поки стріляють, і за кілька секунд повертаються; на паузі й під мелодію фон тихіший
   const calm = state === 'play' && !paused, hot = !mus && T - FON.hot < 3.5, cue = !mus && FON.cue && FON.cue.s;
-  const v = FON_VOL[sc] * (mus ? 1 : hot ? .15 : !calm ? (cue ? .2 : .4) : cue ? .5 : 1), o = FON.on[sc];
+  const v = FON_VOL[sc] * (mus ? 1 : hot ? .15 : !calm ? (cue ? .2 : .4) : cue ? .5 : 1) * (mus ? 1 : wxBirds()), o = FON.on[sc];
   if (o.v !== v) { o.g.gain.setTargetAtTime(v, T, o.v === undefined ? .8 : v < o.v ? .25 : 1.6); o.v = v; }
   if (mus || !calm || campCard() || T < FON.gun) return;
   // далека гармата приблизно кожні 5 секунд, щоразу інша й з іншого боку
@@ -2521,6 +2549,7 @@ function buildObstacles() {
   obstacles = []; debris = [];
   if (cmOn()) return cmBuild();
   if (labOn()) return labBuild();
+  if (mrOn()) return mrBuild();
   if (frOn()) return frBuild();
   if (TERR.riv) { TERR.hills = TERR.rivHills; TERR.pads = TERR.rivPads; terrFill(terrH0); terrMesh(); testBuild(); terrToggle(); return; }
   [ROAD_V, ROAD_H] = ROADS.cap; // обидва режими — на одній мапі з церквою
@@ -2736,6 +2765,7 @@ function crush(pos, r, u, dir) {
 }
 // зламати перешкоду: мішки й огорожа осідають, могили й дерева падають (від танка чи від снаряда)
 function crushOb(o, dir) {
+  if (o.type === 'fence') return fenceBreak(o, dir);
   {
     o.crushed = true; sCrush(o);
     if (o.type === 'hog') { o.solid = false; topple(o, dir, .75); o.g.position.y -= .2; return; } // лягає набік, шлях вільний
@@ -3340,6 +3370,7 @@ function cannonShot(t, tg, d) {
     if (blk) { stats[t.team].miss++; sparks(p, 4, 0xffd080); smoke(p, 2, .35, blk.k === 'ground' ? 0xa89070 : 0xa8a294); if (blk.k === 'tree' || blk.k === 'cover') sWall(p, true); else if (blk.k === 'wreck' || blk.k === 'tank') sClink(p, false); return; }
     if (!h) { stats[t.team].miss++; sGround(p, true); smoke(p, 2, .35, 0xa89070); splash(p, .8); return; }
     if (!tg.alive) { sparks(p, 4); sClink(p, false); return; }
+    lookPock(tg, from, end);
     if (tg.kind === 'apc') {
       sparks(p, 8, 0xffb060); sClink(p, true);
       damage(tg, t, t.P.dmg * rnd(1.1, 1.5), 'side'); // зенітка по зенітці: ~4-5 влучань
@@ -3509,7 +3540,7 @@ function updBar() { renderMenu(); }
 // один дотик — вибрати, далі дотик по полю — наказ, і вибір скидається. «Група» — зібрати кількох на спільний наказ
 const cardTeam = () => MODE === 'camp' || MODE === 'tut' ? 'g' : menu.team || 'g';
 // номер машини: у «Фронті» — її місце (нова машина бере номер загиблої), інакше — порядок у команді
-function unitNo(t) { return frOn() && t.frSlot != null ? t.frSlot + 1 : tanks.filter(o => o.team === t.team).indexOf(t) + 1; }
+function unitNo(t) { return mrOn() && !MP.gone && t.frSlot != null ? (t.frSlot >> 1) + 1 : frOn() && t.frSlot != null ? t.frSlot + 1 : tanks.filter(o => o.team === t.team).indexOf(t) + 1; }
 // коротке ім'я для картки: «Шерман Джамбо» → Джамбо, Зенітка M3 → Зенітка
 function shortName(t) { if (t.car) return 'Зв\'язок'; const m = /«(.+?)»/.exec(t.name || ''), w = m ? m[1].split(' ').pop() : (t.name || '').replace(/ \d$/, ''); return w.length > 8 && w.includes(' ') ? w.split(' ')[0] : w; }
 // загони піхоти: до 4 стрільців у кожному; номер загону лишається за бійцем, поки він живий
@@ -4238,7 +4269,7 @@ function drive(t, dest, dt, P, opt = {}) {
     t.h += clamp(dh, -P.turn * dt, P.turn * dt);
     const mv = dir > 0 ? t.h : t.h + Math.PI;
     const toward = Math.cos(wrap(A - mv)), align = Math.cos(wrap(h - t.h));
-    const sp = (dir > 0 ? P.speed : P.speed * REV) * (opt.speedMul ?? 1) * (frOn() && FR.march && t.team === 'g' ? 1.8 : 1); // «Фронт»: марш до нової точки швидше
+    const sp = (dir > 0 ? P.speed : P.speed * REV) * (opt.speedMul ?? 1) * (frOn() && FR.march && t.team === 'g' ? mrOn() ? 2.3 : 1.8 : 1); // «Фронт»: марш до нової точки швидше
     moving = toward > .1 && align > .3 ? dir * sp * align * align * Math.min(1, toward + .3) : 0;
     if (!thr && Math.abs(dh) > .9 && dir > 0) moving *= .25; // спершу розвернутися на місці
   } else if (opt.face !== undefined) {
@@ -4275,7 +4306,7 @@ function moveBody(t, moving, dt) {
     }
     t.dust -= dt;
     const back = moving > 0 ? -t.hl : t.hl;
-    if (t.dust <= 0) { t.dust = .25; puff(V(pos.x + Math.sin(t.h) * back, pos.y + .3, pos.z + Math.cos(t.h) * back), { color: 0xb59e70, size: .5, v: V(0, .5, 0), max: 1.2, grow: 1, op: .4 }); }
+    if (t.dust <= 0) { t.dust = .25; if (WX.r < .5) puff(V(pos.x + Math.sin(t.h) * back, pos.y + .3, pos.z + Math.cos(t.h) * back), { color: 0xb59e70, size: .5, v: V(0, .5, 0), max: 1.2, grow: 1, op: .4 }); }
     crush(pos, 1.9, t, moving > 0 ? t.h : t.h + Math.PI);
   }
   for (const o of tanks) if (o !== t) {
@@ -4444,6 +4475,7 @@ function launch(p, aim) {
 const heShellMat = new THREE.MeshBasicMaterial({ color: 0xff7a2a }); // фугасний — товстий і помаранчевий
 function addShell(t, p, v, extra) {
   const he = extra && extra.he, m = new THREE.Mesh(shellGeo, he ? heShellMat : shellMat); if (he) m.scale.set(2.2, 2.2, .8); m.position.copy(p); scene.add(m);
+  if (WX.n > .3) { wxShellM = wxShellM || new THREE.SpriteMaterial({ map: fireTex(), color: 0xffb860, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }); const g = new THREE.Sprite(wxShellM); g.scale.setScalar(1.5); m.add(g); }
   shells.push(Object.assign({ m, v, team: t.team, from: t, dist: 0, ric: false, life: 0 }, extra));
 }
 // висота низького укриття над землею: мішки, кам'яна огорожа, надгробок, бліндаж
@@ -4480,7 +4512,7 @@ function worldHit(a, b, s) {
 function hitWorld(h, s, p) {
   const o = h.o, dir = Math.atan2(s.v.x, s.v.z);
   if (h.k === 'tower') { hitTower(o, s); return false; }
-  if (h.k === 'wall') { sWall(p); sparks(p, 6, 0xd8c8a0); smoke(p, 5, .7, 0xbcae90); splash(p, 1.8, s.from); stats[s.team].miss++; return false; }
+  if (h.k === 'wall') { sWall(p); if (lookOn()) lookWall(p); sparks(p, 6, 0xd8c8a0); smoke(p, 5, .7, 0xbcae90); splash(p, 1.8, s.from); stats[s.team].miss++; return false; }
   if (h.k === 'tree') {
     for (let i = 0; i < 8; i++) puff(p.clone(), { color: i % 2 ? 0x6b4a2a : 0xc8a878, size: rnd(.1, .22), v: V(rnd(-3, 3) + s.v.x * .04, rnd(1, 4), rnd(-3, 3) + s.v.z * .04), grav: 14, max: .9 });
     sWall(p, true); crushOb(o, dir);
@@ -4559,9 +4591,9 @@ function stepShells(dt) {
         const idx = face === 'rear' ? 3 : face === 'front' ? (inc > .42 ? 1 : 0) : glance ? 1 : 2;
         if (s.smoke) { remove(i); frSmoke(p); break; } // димовий снаряд: просто завіса
         if (s.he) { frSplash(p, 3.2, s.from, true); heBoom(p.clone()); } // фугасний: вибух ранить піхоту поруч
-        if (Math.random() < (s.he ? heOf(s.from, t, idx) : penOf(s.from, t, idx))) { remove(i); penHit(t, s.from, face); }
-        else if (idx === 1 || face === 'side') { ricochet(s, t); chip(t, s.from); } // під кутом — рикошет
-        else { noPen(s, t); remove(i); chip(t, s.from); }                         // прямо в товсту броню — не пробив
+        if (Math.random() < (s.he ? heOf(s.from, t, idx) : penOf(s.from, t, idx))) { lookHit(s, t, prev, 'pen'); remove(i); penHit(t, s.from, face); }
+        else if (idx === 1 || face === 'side') { lookHit(s, t, prev, 'ric'); ricochet(s, t); chip(t, s.from); } // під кутом — рикошет
+        else { lookHit(s, t, prev, 'dent'); noPen(s, t); remove(i); chip(t, s.from); }                         // прямо в товсту броню — не пробив
         break;
       }
       if (done) break;
@@ -4722,9 +4754,10 @@ function checkEnd(dt) {
 const cam = { yaw: 0, pitch: .9, dist: 80, target: V(0, 0, 0) };
 function fitCam() { const a = innerWidth / innerHeight; cam.dist = a < 1 ? clamp(58 / a, 70, 125) : 95; cam.target.set(0, 0, a < 1 ? CFG.fieldL * .3 : 0); } // на телефоні спершу видно союзників знизу
 function placeCam() {
-  const c = Math.cos(cam.pitch);
-  camera.position.set(cam.target.x + cam.dist * c * Math.sin(cam.yaw), cam.dist * Math.sin(cam.pitch), cam.target.z + cam.dist * c * Math.cos(cam.yaw));
-  camera.lookAt(cam.target);
+  const n = lookNear(); cam.pitch = .9 - .34 * n; // новий вигляд: зблизька камера нижче
+  const c = Math.cos(cam.pitch), y = n ? n * (gY(cam.target) + .7) : 0;
+  camera.position.set(cam.target.x + cam.dist * c * Math.sin(cam.yaw), y + cam.dist * Math.sin(cam.pitch), cam.target.z + cam.dist * c * Math.cos(cam.yaw));
+  camera.lookAt(cam.target.x, cam.target.y + y, cam.target.z);
 }
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
@@ -4763,7 +4796,7 @@ canvas.addEventListener('pointermove', e => {
     }
   } else if (ptrs.size === 2) {
     const [a, b] = [...ptrs.values()];
-    cam.dist = clamp(dist0 * pinch0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), 25, 140);
+    cam.dist = clamp(dist0 * pinch0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), camMin(), 140);
   }
 });
 const endPtr = e => {
@@ -4976,6 +5009,7 @@ function arrowDraw() {
     const L = len - 2.6; U.shaft.position.z = 3.8; U.shaft.scale.z = Math.max(.1, L - 3.8); U.head.position.z = Math.max(3.9, L);
   }
 }
+function infOrder(u, q) { q.x = clamp(q.x, FB.x0 + 1, FB.x1 - 1); q.z = clamp(q.z, FB.z0 + 1, FB.z1 - 1); leaveTower(u); nestLeave(u); u.goal = null; u.hold = false; u.order = q; u.esc = null; }
 function arrowEnd(apply) {
   if (!arrow) return;
   const a = arrow; arrow = null; if (arrowG) arrowG.visible = false;
@@ -4988,7 +5022,7 @@ function arrowEnd(apply) {
     if (!u.alive) continue;
     const q = V(u.g.position.x + dx, 0, u.g.position.z + dz);
     if (tanks.includes(u)) { setOrder(u, u === a.t ? q : clearPt(inField(q, 3), 3)); }
-    else { q.x = clamp(q.x, FB.x0 + 1, FB.x1 - 1); q.z = clamp(q.z, FB.z0 + 1, FB.z1 - 1); leaveTower(u); nestLeave(u); u.goal = null; u.hold = false; u.order = q; u.esc = null; }
+    else infOrder(u, q);
   }
   label(sel.size > 1 ? `Загін — туди! (${sel.size})` : 'Туди!', p, '#ffe08a');
   afterOrder();
@@ -5011,7 +5045,7 @@ function soldierAt(x, y, R = 34) {
 }
 canvas.addEventListener('pointerup', endPtr);
 canvas.addEventListener('pointercancel', endPtr);
-canvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = clamp(cam.dist * (1 + e.deltaY * .001), 25, 140); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = clamp(cam.dist * (1 + e.deltaY * .001), camMin(), 140); }, { passive: false });
 
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(V(0, 1, 0), 0);
 function tap(x, y) {
@@ -5585,8 +5619,8 @@ function campUi(real, now) {
   tmpV.copy(CAMP.zone.p).setY(2.5).project(camera);
   let x = (tmpV.x * .5 + .5) * innerWidth, y = (-tmpV.y * .5 + .5) * innerHeight;
   if (tmpV.z > 1) { x = innerWidth - x; y = innerHeight - 100; }
-  const out = x < 30 || x > innerWidth - 30 || y < 100 || y > innerHeight - 110;
-  M.hidden = false; M.style.left = clamp(x, 30, innerWidth - 30) + 'px'; M.style.top = clamp(y, 100, innerHeight - (x > innerWidth - 110 && !$('#sup').hidden ? 170 : 110)) + 'px'; // не на кнопці «Підтримка»
+  const yT = mrOn() ? $('#frUp').hidden ? 168 : 212 : 100, out = x < 30 || x > innerWidth - 30 || y < yT || y > innerHeight - 110;
+  M.hidden = false; M.style.left = clamp(x, 30, innerWidth - 30) + 'px'; M.style.top = clamp(y, yT, innerHeight - (x > innerWidth - 110 && !$('#sup').hidden ? 170 : 110)) + 'px'; // не на кнопці «Підтримка»
   M.firstChild.textContent = CAMP.zone.name; M.classList.toggle('out', out);
 }
 $('#next').onclick = () => { if (MODE === 'tut' && tut.lv < TUT_LV.length - 1) { tut.lv++; startMode('tut'); } else if (MODE === 'tut' && !CO.done) cmPlay(0); else { $('#tomenu').onclick(); campList(); } };
@@ -5719,7 +5753,8 @@ function wvEnd(win, text) {
 // 1) церква на пагорбі (хвилі 1–5), 2) поле з деревами й горбками (6–10), 3) міст: відбити й утримати (11–15),
 // 4) містечко з площею: відбити й утримати (16–20). Свої: один танк і невеликий загін піхоти.
 // Карта 120×460 м; кожна частина — своє поле між туманом. Німці: спершу натовп слабких стрільців, після 5-ї хвилі — сильніші й з танками.
-const FRM = {
+const mrOn = () => MP.on && frOn(); // похід удвох (мультиплеєр)
+const FRM_1 = {
   riv: -200,     // річка (міст на x = 0)
   W: 60,         // половина ширини мапи
   zones: [
@@ -5735,6 +5770,7 @@ const FRM = {
     [-32, -168, 2, 6], [35, -176, 2.4, 6], [-36, -246, 2.2, 6], [38, -240, 2, 5]
   ]
 };
+let FRM = FRM_1; // у поході вдвох — FRM_MP (див. startMode)
 // скільки хвиль грати: зараз 5 (тільки церква — щоб швидко пробувати нове); 20 — увесь фронт до містечка
 const FR_LAST = 5, FR_SHORT = FR_LAST < 20;
 const FR_NAME = `Фронт: ${FR_LAST} хвиль`;
@@ -5747,14 +5783,14 @@ try { FR.best = +localStorage.getItem(FR_BESTK) || 0; } catch (e) { }
 // легкий танк і зенітка слабші проти танків — їм дається безкоштовний фаустник (зенітці ще й +2 бійці)
 const FR_FREE = { light: ['i2'], med: [], heavy: [], aa: ['i1', 'i2'] };
 // загін (i*, w*, d*, h*) — спільна прокачка; безкоштовне від обох вибраних машин
-const frHas = id => FR.up.has(id) || FR.picks.some(c => (FR_FREE[c] || []).includes(id));
+const frHas = id => mrOn() ? mrHas(id) : FR.up.has(id) || FR.picks.some(c => (FR_FREE[c] || []).includes(id));
 // техніка: прокачка своя для кожного типу — куплене діє на всі машини цього типу одразу
 const frHasC = (cls, id) => FR.up.has(cls + ':' + id);
 const frHasT = (t, id) => !!t && mpUpSafe(t).has((t.frCls || FR.picks[0]) + ':' + id);
 function mpUpSafe(t) { try { return mpUpOf(t); } catch (e) { return FR.up; } }
 // у кампанії замість типу машини — місце в роті: t0, t1, t2 (прокачка своя в кожного танка)
 const frClsOf = k => /^t\d$/.test(k) && CO.tanks[+k[1]] ? CO.tanks[+k[1]].cls : k;
-const frAnyAA = () => FR.picks.includes('aa');
+const frAnyAA = () => (mrOn() ? mrPicks(MR.as) : FR.picks).includes('aa');
 const frZone = () => FRM.zones[FR.sec];
 
 // висота землі: пагорб під церквою, горбки в полі, русло річки з бродами, рівне містечко
@@ -5812,17 +5848,17 @@ function frFree(x, z, m, road = true) {
   return !obstacles.some(o => Math.abs(x - o.x) < o.w / 2 + m && Math.abs(z - o.z) < o.d / 2 + m);
 }
 // містечко: будинки вздовж вулиць, навколо площі; з проулками між ними
-function frTown() {
+function frTown(dz = 0) { // dz — зсув по z (у поході вдвох містечко ближче)
   const [qx, qz, qr] = FR_ST.sq, KIND = ['house1', 'house2', 'house3', 'house1', 'ruin1', 'house2', 'ruin2', 'house3'];
   const onStreet = (x, z, m) => FR_ST.v.some(([vx, z0, z1, w]) => Math.abs(x - vx) < w + m && z < z0 + m && z > z1 - m) || FR_ST.h.some(([hz, x0, x1, w]) => Math.abs(z - hz) < w + m && x > x0 - m && x < x1 + m);
   const inSq = (x, z, m) => Math.abs(x - qx) < qr + m && Math.abs(z - qz) < qr + m;
   let n = 0;
   const put = (x, z, rot) => {
     if (Math.abs(x) > FRM.W - 4 || z > -266 || z < -386 || inSq(x, z, 3.2) || onStreet(x, z, 3.1)) return;
-    if (obstacles.some(o => Math.abs(x - o.x) < o.w / 2 + 3.4 && Math.abs(z - o.z) < o.d / 2 + 3.4)) return;
+    if (obstacles.some(o => Math.abs(x - o.x) < o.w / 2 + 3.4 && Math.abs(z + dz - o.z) < o.d / 2 + 3.4)) return;
     if (Math.random() < .2) return; // проулок
     const mk = KIND[n++ % KIND.length];
-    addOb(mk.startsWith('ruin') ? 'ruin' : 'house', x, z, 6, 6, mk, rot + (Math.random() < .5 ? 0 : Math.PI));
+    addOb(mk.startsWith('ruin') ? 'ruin' : 'house', x, z + dz, 6, 6, mk, rot + (Math.random() < .5 ? 0 : Math.PI));
   };
   for (const [vx, z0, z1, w] of FR_ST.v) for (let z = z0 - 5; z > z1 + 3; z -= 8.5) for (const s of [-1, 1]) put(vx + s * (w + 4), z + rnd(-.4, .4), s * Math.PI / 2);
   for (const [hz, x0, x1, w] of FR_ST.h) for (let xx = x0 + 4; xx < x1 - 3; xx += 8.5) for (const s of [-1, 1]) put(xx + rnd(-.4, .4), hz + s * (w + 4), s > 0 ? 0 : Math.PI);
@@ -5830,10 +5866,10 @@ function frTown() {
   const g = new THREE.Group(), st = LM(0x9a9180), st2 = LM(0x7d7566);
   bx(g, 3.2, .5, 3.2, 0, .25, 0, st2); bx(g, 1.6, 2.2, 1.6, 0, 1.6, 0, st); bx(g, 1.9, .3, 1.9, 0, 2.8, 0, st2);
   const fig = new THREE.Mesh(new THREE.CylinderGeometry(.35, .5, 1.6, 6), LM(0x5d6a5a)); fig.position.y = 3.75; fig.castShadow = true; g.add(fig);
-  g.position.set(qx, 0, qz); mkOb('mon', qx, qz, 3, 3, g, { solid: true, shellH: 4.5 });
-  for (const [dx, dz] of [[-10, -10], [10, 9], [-10, 10]]) tree(TREES_LIVE[(Math.random() * 2) | 0], qx + dx, qz + dz);
-  for (const [dx, dz, w, d] of [[-5.5, -9, 4.2, .5], [5.5, -9.5, 4.2, .5], [-9, 4, .5, 4.2], [9, -3, .5, 4.2], [0, 11, 4.2, .5]]) addOb('bags', qx + dx, qz + dz, w, d);
-  for (const [bx_, bz] of [[-4, -296], [4, -300], [-4, -345], [5, -349]]) addOb('bags', bx_, bz, 3.6, .5);
+  g.position.set(qx, 0, qz + dz); mkOb('mon', qx, qz + dz, 3, 3, g, { solid: true, shellH: 4.5 });
+  for (const [dx, dy] of [[-10, -10], [10, 9], [-10, 10]]) tree(TREES_LIVE[(Math.random() * 2) | 0], qx + dx, qz + dy + dz);
+  for (const [dx, dy, w, d] of [[-5.5, -9, 4.2, .5], [5.5, -9.5, 4.2, .5], [-9, 4, .5, 4.2], [9, -3, .5, 4.2], [0, 11, 4.2, .5]]) addOb('bags', qx + dx, qz + dy + dz, w, d);
+  for (const [bx_, bz] of [[-4, -296], [4, -300], [-4, -345], [5, -349]]) addOb('bags', bx_, bz + dz, 3.6, .5);
 }
 // [вид, x, z, поворот] і танкові їжаки [x, z] — частина з церквою
 const FR_NEWB = [['nbarn', -44, 41, 0], ['nshed', -20, 38, -1.57], ['nhouse', 38, 31, 0], ['nshed', 47, 7, 0], ['nruin', 45, -15, -1.57], ['nhouse', -48, -8, 1.57], ['nshed', -38, -36, 0]];
@@ -5932,6 +5968,7 @@ function frMakeSoldier(team, x, z, at) {
 }
 // зброя і здоров'я бійця: свої влучніші, німці — числом; з кожною частиною мапи німці сильніші
 function frArm(s) {
+  if (s.team === 'g' && mrOn() && mrOwner(s) !== MR.as && !MP.gone) return mrAs(mrOwner(s), () => frArm(s));
   if (s.team === 'g') {
     s.maxHp = 5 + (frHas('d1') ? 2 : 0) + (frHas('d2') ? 3 : 0);
     s.acc = 1 + (frHas('w2') ? .25 : 0); s.wr = 16; s.wb = 5; s.wd = frHas('w1') ? 2 : 2.5; s.dmg = 1; s.auto = frHas('w1'); // «Автомати»: черги замість гвинтівки
@@ -5957,12 +5994,12 @@ const frDots = (() => {
   const p = new THREE.Points(geo, new THREE.PointsMaterial({ size: 11, sizeAttenuation: false, vertexColors: true, map: new THREE.CanvasTexture(c), transparent: true, alphaTest: .3, depthTest: false, depthWrite: false }));
   p.frustumCulled = false; p.renderOrder = 5; scene.add(p); return p;
 })();
-const DOT_C = { g: new THREE.Color(0x6fdc4a), o: new THREE.Color(0xffa030), r: new THREE.Color(0xff3626), k: new THREE.Color(0x151515) };
+const DOT_C = { g: new THREE.Color(0x6fdc4a), o: new THREE.Color(0xffa030), r: new THREE.Color(0xff3626), k: new THREE.Color(0x151515), b: new THREE.Color(0x4a90ff) };
 const dotTmp = new THREE.Color();
 function frDotCol(s) {
   if (!s.alive) return DOT_C.k;
   const f = clamp(s.hp / s.maxHp, 0, 1);
-  return f > .5 ? dotTmp.copy(DOT_C.o).lerp(DOT_C.g, (f - .5) * 2) : dotTmp.copy(DOT_C.r).lerp(DOT_C.o, f * 2);
+  return f > .5 ? dotTmp.copy(DOT_C.o).lerp(s.own && MP.on && !MP.gone ? DOT_C.b : DOT_C.g, (f - .5) * 2) : dotTmp.copy(DOT_C.r).lerp(DOT_C.o, f * 2);
 }
 function frDotsUpd() {
   const pa = frDots.geometry.attributes.position, ca = frDots.geometry.attributes.color; let n = 0;
@@ -6086,7 +6123,7 @@ function frSoldier(s, dt) {
     } else {
       s.h = avoid(pos, angTo(pos, dest), .7, true);
       const inWire = obstacles.some(o => o.type === 'wire' && !o.crushed && near(o, pos, .4));
-      const sp = INF.speed * (inWire ? .35 : 1) * (s.airRun && AIR.list.length ? 1.25 : s.team === 'r' && !s.tg ? .85 : 1), ox = pos.x, oz = pos.z;
+      const sp = INF.speed * (inWire ? .35 : 1) * (s.airRun && AIR.list.length ? 1.25 : s.team === 'r' && !s.tg ? .85 : FR.march && mrOn() ? 1.45 : 1), ox = pos.x, oz = pos.z;
       pos.x += Math.sin(s.h) * sp * dt; pos.z += Math.cos(s.h) * sp * dt;
       if (deepAt(pos.x, pos.z) || railAt(pos.x, pos.z)) { pos.x = ox; pos.z = oz; s.h += rnd(-1, 1); }
       s.walk += dt * 10; s.body.position.y = Math.abs(Math.sin(s.walk)) * .06;
@@ -6214,7 +6251,7 @@ function frFireAt(t, fa) {
   aim.x += rnd(-1.6, 1.6) * k; aim.z += rnd(-1.6, 1.6) * k; aim.y = gY(aim) + .2;
   addShell(t, p, launch(p, aim), fa.kind === 'smoke' ? { smoke: true } : t.team === 'g' ? { he: true, fuse: dist2(p, aim) } : { he: true }); // fuse — вибухає там, куди націлили, а не перелітає
   t.reload = t.P.reload + rnd(0, .5); t.firedT = gameT; t.kick = 1; stats[t.team].shots++; sGun(t);
-  puff(p, { color: 0xffe9a0, size: .5, max: .12, grow: 18 }); smoke(p, 3, .45, 0xc9bda5);
+  if (!lookOn() || !gunFx(t, p, t.h + t.tur, true)) { puff(p, { color: 0xffe9a0, size: .5, max: .12, grow: 18 }); smoke(p, 3, .45, 0xc9bda5); }
   if (fa.kind === 'he') heMuzzle(p, t.h + t.tur);
   if (t.gndAim && fa.p === t.gndAim) { AIM.shot.push({ p: t.gndAim, till: gameT + d / CFG.shellSpeed + .15 }); t.gndAim = null; }
   if (fa.kind === 'smoke') { t.smokeAim = null; label('Димовий!', pos, '#d8d4c8'); }
@@ -6262,7 +6299,7 @@ function frSmokeStep(dt) {
 }
 function frSmokeLos(a, b) { for (const S of FR.smokes) if (S.t > .8 && S.t < S.life - 2 && segDist(a, b, S.x, S.z) < S.r * .8) return true; return false; }
 function frSmokeAim(p) {
-  const me = selVeh().find(t => t.frPlayer && frHasT(t, 's2')) || frMine().find(t => t.frPlayer && frHasT(t, 's2')); FR.arm = false;
+  const me = selVeh().find(t => t.frPlayer && frHasT(t, 's2')) || frMine().find(t => t.frPlayer && frHasT(t, 's2') && (!mrOn() || mrMine(t))); FR.arm = false;
   if (!me || FR.smokeCd > 0) return;
   FR.smokeCd = 25;
   // зенітка кидає димову гранату одразу (до 30 м)
@@ -6305,7 +6342,7 @@ function frMenu(a) {
   if (a === 'esc') {
     const inf = [...sel].filter(u => u.alive && soldiers.includes(u)), off = inf.length && inf.every(u => u.esc && u.esc.alive);
     // за вибраним разом танком, інакше кожен загін — за найближчим
-    const pool = (selVeh().length ? selVeh() : frMine()).filter(t => !t.car); let tk = null;
+    const pool = (selVeh().length ? selVeh() : frMine().filter(t => !mrOn() || mrMine(t))).filter(t => !t.car); let tk = null;
     for (const k of new Set(inf.map(u => u.sq))) {
       const q = inf.filter(u => u.sq === k), c = centroid(q);
       tk = pool.slice().sort((a, b) => dist2(a.g.position, c) - dist2(b.g.position, c))[0] || null;
@@ -6399,7 +6436,7 @@ function nestSector(N) {
   N.sec = new THREE.Mesh(geo, N.secM); N.g.add(N.sec);
 }
 function nestOwn(N, team) {
-  N.P = team === 'r' && cmOn() ? NEST.garP[N.kind] : NEST[N.kind].P;
+  N.P = team === 'r' && (cmOn() || mrOn()) ? NEST.garP[N.kind] : NEST[N.kind].P;
   N.team = team; N.idle = 0; N.reload = Math.max(N.reload, 1.2); N.tgt = N.inf = null;
   const c = NEST.cols[team || 'n'], l = team ? TEAM[team].light : 0xd8d4c8;
   N.paint.color.set(c); N.cloth.color.set(l); N.ringM.material.color.set(l);
@@ -6516,6 +6553,9 @@ function nestHit(N, by, amt) {
   label(`${N.name}: знищено!`, c, LC.crit, true); feed(`Знищено: ${N.name.toLowerCase()} (<b class="${TEAM[N.team].css}">${TEAM[N.team].name.toLowerCase()}</b>)`);
   for (const s of N.crew.slice()) { s.nest = null; s.nestIn = false; killSoldier(s, null, by.team); }
   N.crew.length = 0; for (const s of soldiers) if (s.nest === N) nestLeave(s);
+  nestWreck(N);
+}
+function nestWreck(N) {
   for (const w of N.walls) { w.scale.y = rnd(.3, .5); w.position.x *= 1.15; w.position.z *= 1.15; w.rotation.y += rnd(-.25, .25); }
   if (N.sec) N.sec.visible = false; N.ringM.visible = false; N.cloth.color.set(0x2a2622); N.paint.color.set(0x24211c);
   N.piv.rotation.z = .16; N.barrel.rotation.x = .22; N.piv.position.y = -.12;
@@ -6590,11 +6630,12 @@ function nestTap(N) {
   if (tm === 'r' && sv.length && !inf.length) { targetOrder(sv, N); afterOrder(); return; }
   const own = nestComing(N, 'g'), miss = N.need - own.length;
   if (miss <= 0) {
+    if (MP.on && !own.some(mpCtl)) return label('Там бійці друга', N.g.position, '#8fc0ff');
     if (own.every(s => sel.has(s))) return menuReset();
     setSel(own, true); menu.grp = false; menu.st = 'units'; menu.team = 'g'; renderMenu();
     label(N.kind === 'gun' ? 'Гармата: торкнись ворога' : 'Кулемет: торкнись ворога', N.g.position, '#ffe08a'); return;
   }
-  const pool = (inf.length ? inf : frSquad()).filter(s => !s.nest).sort((a, b) => (a.at ? 1000 : 0) - (b.at ? 1000 : 0) + dist2(a.g.position, N) - dist2(b.g.position, N)).slice(0, miss);
+  const pool = (inf.length ? inf : frSquad().filter(mpCtl)).filter(s => !s.nest).sort((a, b) => (a.at ? 1000 : 0) - (b.at ? 1000 : 0) + dist2(a.g.position, N) - dist2(b.g.position, N)).slice(0, miss);
   if (!pool.length) { label('Нема вільних бійців', N.g.position, '#ff9a80'); return; }
   nestSend(N, pool);
   for (const s of pool) { sel.delete(s); showRing(s, false); }
@@ -6658,7 +6699,7 @@ const frHp0 = t => t.statK === 'apc' ? 85 : (t.P0.hp || 100);
 function frVehicle(x, z, slot = 0) {
   const tab = FR.picks[slot], cls = frClsOf(tab), [key, nm0] = FR_VEH[FR.nat][cls];
   // дві однакові машини — з номерами
-  const nm = cmOn() ? `«${FR.co.tanks[slot].nm}»` : FR.picks[0] === FR.picks[1] ? `${nm0} №${slot + 1}` : nm0;
+  const nm = cmOn() ? `«${FR.co.tanks[slot].nm}»` : mrOn() ? nm0 + (slot > 1 || FR.picks.length > 2 ? ` №${(slot >> 1) + 1}` : '') : FR.picks[0] === FR.picks[1] ? `${nm0} №${slot + 1}` : nm0;
   const t = campUnit('g', key === 'jumbo' ? 'sherman' : key, x, z, 'us');
   if (key === 'jumbo') { t.g.children.forEach(c => { if (c !== t.proxy && c !== t.ring && c !== t.arc && c !== t.teamRing) c.scale.multiplyScalar(1.06); }); t.armK = 'jumbo'; }
   campInit(t); t.frPlayer = true; t.frCls = tab; t.frSlot = slot; t.name = nm; t.statK = key === 'm3' ? 'apc' : key;
@@ -6690,6 +6731,7 @@ function frApplyVeh(t) {
 // загін: 4 стрільці; прокачка додає бійців і фаустника
 const frSquadSize = () => 4 + (frHas('i1') ? 2 : 0) + (frHas('i3') ? 2 : 0);
 function frSquadFill(free, lim = 99, at = true) {
+  if (mrOn()) return mrSquadFill(MP.buyG ? 1 : 0, lim, at);
   const z = CAMP.zone, own = soldiers.filter(s => s.team === 'g');
   const alive = own.filter(s => s.alive), want = Math.min(frSquadSize(), alive.filter(s => !s.at).length + lim), atWant = at && (frHas('i2') || frAnyAA()) ? 1 : 0;
   let add = 0;
@@ -6718,6 +6760,7 @@ const FR_ACC = [.48, .53, .64, .72], FR_EHP = [3, 4, 4, 5];
 function frSecStats() { FR.eacc = FR_ACC[FR.sec]; FR.ehp = FR_EHP[FR.sec]; FRONT.foeHp = [1, .85, .95, 1.05][FR.sec]; FRONT.foeReload = [1.1, 1.25, 1.15, 1.05][FR.sec]; }
 // де з'являються німці: на краю туману; у містечку — ще й з бічних вулиць
 function frSpawnPt(i) {
+  if (mrOn()) return mrSpawnPt(i);
   const zs = cmOn() ? cmM().spawn : FRM.spawn[FR.sec];
   for (let k = 0; k < 30; k++) {
     let x = rnd(-FRM.W + 4, FRM.W - 4), z = zs + rnd(-3, 3);
@@ -6738,7 +6781,7 @@ function frSpawnInf(n, at, hold, around) {
   }
 }
 function frSpawnVeh(k, x, z, hold) {
-  const t = campUnit('r', k, x, z, hold ? 'de2' : 'de1'); campInit(t); tanks.push(t);
+  const t = campUnit('r', k, x, z, hold ? 'de2' : 'de1'); campInit(t); if (mrOn()) mrFoe(t); tanks.push(t);
   if (hold) { t.hold = true; t.holdP = t.g.position.clone(); t.hold0 = t.holdP.clone(); t.escT = 0; }
   t.g.position.y = gY(t.g.position); t.g.rotation.order = 'YXZ';
   for (let i = 0; i < 6; i++) puff(V(x + rnd(-2, 2), gY(t.g.position) + rnd(.3, 1.2), z + rnd(-2, 2)), { color: 0xb59e70, size: rnd(.6, 1.1), v: V(rnd(-1, 1), rnd(.5, 1.6), rnd(-1, 1)), max: rnd(1, 1.6), grow: 1.1, op: .7 });
@@ -6758,11 +6801,11 @@ function frWaveStart(w) {
 }
 function frQueueStep(dt) {
   FR.qT += dt;
-  const cap = 40, aliveR = soldiers.filter(s => s.alive && s.team === 'r').length;
+  const cap = mrOn() ? mrInfCap() : 40, aliveR = soldiers.filter(s => s.alive && s.team === 'r').length;
   for (let i = 0; i < FR.queue.length; i++) {
     const q = FR.queue[i];
     if ((q.t -= dt) > 0) continue;
-    if (q.veh) { const p = frSpawnPt(i); frSpawnVeh(q.veh, q.x ?? clamp(p.x, -40, 40), p.z); }
+    if (q.veh) { const p = frSpawnPt(i); frSpawnVeh(q.veh, q.x ?? (mrOn() ? p.x : clamp(p.x, -40, 40)), p.z); }
     else { if (aliveR + q.n > cap) { q.t = 2; continue; } frSpawnInf(q.n, q.at); }
     FR.queue.splice(i--, 1);
   }
@@ -6796,6 +6839,7 @@ function frStages() {
 }
 function frGo(n) {
   if (cmOn()) return cmGo(n);
+  if (mrOn()) return mrGo(n);
   const S = FR.stages[n]; FR.st = n; FR.S = CAMP.S = S; FR.t = 0; FR.cardAt = performance.now();
   const C = $('#tcard');
   FR.card = !!S.card; C.hidden = !S.card;
@@ -6851,6 +6895,7 @@ function frStep(dt) {
   FR.t += dt; FR.waveT += dt; FR.smokeCd = Math.max(0, FR.smokeCd - dt);
   frQueueStep(dt); frSmokeStep(dt);
   if (labOn()) return labStep(dt);
+  if (mrOn()) return mrStep(dt);
   const S = FR.S, mine = frMine(), squad = frSquad();
   if (cmOn()) { if (cmStep(dt)) return; }
   else if (!mine.length && !squad.length && FR.respT <= 0 && FR.lost >= FR_RES) return frEnd(false, 'Твій загін і всі танки резерву знищено.');
@@ -6909,6 +6954,7 @@ function frStep(dt) {
 function frBan() {
   if (cmOn()) return cmBan();
   if (labOn()) return labBan();
+  if (mrOn()) return mrBan();
   const S = FR.S; if (!S || FR.card || FR.tree) return '';
   const n = frFoes(), w = FR.wave;
   let b = S.prep ? S.ban.replace('{s}', Math.max(0, Math.ceil(S.prep - FR.t))) : S.go ? S.ban
@@ -6920,6 +6966,7 @@ function frBan() {
 }
 function frEnd(win, text) {
   if (cmOn()) return cmEnd(win, text);
+  if (mrOn()) return mrEnd(win, text);
   FR.over = true; CAMP.over = true; state = 'over'; tutHide(); campZone(null); $('#objm').hidden = true; frHideUi();
   const waves = win ? FR_LAST : Math.max(0, FR.wave - 1);
   FR.best = Math.max(FR.best, waves); try { localStorage.setItem(FR_BESTK, FR.best); } catch (e) { }
@@ -6933,6 +6980,7 @@ function frEnd(win, text) {
 function frReset() {
   if (cmOn()) return cmReset();
   if (labOn()) return labReset();
+  if (mrOn()) return mrReset();
   CAMP.st = -1; CAMP.over = false; CAMP.prog = 0; CAMP.defend = false; CAMP.uid = 100; CAMP.pzN = 0; campZone(null);
   Object.assign(FR, { respT: 0, lost: 0, march: false, st: -1, S: null, t: 0, sec: 0, wave: 0, pts: FR_START, earned: 0, up: new Set(), ammo: {}, arm: false, smokeCd: 0, queue: [], tree: false, card: false, kills: { inf: 0, veh: 0 }, homes: [], waveT: 0, over: false, taken: false });
   frSecStats();
@@ -6944,6 +6992,7 @@ function frReset() {
 function frStart() {
   if (cmOn()) return cmStart();
   if (labOn()) return labStart();
+  if (mrOn()) return mrStart();
   FR.stages = frStages();
   for (const t of frMine()) { t.P0 = STATS[t.statK] || t.P0; t.hp0 = frHp0(t); t.maxHp = 0; frApplyVeh(t); t.hp = t.lagHp = t.maxHp; }
   frSquadFill(true); frHomes();
@@ -6963,8 +7012,8 @@ function frFrame(real) {
   const fr = frOn() && state !== 'intro';
   if (fr) { sun.position.set(cam.target.x - 40, 38, cam.target.z - 25); sun.target.position.set(cam.target.x, 0, cam.target.z); }
   else if (sun.target.position.lengthSq()) { sun.position.set(-40, 38, -25); sun.target.position.set(0, 0, 0); }
-  frDotsUpd(); nestUi();
-  const B = $('#frUp'), show = fr && !cmOn() && state === 'play' && FR.S && (FR.S.brk || (FR_SHORT && FR.S.prep && !FR.card) || (FR.S.secEnd && !FR.card)) && !FR.tree;
+  frDotsUpd(); nestUi(); mrUi();
+  const B = $('#frUp'), show = fr && !cmOn() && state === 'play' && FR.S && (mrOn() ? FR.S.brk && !MR.need[MP.gone ? 0 : MP.slot] || (FR.S.take && !MR.hot) : FR.S.brk || (FR_SHORT && FR.S.prep && !FR.card) || (FR.S.secEnd && !FR.card)) && !FR.tree;
   if (B.hidden === !!show) B.hidden = !show;
 }
 // ---------- Прокачка: дерево ----------
@@ -7017,7 +7066,7 @@ const FR_NODE = {};
 for (const k in FR_TREE) for (const b of FR_TREE[k]) b.n.forEach((n, i) => { n.req = i ? b.n[i - 1].id : null; n.tab = k; FR_NODE[n.id] = n; });
 const FR_REFILL = 6; // ★ за бійця при поповненні
 // вкладка техніки = тип машини (cls); загону — 'inf'
-const frClsList = () => MP.on ? [FR.picks[MP.slot]] : [...new Set(FR.picks)];
+const frClsList = () => MP.on ? [...new Set(mrPicks(MP.slot))] : [...new Set(FR.picks)];
 const frIsAA = () => frClsOf(FR.tab) === 'aa';
 const frNodeHas = (n, cls) => n.tab === 'veh' ? frHasC(cls, n.id) : frHas(n.id);
 function frNodeSt(n, cls = FR.tab) {
@@ -7147,8 +7196,8 @@ function frTreeDraw() {
   const btn = st === 'own' ? '<button disabled>Куплено</button>' : st === 'na' ? '<button disabled>Недоступно для зенітки</button>'
     : st === 'lock' ? `<button disabled>Спершу: ${FR_NODE[n.req].nm}</button>`
     : `<button id="frBuy"${FR.pts < n.c ? ' disabled' : ''}>${FR.pts < n.c ? `Треба ${n.c} ★ (є ${FR.pts})` : `Покращити · ${n.c} ★`}</button>`;
-  const miss = FR.menu || mpGuest() ? 0 : frMissing(), rc = miss * FR_REFILL, old = C.querySelector('.ftm'), top = old ? old.scrollTop : 0;
-  const tabs = `<div class="ftt">${cl.map(c => `<button data-tab="${c}" class="${FR.tab === c ? 'on' : ''}">${vn(c)}</button>`).join('')}${mpGuest() ? '' : `<button data-tab="inf" class="${inf ? 'on' : ''}">Загін${FR.menu ? '' : ' · ' + frSquad().length}</button>`}${supOn() ? `<button data-tab="sup" class="${FR.tab === 'sup' ? 'on' : ''}">${cl.length > 2 ? 'Авіація' : 'Підтримка'}</button>` : ''}</div>`;
+  const miss = FR.menu || MP.on ? 0 : frMissing(), rc = miss * FR_REFILL, old = C.querySelector('.ftm'), top = old ? old.scrollTop : 0;
+  const tabs = `<div class="ftt">${cl.map(c => `<button data-tab="${c}" class="${FR.tab === c ? 'on' : ''}">${vn(c)}</button>`).join('')}<button data-tab="inf" class="${inf ? 'on' : ''}">Загін${FR.menu ? '' : ' · ' + frSquad().filter(mpCtl).length}</button>${supOn() ? `<button data-tab="sup" class="${FR.tab === 'sup' ? 'on' : ''}">${cl.length > 2 ? 'Авіація' : 'Підтримка'}</button>` : ''}</div>`;
   C.innerHTML = `<div class="fth"><h2>Прокачка</h2>${low ? tabs : ''}<span class="num" aria-label="Доступно зірок">★ ${FR.pts}</span><button class="cx" aria-label="Закрити">✕</button></div>${low ? '' : tabs}
     <div class="ftb"><div class="ftp">${pic ? `<img src="${pic}" alt="">` : `<div class="ph">${inf ? ICON.rifle : ICON.tank}</div>`}<div class="ps">${then.filter(r => !r[2]).map((r, i) => `<div>${r[0]}<b class="${r[1] !== now[i][1] ? 'up' : ''}">${now[i][1]}</b></div>`).join('')}</div></div>
     <div class="ftm"><div class="ftg" style="height:${TH}px"><svg viewBox="0 0 100 ${TH}" preserveAspectRatio="none">${L}</svg>${N}</div></div>
@@ -7172,7 +7221,7 @@ function frBuy(n) {
   else if (n.tab === 'veh') { for (const t of frMine()) if (t.frCls === FR.tab) frApplyVeh(t); }
   // загону — зброя й захист одразу; нові бійці — лише ті, що куплені (загиблих повертає «Поповнити»)
   else { frSquadFill(false, n.id === 'i1' || n.id === 'i3' ? 2 : 0, n.id === 'i2'); frHomes(); }
-  if (n.id === 'i2' && !FR.menu) for (const s of frSquad()) if (s.at) s.rockets = 2;
+  if (n.id === 'i2' && !FR.menu) for (const s of frSquad()) if (s.at && (!mrOn() || mrOwner(s) === (MP.buyG ? 1 : 0))) s.rockets = 2;
   FR.newN = n.id; // щойно куплений вузол спалахує
   const nx = Object.values(FR_NODE).find(m => m.req === n.id); if (nx) FR.selN = nx.id;
   frTreeDraw();
@@ -7674,13 +7723,13 @@ $('#cback').onclick = () => { cmLeave(); $('#camps').hidden = true; $('#intro').
 // Два шляхи одразу: пряме з'єднання телефон—телефон (WebRTC через PeerJS) і запасний через проміжний сервер (MQTT),
 // бо мобільні мережі часто не пускають пряме. Йдемо прямим, коли воно є. Хост рахує весь бій, друг бачить копію і шле накази.
 // Поза інтернетом (localhost, тест) — BroadcastChannel між вкладками одного браузера.
-const MP_PROTO = 3, MP_PEER = 'tb2x2-', MP_LIB = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+const MP_PROTO = 4, MP_PEER = 'tb2x2-', MP_LIB = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
 const MP_LIB2 = 'https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js'; // запасний шлях: загальнодоступні MQTT-сервери
 const MP_RELAY = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
-const MP_BLUE = 0x4a90ff, MP_DROP = 30; // колір друга; через скільки секунд без зв'язку друг вважається таким, що вийшов
+const MP_BLUE = 0x4a90ff, MP_DROP = 60; // колір друга; через скільки секунд без зв'язку друг вважається таким, що вийшов
 const MP = { on: false, host: false, slot: 0, link: null, up: false, code: '', nick: '', cls: 'med', nat: 'us', ready: false, other: null, go: 0, started: false,
   lastIn: 0, rtt: 0, pg: 0, pgT: {}, iv: 0, seed: 1, ev: [], sendT: 0, nid: 1, byId: new Map(), gp: 0, gup: new Set(), gTree: false, gone: false, stall: false,
-  stallT: 0, f: null, fAt: 0, rec: 0, sh: new Map(), who: 0, buyG: false, hsave: null, upKey: '', downAt: 0, end: false };
+  stallT: 0, f: null, fAt: 0, rec: 0, run: null, cont: false, sh: new Map(), who: 0, buyG: false, hsave: null, upKey: '', downAt: 0, end: false };
 const mpEsc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const mpLocal = () => /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[#&]local\b/.test(location.hash);
 const mpGuest = () => MP.on && !MP.host;
@@ -7803,7 +7852,7 @@ function mpLost() { MP.other = null; MP.ready = false; MP.go = 0; $('#mpGo').hid
   addEventListener('online', () => wake(1e6)); }
 function mpSend(o) { if (MP.link) MP.link.send(o); }
 function mpHello() { mpSend({ t: 'hi', v: MP_PROTO, nick: MP.nick, cls: MP.cls, ready: MP.ready }); }
-function mpLobbySend() { if (MP.host) mpSend({ t: 'lb', v: MP_PROTO, nick: MP.nick, cls: MP.cls, ready: MP.ready, nat: MP.nat, go: MP.go, seed: MP.seed }); }
+function mpLobbySend() { if (MP.host) mpSend({ t: 'lb', v: MP_PROTO, nick: MP.nick, cls: MP.cls, ready: MP.ready, nat: MP.nat, go: MP.go, seed: MP.seed, run: MP.cont && mrLoad() ? { p: mrLoad().p, picks: mrLoad().picks } : 0 }); }
 // усе, що прийшло від друга, — неперевірене: беремо лише відомі значення
 const mpNick = v => (typeof v === 'string' ? v : '').replace(/[<>&"'\u0000-\u001f]/g, '').trim().slice(0, 16) || 'Гравець';
 const mpCls = v => FR_CLS[v] ? v : 'med';
@@ -7827,7 +7876,7 @@ function mpMsg(o) {
       if (MP.host || MP.started) return;
       if (o.v !== MP_PROTO) { MP.old = true; mpDraw(); return; }
       MP.other = { nick: mpNick(o.nick), cls: mpCls(o.cls), ready: o.ready === true };
-      MP.nat = FR_VEH[o.nat] ? o.nat : 'us'; MP.seed = o.seed >>> 0 || 1;
+      MP.nat = FR_VEH[o.nat] ? o.nat : 'us'; MP.seed = o.seed >>> 0 || 1; MP.run = o.run ? mrRun(o.run) : null;
       if (o.go && !MP.go && MP.ready) mpCount(); else if (!o.go && MP.go) { MP.go = 0; $('#mpGo').hidden = true; }
       mpDraw(); return;
     case 's': if (mpGuest()) mpApply(o); return;
@@ -7880,6 +7929,7 @@ async function mpEnter(code, host) {
   mpDraw();
 }
 function mpLeave() {
+  mrRestore(); $('#mrLob').hidden = true; MP.run = null; MP.cont = false;
   clearInterval(MP.iv); if (MP.link) MP.link.close(); MP.link = null;
   Object.assign(MP, { up: false, other: null, ready: false, go: 0, started: false, on: false, gone: false, stall: false, end: false });
   $('#mpGo').hidden = true; $('#mpWait').hidden = true; $('#mpHud').hidden = true; document.body.classList.remove('mp', 'mpg');
@@ -7913,6 +7963,7 @@ function mpDraw() {
   $('#mpNat').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.nat === MP.nat); b.disabled = !MP.host || MP.ready; });
   const ch = Object.entries(FR_CLS).map(([k, c]) => `<button data-cls="${k}" class="${MP.cls === k ? 'on' : ''}" ${MP.ready ? 'disabled' : ''}><b>${mpEsc(k === 'aa' ? FR_VEH[MP.nat][k][1] : c.nm + ': ' + FR_VEH[MP.nat][k][1])}</b><small>${mpEsc(c.d)}</small></button>`).join('');
   if (ch !== MP.clsH) { MP.clsH = ch; $('#mpCls').innerHTML = ch; $('#mpCls').querySelectorAll('button').forEach(b => b.onclick = () => { MP.cls = b.dataset.cls; mpSave(); MP.host ? mpLobbySend() : mpHello(); mpDraw(); }); }
+  { const R = MP.host ? mrLoad() : MP.run, C = $('#mpCont'), t = R ? `з точки «${FRM_MP.zones[R.p].name}», хвиля ${R.p * 3 + 1}` : ''; C.hidden = !R; C.disabled = !MP.host || MP.ready; C.setAttribute('aria-pressed', !!(MP.host ? MP.cont : R)); const h = MP.host ? (MP.cont ? '✓ ' : '') + 'Продовжити ' + t : 'Хост продовжує ' + t; if (R && C.textContent !== h) C.textContent = h; }
   const B = $('#mpReady'); B.classList.toggle('on', MP.ready); B.disabled = !o; B.textContent = !o ? (MP.host ? 'Чекаємо на друга…' : 'Шукаю лобі…') : MP.ready ? '✓ Готово · скасувати' : 'Готово';
   const lag = MP.rtt && o ? ` · затримка ${MP.rtt} мс` : '';
   const now = performance.now();
@@ -7934,6 +7985,7 @@ $('#mpJoin').onclick = () => {
 $('#mpCode').onkeydown = e => { if (e.key === 'Enter') $('#mpJoin').onclick(); };
 $('#mpReady').onclick = () => { if (!MP.other || !MP.up) return; MP.ready = !MP.ready; if (MP.host) { mpLobbySend(); mpCheckGo(); } else { mpHello(); if (!MP.ready) { MP.go = 0; $('#mpGo').hidden = true; } } mpDraw(); };
 $('#mpNat').querySelectorAll('button').forEach(b => b.onclick = () => { if (!MP.host || MP.ready) return; MP.nat = b.dataset.nat; MP.clsH = ''; mpSave(); mpLobbySend(); mpDraw(); });
+$('#mpCont').onclick = () => { if (!MP.host || MP.ready) return; MP.cont = !MP.cont; mpLobbySend(); mpDraw(); };
 $('#mpCopy').onclick = () => {
   const url = location.href.split('#')[0] + '#mp-' + MP.code.toLowerCase(), m = $('#mpCopyMsg');
   const show = ok => { m.hidden = false; m.textContent = ok ? 'Скопійовано. Надішли другу: ' + url : 'Скопіюй вручну: ' + url; };
@@ -7953,19 +8005,20 @@ const mpObHash = () => obstacles.reduce((h, o) => (h * 31 + Math.round((o.x || 0
 function mpBegin() {
   if (MP.started) return;
   MP.started = true; MP.on = true; MP.slot = MP.host ? 0 : 1; MP.gone = false; MP.end = false; MP.ev = []; MP.byId = new Map(); MP.nid = 1; MP.sh = new Map();
-  MP.gp = FR_START; MP.gup = new Set(); MP.gTree = false; MP.f = null; MP.upKey = ''; MP.stall = false; MP.lastIn = performance.now();
-  cmLeave(); FR.lab = false; FR.nat = MP.nat;
-  FR.picks = MP.host ? [MP.cls, MP.other.cls] : [MP.other.cls, MP.cls];
+  if (MP.host) MP.run = MP.cont ? mrLoad() : null;
+  MP.gp = MP.run && MP.host ? MP.run.pts[1] : MR_START; MP.gup = new Set(MP.run && MP.host ? MP.run.up[1] : []); MP.buyG = false; MR.gst = -1; MP.gTree = false; MP.f = null; MP.upKey = ''; MP.stall = false; MP.lastIn = performance.now();
+  cmLeave(); FR.lab = false; MR.keep = { nat: FR.nat, picks: FR.picks }; FR.nat = MP.nat;
+  FR.picks = MP.host ? [MP.cls, MP.other.cls] : [MP.other.cls, MP.cls]; if (MP.run) FR.picks.push(...MP.run.picks.slice(2));
   subOv().forEach(o => o.hidden = true); $('#mpGo').hidden = true; document.body.classList.add('mp'); document.body.classList.toggle('mpg', !MP.host);
   speed = 1; $('#spd').textContent = '×1';
   CAMP.fr = true; CAMP.wv = false; TMAP = null;
   mpSeeded(MP.seed, () => startMode('camp'));
   MP.obH = mpObHash();
-  if (MP.host) { for (const t of tanks) if (t.frSlot != null) { t.mpSlot = t.frSlot; mpPaint(t); } }
+  if (MP.host) { for (const t of tanks) if (t.frSlot != null) { t.mpSlot = t.frSlot % 2; mpPaint(t); } }
   else { // у друга своїх юнітів нема: усе приходить від хоста
     for (const t of tanks) { scene.remove(t.g, t.flag, t.line); if (t.bar) t.bar.d.remove(); }
     for (const s of soldiers) scene.remove(s.g);
-    tanks = []; soldiers = []; sel.clear(); FR.up = new Set(); FR.pts = 0;
+    tanks = []; soldiers = []; sel.clear(); FR.up = new Set(); FR.pts = 0; FR.queue = [];
   }
   mpHud(); menuReset();
 }
@@ -7987,8 +8040,7 @@ function mpHud() {
 // чим цей гравець може керувати: друг — лише своїм танком; піхота й споруди — хоста
 function mpCtl(u) {
   if (!MP.on || MP.gone) return true;
-  if (tanks.includes(u)) return u.team !== 'g' || (u.mpSlot ?? 0) === MP.slot;
-  return MP.host;
+  return u.team !== 'g' || mrMine(u);
 }
 // хост: номер для кожного юніта
 const mpId = u => { if (!u.mid) { u.mid = MP.nid++; MP.byId.set(u.mid, u); } return u.mid; };
@@ -8019,6 +8071,8 @@ const MP_FX = {
   label: [() => label, f => label = f], addCrater: [() => addCrater, f => addCrater = f], waterSplash: [() => waterSplash, f => waterSplash = f], smallBoom: [() => smallBoom, f => smallBoom = f],
   sGun: [() => sGun, f => sGun = f], sRic: [() => sRic, f => sRic = f], sNoPen: [() => sNoPen, f => sNoPen = f], sPen: [() => sPen, f => sPen = f], sClink: [() => sClink, f => sClink = f],
   sGround: [() => sGround, f => sGround = f], sWall: [() => sWall, f => sWall = f], sBoom: [() => sBoom, f => sBoom = f], sThunk: [() => sThunk, f => sThunk = f],
+  heBoom: [() => heBoom, f => heBoom = f], heMuzzle: [() => heMuzzle, f => heMuzzle = f], frSmoke: [() => frSmoke, f => frSmoke = f], rifleFlash: [() => rifleFlash, f => rifleFlash = f],
+  lookHitV: [() => lookHitV, f => lookHitV = f], lookPock: [() => lookPock, f => lookPock = f], lookWall: [() => lookWall, f => lookWall = f], fenceBreak: [() => fenceBreak, f => fenceBreak = f],
   sfx: [() => sfx, f => sfx = f], sRifle: [() => sRifle, f => sRifle = f], crushOb: [() => crushOb, f => crushOb = f], topple: [() => topple, f => topple = f]
 };
 const MP_FXO = {}; let mpDepth = 0;
@@ -8043,7 +8097,8 @@ function mpClean(html) {
 const _kill = kill;
 kill = function (t, by, face, why) {
   const fl = flying.length;
-  MP.who = mpHostOn() && by && by.mpSlot === 1 ? 1 : 0;
+  if (mrOn() && t.team === 'g') MR.lost++;
+  MP.who = mpHostOn() && by && (by.nest ? by.crew.some(s => s.own === 1) : (by.mpSlot === 1 || by.own === 1)) ? 1 : 0;
   try { _kill(t, by, face, why); } finally { MP.who = 0; }
   if (mpHostOn()) { const f = flying.length > fl ? flying[flying.length - 1] : null; MP.ev.push(['K', [mpId(t), f && f.o === t.turret ? [f.v.x, f.v.y, f.v.z, f.w.x, f.w.y, f.w.z].map(r2) : 0]]); }
 };
@@ -8054,13 +8109,13 @@ frSoldierDied = function (s, byTeam) {
 };
 const _frAward = frAward;
 frAward = function (n, pos) {
-  if (mpHostOn() && MP.who === 1) { MP.gp += n; if (pos) label('+' + n + ' ★', upY(pos, 4), '#8fc0ff', true); return; }
-  return _frAward(n, pos);
+  if (mpHostOn() && MP.who === 1) { MP.gp += n; MR.loot[1] += n; if (pos) label('+' + n + ' ★', upY(pos, 4), '#8fc0ff', true); return; }
+  MR.loot[0] += n; return _frAward(n, pos);
 };
 const _frBreak = frBreak;
 frBreak = function (S) { _frBreak(S); if (mpHostOn()) MP.gp += FR.lastBonus || 0; }; // бонус за хвилю — обом
 const _frVehicle = frVehicle;
-frVehicle = function (x, z, slot = 0) { const t = _frVehicle(x, z, slot); if (MP.on && MP.host) { t.mpSlot = MP.gone ? 0 : slot; mpPaint(t); } return t; };
+frVehicle = function (x, z, slot = 0) { const t = _frVehicle(x, z, slot); if (MP.on && MP.host) { t.mpSlot = MP.gone ? 0 : slot % 2; mpPaint(t); } return t; };
 const _campUnit = campUnit;
 campUnit = function (team, key, x, z, grp) { const t = _campUnit(team, key, x, z, grp); t.mk = key; return t; };
 const _frBan = frBan;
@@ -8069,49 +8124,40 @@ frBan = function () { return mpGuest() ? (MP.f ? MP.f.ban : '') : _frBan(); };
 const MP_CMD = {
   groupOrder: [() => groupOrder, f => groupOrder = f], targetOrder: [() => targetOrder, f => targetOrder = f], holdOrder: [() => holdOrder, f => holdOrder = f],
   attackOrder: [() => attackOrder, f => attackOrder = f], retreatOrder: [() => retreatOrder, f => retreatOrder = f], setOrder: [() => setOrder, f => setOrder = f],
-  frHeAim: [() => frHeAim, f => frHeAim = f], frSmokeAim: [() => frSmokeAim, f => frSmokeAim = f], frBuy: [() => frBuy, f => frBuy = f]
+  frHeAim: [() => frHeAim, f => frHeAim = f], frSmokeAim: [() => frSmokeAim, f => frSmokeAim = f], frBuy: [() => frBuy, f => frBuy = f],
+  infOrder: [() => infOrder, f => infOrder = f], frInfHold: [() => frInfHold, f => frInfHold = f], nestSend: [() => nestSend, f => nestSend = f], nestTarget: [() => nestTarget, f => nestTarget = f]
 };
 const MP_CMDO = {};
 for (const [k, [get, set]] of Object.entries(MP_CMD)) {
   const f = get(); MP_CMDO[k] = f;
   set(function (...a) {
     if (!mpGuest() || MP.applying) return f.apply(this, a);
-    if (k === 'frBuy') { const n = a[0]; if (n && n.id && frNodeSt(n) === 'av' && FR.pts >= n.c) { mpSend({ t: 'c', k, a: [n.id] }); FR.pts -= n.c; FR.up.add(n.tab === 'veh' ? FR.tab + ':' + n.id : n.id); MP.upKey = ''; MP.buyT = performance.now(); FR.newN = n.id; frTreeDraw(); } return; }
+    if (k === 'frBuy') { const n = a[0]; if (n && n.id && frNodeSt(n) === 'av' && FR.pts >= n.c) { mpSend({ t: 'c', k, a: [n.id, FR.tab] }); FR.pts -= n.c; FR.up.add(n.tab === 'veh' ? FR.tab + ':' + n.id : n.id); MP.upKey = ''; MP.buyT = performance.now(); FR.newN = n.id; frTreeDraw(); } return; }
     mpSend({ t: 'c', k, a: a.map(mpEnc), s: [...sel].filter(u => u.mid).map(u => u.mid) });
+    if (k === 'groupOrder' && a[0]) puff(V(a[0].x, gY(a[0]) + .3, a[0].z), { color: 0xffe08a, size: .5, max: .5, grow: 4, op: .7 });
     if (k === 'setOrder' && a[0] && a[1]) { a[0].order = a[1].clone(); a[0].hold = false; } // одразу видно свою лінію
   });
 }
 const _frMenu = frMenu;
 frMenu = function (a) {
-  if (mpGuest() && a === 'ammo') { mpSend({ t: 'c', k: 'ammo', a: [], s: [...sel].filter(u => u.mid).map(u => u.mid) }); return renderMenu(); }
+  if (mpGuest() && (a === 'ammo' || a === 'esc')) { mpSend({ t: 'c', k: a, a: [], s: [...sel].filter(u => u.mid).map(u => u.mid) }); return a === 'esc' ? afterOrder() : renderMenu(); }
   return _frMenu(a);
 };
 // хост виконує наказ друга: лише для його машин
 function mpExec(o) {
   const k = o.k; MP.lastCmd = k;
-  if (typeof k !== 'string' || !(k in MP_CMDO || k === 'ammo')) return;
-  const mine = u => u && tanks.includes(u) && u.alive && u.mpSlot === 1;
-  if (k === 'frBuy') return mpHostBuy(String((o.a || [])[0]));
-  const gs = (Array.isArray(o.s) ? o.s : []).map(id => MP.byId.get(id)).filter(mine);
-  let a = (Array.isArray(o.a) ? o.a : []).map(mpDec);
-  if (['targetOrder', 'holdOrder', 'attackOrder', 'retreatOrder'].includes(k)) a[0] = (Array.isArray(a[0]) ? a[0] : []).filter(mine);
-  if (k === 'setOrder' && !mine(a[0])) return;
-  if (k === 'targetOrder' && !a[1]) return;
-  if (k === 'setOrder' || k === 'groupOrder' || k === 'frHeAim' || k === 'frSmokeAim') { const p = k === 'setOrder' ? a[1] : a[0]; if (!p || !p.isVector3) return; p.x = clamp(p.x, FB.x0, FB.x1); p.z = clamp(p.z, FB.z0, FB.z1); }
-  const keep = [...sel]; sel.clear(); gs.forEach(u => sel.add(u));
-  try { if (k === 'ammo') _frMenu('ammo'); else MP_CMDO[k](...a); }
-  finally { sel.clear(); keep.forEach(u => sel.add(u)); }
-  if (k === 'holdOrder' && a[0].length) a[0].forEach(mpPaint);
+  if (typeof k !== 'string' || !(Object.prototype.hasOwnProperty.call(MP_CMDO, k) || ['ammo', 'esc', 'ready', 'pick'].includes(k))) return;
+  return mrExec(k, o);
 }
 // покупка друга: його зірки й поліпшення окремо від хостових
-function mpHostBuy(id) {
-  const n = FR_NODE[id]; if (!n || n.tab !== 'veh') return;
+function mpHostBuy(id, tab) {
+  const n = Object.prototype.hasOwnProperty.call(FR_NODE, id) && FR_NODE[id]; if (!n || n.tab === 'sup') return; if (n.tab === 'veh' && !mrPicks(1).includes(tab)) return;
   const sv = { pts: FR.pts, up: FR.up, tab: FR.tab, selN: FR.selN, newN: FR.newN }, draw = frTreeDraw;
-  MP.hsave = FR.up; FR.pts = MP.gp; FR.up = MP.gup; FR.tab = FR.picks[1]; MP.buyG = true; frTreeDraw = () => { };
-  try { MP_CMDO.frBuy(n); } finally { frTreeDraw = draw; MP.buyG = false; MP.gp = FR.pts; MP.gup = FR.up; Object.assign(FR, sv); }
+  MP.hsave = FR.up; FR.pts = MP.gp; FR.up = MP.gup; FR.tab = n.tab === 'veh' ? tab : 'inf'; MP.buyG = true; const as = MR.as; MR.as = 1; frTreeDraw = () => { };
+  try { MP_CMDO.frBuy(n); } finally { frTreeDraw = draw; MP.buyG = false; MR.as = as; MP.gp = FR.pts; MP.gup = FR.up; Object.assign(FR, sv); }
 }
 // поліпшення машини: у мультиплеєрі — свої в кожного гравця
-const mpUpOf = t => MP.on && MP.host && t && t.mpSlot === 1 && !MP.gone ? MP.gup : MP.buyG ? MP.hsave : FR.up;
+const mpUpOf = t => MP.on && t ? mrUps(mrOwner(t)) : FR.up;
 
 // хост: знімок бою 10 разів на секунду + усі події між знімками
 function mpHostFrame(real) {
@@ -8126,13 +8172,13 @@ function mpHostFrame(real) {
   for (const id of MP.sh.keys()) if (!live.has(id)) { MP.sh.delete(id); MP.ev.push(['she', [id]]); }
   if ((MP.sendT -= real) > 0 || !MP.up) return;
   MP.sendT = MP.link && MP.link.slow() ? .15 : .1; // запасним шляхом — трохи рідше
-  const T = tanks.map(t => [mpId(t), t.mk || (t.kind === 'apc' ? 'sdkfz' : 'pz4'), t.team === 'g' ? 0 : 1, t.armK === 'jumbo' ? 1 : 0, t.mpSlot ?? -1, t.frSlot ?? -1, String(t.name || '').slice(0, 40),
+  const T = tanks.map(t => !t.alive && t.mpDead ? [mpId(t), 0, r2(t.g.position.x), r2(t.g.position.z)] : (t.mpDead = !t.alive, [mpId(t), t.mk || (t.kind === 'apc' ? 'sdkfz' : 'pz4'), t.team === 'g' ? 0 : 1, t.armK === 'jumbo' ? 1 : 0, t.mpSlot ?? -1, t.frSlot ?? -1, String(t.name || '').slice(0, 40),
     r2(t.g.position.x), r2(t.g.position.y), r2(t.g.position.z), r3(t.g.rotation.y), r3(t.g.rotation.x), r3(t.g.rotation.z), r3(t.turret ? t.turret.rotation.y : 0),
-    Math.round(t.hp), Math.round(t.maxHp), t.alive ? 1 : 0, t.flag.visible ? [r2(t.flag.position.x), r2(t.flag.position.z)] : 0, t.line.visible && t.order ? [r2(t.order.x), r2(t.order.z)] : 0, t.hold ? 1 : 0, t.brk ? 1 : 0]);
-  const S = soldiers.map(s => [mpId(s), s.team === 'g' ? 0 : 1, s.at ? 1 : 0, r2(s.g.position.x), r2(s.g.position.y), r2(s.g.position.z), r3(s.g.rotation.y), r3(s.g.rotation.x),
-    s.alive ? 1 : 0, Math.round(clamp(s.hp / (s.maxHp || 1), 0, 1) * 100), r2(s.aim || 0), r2(s.kick || 0), s.tube ? (s.tube.visible ? 1 : 0) : 0]);
-  const f = { gt: r2(gameT), st: FR.st, t: r2(FR.t), w: FR.wave, sec: FR.sec, prog: r2(CAMP.prog), card: FR.card ? $('#tctx').textContent : '',
-    ban: _frBan(), pts: MP.gp, up: [...MP.gup], over: FR.over ? 1 : 0, fb: [FB.x0, FB.x1, FB.z0, FB.z1], obh: MP.obH, ammo: FR.ammo[1] || 'auto' };
+    Math.round(t.hp), Math.round(t.maxHp), t.alive ? 1 : 0, t.flag.visible ? [r2(t.flag.position.x), r2(t.flag.position.z)] : 0, t.line.visible && t.order ? [r2(t.order.x), r2(t.order.z)] : 0, t.hold ? 1 : 0, t.brk ? 1 : 0]));
+  const S = soldiers.map(mrPackS);
+  const f = { gt: r2(gameT), st: FR.st, t: r2(FR.t), w: FR.wave, sec: FR.sec, prog: r2(CAMP.prog), card: FR.card ? 1 : 0,
+    ban: mrBan(), pts: MP.gp, up: [...MP.gup], over: FR.over ? 1 : 0, fb: [FB.x0, FB.x1, FB.z0, FB.z1], obh: MP.obH };
+  mrPack(f);
   mpSend({ t: 's', T, S, f, E: MP.ev });
   MP.ev = [];
 }
@@ -8158,12 +8204,14 @@ function mpOtherLeft() {
   if (MP.host) { // хост грає далі сам: машини друга переходять до нього й стають зеленими
     MP.gone = true; MP.stall = false; $('#mpWait').hidden = true;
     for (const t of tanks) if (t.mpSlot === 1) { t.mpSlot = 0; mpPaint(t); }
-    _feed(`<b class="b">${mpEsc(MP.other ? MP.other.nick : 'Друг')}</b> вийшов. Його танк тепер твій.`);
+    for (const k of MP.gup) FR.up.add(k); FR.pts += MP.gp; for (const s of soldiers) { s.own = 0; s.sq = 0; } MR.as = 0; if (MR.need[1]) mrPick(1, 'med');
+    for (const t of frMine()) frApplyVeh(t); frSquad().forEach(frArm);
+    _feed(`<b class="b">${mpEsc(MP.other ? MP.other.nick : 'Друг')}</b> вийшов. Його танки, бійці й ★ тепер твої.`);
     mpHud(); renderMenu();
   } else { // бій рахує хост: без нього гра закінчується
     MP.end = true; $('#mpWait').hidden = true;
     state = 'over'; $('#over').hidden = false; $('#wtitle').textContent = 'Зв\'язок втрачено';
-    $('#wsub').textContent = `${MP.other ? MP.other.nick : 'Хост'} вийшов або зник зв'язок. Бій рахував його пристрій, тому продовжити не вийде.`; $('#wstats').innerHTML = '';
+    $('#wsub').textContent = `${MP.other ? MP.other.nick : 'Хост'} вийшов або зник зв'язок. Бій рахував його пристрій. Поверніться в лобі: хост може продовжити з останньої точки.`; $('#wstats').innerHTML = ''; $('#wtitle').className = 'r'; $('#mrLob').hidden = false; frHideUi(); CAMP.over = true; $('#objm').hidden = true; tutHide();
   }
 }
 function mpQuit() { if (MP.on || MP.link) { mpLeave(); $('#mpA').hidden = false; $('#mpB').hidden = true; } }
@@ -8174,6 +8222,7 @@ function mpApply(o) {
   MP.f = o.f && typeof o.f === 'object' ? o.f : MP.f; MP.fAt = performance.now();
   const seen = new Set();
   for (const e of Array.isArray(o.T) ? o.T : []) {
+    if (Array.isArray(e) && e[1] === 0) { seen.add(e[0]); const w = MP.byId.get(e[0]); if (w) { w.mx = +e[2] || 0; w.mz = +e[3] || 0; if (w.alive) w.mDead = 1; } continue; }
     if (!Array.isArray(e) || e.length < 21) continue;
     const [id, mk, tm, jumbo, own, slot, nm, x, y, z, ry, rx, rz, tur, hp, maxHp, alive, fl, ln, hold, brk] = e;
     seen.add(id);
@@ -8186,7 +8235,7 @@ function mpApply(o) {
       tanks.push(t); MP.byId.set(id, t);
     }
     t.name = String(nm || '').replace(/[<>&"]/g, ''); t.mpSlot = own >= 0 ? own : undefined; t.frSlot = slot >= 0 ? slot : undefined; t.frPlayer = slot >= 0;
-    if (t.frPlayer) t.frCls = FR.picks[slot];
+    if (t.frPlayer) { t.frCls = FR.picks[slot]; if (t.kitK === undefined) kitApply(t); }
     t.mx = +x || 0; t.my = +y || 0; t.mz = +z || 0; t.mry = +ry || 0; t.mrx = +rx || 0; t.mrz = +rz || 0; t.mtur = +tur || 0;
     t.hp = Math.max(0, +hp || 0); t.maxHp = Math.max(1, +maxHp || 1); t.hold = !!hold; t.brk = !!brk;
     if (t.alive && !alive) t.mDead = 1;
@@ -8195,39 +8244,26 @@ function mpApply(o) {
     const pc = (t.mpSlot === 1 && !MP.gone) ? 1 : 0; if (t.paintK !== pc) { t.paintK = pc; if (t.team === 'g') mpPaint(t); }
   }
   for (const t of tanks.slice()) if (!seen.has(t.mid)) { scene.remove(t.g, t.flag, t.line); if (t.turret && t.turret.parent === scene) scene.remove(t.turret); if (t.bar) t.bar.d.remove(); tanks.splice(tanks.indexOf(t), 1); MP.byId.delete(t.mid); sel.delete(t); }
-  const seenS = new Set();
-  for (const e of Array.isArray(o.S) ? o.S : []) {
-    if (!Array.isArray(e) || e.length < 13) continue;
-    const [id, tm, at, x, y, z, ry, rx, alive, hp, aim, kick, tube] = e;
-    seenS.add(id);
-    let s = MP.byId.get(id);
-    if (!s) { s = frMakeSoldier(tm ? 'r' : 'g', +x || 0, +z || 0, !!at); s.mid = id; s.g.position.y = +y || 0; soldiers.push(s); MP.byId.set(id, s); }
-    s.mx = +x || 0; s.my = +y || 0; s.mz = +z || 0; s.mry = +ry || 0; s.aim = +aim || 0; s.kick = +kick || 0;
-    s.hp = (s.maxHp || 5) * clamp(+hp || 0, 0, 100) / 100; if (s.tube) s.tube.visible = !!tube;
-    if (s.alive && !alive) mpSolDead(s);
-  }
-  for (const s of soldiers.slice()) if (!seenS.has(s.mid)) { scene.remove(s.g); soldiers.splice(soldiers.indexOf(s), 1); MP.byId.delete(s.mid); sel.delete(s); }
+  mrApplyS(o.S);
   for (const ev of Array.isArray(o.E) ? o.E : []) try { mpEvent(ev); } catch (err) { }
   for (const t of tanks) if (t.mDead && t.alive) mpKillVis(t, null);
   mpApplyF();
 }
 function mpApplyF() {
   const f = MP.f; if (!f) return;
+  mrApplyF(f); if (MP.end) return;
   if (f.st !== FR.st && FR.stages && FR.stages[f.st]) { FR.st = f.st; FR.S = CAMP.S = FR.stages[f.st]; }
   FR.t = +f.t || 0; FR.wave = f.w | 0; CAMP.prog = +f.prog || 0;
   if (Array.isArray(f.fb) && (f.fb[2] !== FB.z0 || f.fb[3] !== FB.z1)) { Object.assign(FB, { x0: +f.fb[0], x1: +f.fb[1], z0: +f.fb[2], z1: +f.fb[3] }); fogTo(FB.x0, FB.x1, FB.z0, FB.z1); }
-  if (f.sec !== FR.sec && FRM.zones[f.sec]) { FR.sec = f.sec; const z = FRM.zones[f.sec]; campZone(z.p, z.r, z.name); }
   // зірки й поліпшення друга (поки покупка йде до хоста, лишаємо свої)
   if (performance.now() - (MP.buyT || 0) > 1500) {
     FR.pts = f.pts | 0;
     const k = Array.isArray(f.up) ? f.up.join() : ''; if (k !== MP.upKey) { MP.upKey = k; FR.up = new Set((f.up || []).map(String)); if (FR.tree) frTreeDraw(); }
   }
-  FR.ammo[1] = ['auto', 'he', 'ap'].includes(f.ammo) ? f.ammo : 'auto';
-  const C = $('#tcard'), txt = typeof f.card === 'string' ? f.card : '';
+  const C = $('#tcard'), txt = f.card && FR.S && FR.S.card || '';
   FR.card = false; // у друга картка не зупиняє гру
-  if (txt) { if ($('#tctx').textContent !== txt) $('#tctx').textContent = txt; C.hidden = false; } else if (!C.hidden && !$('#tctx').querySelector('[data-pick]')) C.hidden = true;
+  if (txt) { if (C.hidden || $('#tctx').dataset.k !== 'mr') { $('#tctx').innerHTML = txt; $('#tctx').dataset.k = 'mr'; C.classList.remove('low'); } C.hidden = false; } else if (!C.hidden && !$('#tctx').querySelector('[data-pick]')) C.hidden = true;
   if (f.obh && MP.obH && f.obh !== MP.obH && !MP.obWarn) { MP.obWarn = true; console.warn('Мапа в друга відрізняється'); }
-  if (f.over && !MP.end && state === 'play') { MP.end = true; state = 'over'; $('#over').hidden = false; $('#wtitle').textContent = 'Бій закінчено'; $('#wsub').textContent = f.ban || ''; $('#wstats').innerHTML = ''; }
 }
 function mpEvent(ev) {
   if (!Array.isArray(ev) || typeof ev[0] !== 'string' || !Array.isArray(ev[1])) return;
@@ -8255,7 +8291,10 @@ function mpEvent(ev) {
   if (k === 'label') { args[0] = String(args[0]).slice(0, 60); if (!/^#[0-9a-f]{3,8}$/i.test(args[2] || '')) args[2] = '#ffe08a'; if (!args[1] || !args[1].isVector3) return; }
   if (k === 'sfx' && typeof args[1] !== 'string' && !Array.isArray(args[1])) return;
   if (k === 'sGun' && !args[0]) return;
-  if (['boom', 'sparks', 'smoke', 'smallBoom', 'waterSplash', 'sRic', 'sNoPen', 'sPen', 'sClink', 'sGround', 'sWall', 'sBoom', 'sThunk', 'sRifle'].includes(k) && !(args[0] && args[0].isVector3)) return;
+  if (['boom', 'sparks', 'smoke', 'smallBoom', 'waterSplash', 'sRic', 'sNoPen', 'sPen', 'sClink', 'sGround', 'sWall', 'sBoom', 'sThunk', 'sRifle', 'heBoom', 'heMuzzle', 'frSmoke', 'rifleFlash', 'lookWall'].includes(k) && !(args[0] && args[0].isVector3)) return;
+  if (k === 'fenceBreak' && !(args[0] && args[0].type === 'fence')) return;
+  if (k === 'lookHitV' && !(args[0] && args[0].isVector3 && args[1] && args[1].g && args[2] && args[2].isVector3 && ['pen', 'ric', 'dent'].includes(args[3]))) return;
+  if (k === 'lookPock' && !(args[0] && args[0].g && args[1] && args[1].isVector3 && args[2] && args[2].isVector3)) return;
   if (k === 'sparks') args[1] = clamp(+args[1] || 0, 0, 40);
   if (k === 'smoke') args[1] = clamp(+args[1] || 0, 0, 20);
   f(...args);
@@ -8289,7 +8328,7 @@ function mpGuestFrame(real) {
     const p = t.g.position, dx = t.mx - p.x, dz = t.mz - p.z, far = dx * dx + dz * dz > 64;
     const ox = p.x, oz = p.z;
     if (far) p.set(t.mx, t.my, t.mz); else { p.x += dx * k; p.y += (t.my - p.y) * k; p.z += dz * k; }
-    if (t.alive) { t.g.rotation.y = far ? t.mry : angLerp(t.g.rotation.y, t.mry, k); t.g.rotation.x = t.mrx; t.g.rotation.z = t.mrz; t.h = t.g.rotation.y; if (t.turret) t.turret.rotation.y = angLerp(t.turret.rotation.y, t.mtur, k); }
+    if (t.alive) { t.g.rotation.y = far ? t.mry : angLerp(t.g.rotation.y, t.mry, k); t.g.rotation.x = t.mrx; t.g.rotation.z = t.mrz; t.h = t.g.rotation.y; if (t.turret) { t.turret.rotation.y = angLerp(t.turret.rotation.y, t.mtur, k); t.tur = t.turret.rotation.y; } }
     // сліди гусениць — самі, за рухом
     t.mTrk = (t.mTrk || 0) + Math.hypot(p.x - ox, p.z - oz);
     if (t.alive && t.mTrk > .5 && t.kind !== 'apc') { t.mTrk = 0; const s = Math.sin(t.h), c = Math.cos(t.h); addMark(p.x + c * t.hw * .8, p.z - s * t.hw * .8, t.h, t); addMark(p.x - c * t.hw * .8, p.z + s * t.hw * .8, t.h, t); }
@@ -8303,20 +8342,505 @@ function mpGuestFrame(real) {
     if (d > .02) s.walk = (s.walk || 0) + d * 6; s.h = s.g.rotation.y;
     solAnim(s);
   }
+  mrGuestFrame(real, k);
   for (const [id, s] of MP.sh) { s.life += real; s.v.y -= s.g * real; s.m.position.addScaledVector(s.v, real); s.m.lookAt(s.m.position.clone().add(s.v)); if (s.life > 6) { scene.remove(s.m); MP.sh.delete(id); } }
   stepHouseSmoke(real); stepTracers(real); stepFlying(real); stepFx(real); stepLabels(real);
   if ((panelT -= real) <= 0) { panelT = .5; renderMenu(); }
   $('#time').textContent = gameT.toFixed(1) + ' с';
 }
 // для тестів на комп'ютері (лише localhost)
-if (mpLocal()) window.__tb = { get tanks() { return tanks; }, get soldiers() { return soldiers; }, get sel() { return sel; }, get state() { return state; }, get gameT() { return gameT; }, MP, FR, obstacles: () => obstacles, mpObHash, camera, unitNo, setSpeed(v) { speed = v; }, spawn: (k, x, z) => frSpawnVeh(k, x, z, true), kill: (i, j) => kill(tanks[i], tanks[j], 'side'), frTreeOpen: () => frTreeOpen(false), FR_NODE: () => FR_NODE };
+if (mpLocal()) window.__tb = { ev: c => eval(c), get tanks() { return tanks; }, get soldiers() { return soldiers; }, get sel() { return sel; }, get cam() { return cam; }, get state() { return state; }, get gameT() { return gameT; }, MP, FR, obstacles: () => obstacles, mpObHash, camera, unitNo, setSpeed(v) { speed = v; }, spawn: (k, x, z) => frSpawnVeh(k, x, z, true), kill: (i, j) => kill(tanks[i], tanks[j], 'side'), frTreeOpen: () => frTreeOpen(false), FR_NODE: () => FR_NODE };
 // дерево прокачки друга відкрите — хост не починає наступну хвилю
 const _frTreeOpen = frTreeOpen, _frTreeClose = frTreeClose;
-frTreeOpen = function (auto) { if (MP.on) FR.tab = FR.picks[MP.slot]; _frTreeOpen(auto); if (mpGuest()) mpSend({ t: 'tr', open: true }); };
+frTreeOpen = function (auto) { if (MP.on && FR.tab !== 'inf' && !frClsList().includes(FR.tab)) FR.tab = FR.picks[MP.slot]; _frTreeOpen(auto); if (mpGuest()) mpSend({ t: 'tr', open: true }); };
 frTreeClose = function () {
   if (mpGuest()) { $('#frtree').hidden = true; FR.tree = false; mpSend({ t: 'tr', open: false }); return; }
   _frTreeClose();
 };
+
+// ---------- Похід удвох: 15 хвиль, п'ять точок (мультиплеєр) ----------
+// Рушій «Фронту» зі своєю мапою (FRM_MP), етапами й погодою. Рахує все хост; друг за номером етапу сам показує те саме.
+// Точка: доїхати й відбити (хвилі 1, 4, 7, 10, 13), потім дві хвилі оборони. Після 5-ї хвилі — другий танк, після 10-ї — третій.
+// Власник: машини — за місцем (0, 2, 4 — хост, 1, 3, 5 — друг), бійці — поле own. MR.as — від чийого імені зараз діє код.
+const MR_LAST = 15, MR_START = 150, MR_KEY = 'tankMpRun';
+const MR = { as: 0, T: 0, rdy: [false, false], need: [false, false], cd: [0, 0], left: 0, contact: false, hot: false, wx: '', keep: null, loot: [0, 0], lost: 0, res: null, gq: [], gk: '', upK: '', pickK: '', crT: 0, hup: new Set() };
+const mrOwner = u => !MP.on || MP.gone ? 0 : u.frSlot != null ? u.frSlot % 2 : u.own ? 1 : 0;
+const mrMine = u => mrOwner(u) === MR.as; // юніт того, хто зараз діє
+function mrAs(o, fn) { const a = MR.as; MR.as = MP.gone ? 0 : o; try { return fn(); } finally { MR.as = a; } }
+// поліпшення гравця o (у хоста: свої — FR.up, друга — MP.gup; під час покупки друга вони тимчасово міняються місцями)
+function mrUps(o) {
+  if (MP.gone) return FR.up;
+  if (!MP.host) return o === 1 ? FR.up : MR.hup;
+  return o === 1 ? (MP.buyG ? FR.up : MP.gup) : (MP.buyG ? MP.hsave : FR.up);
+}
+const mrPicks = o => FR.picks.filter((c, i) => c && (MP.gone || i % 2 === o));
+const mrHas = id => mrUps(MR.as).has(id) || mrPicks(MR.as).some(c => (FR_FREE[c] || []).includes(id));
+const mrN = o => MP.gone ? 2 : 1; // хто лишився сам, керує обома загонами
+
+// --- мапа: з півдня (+z) на північ. Річка z = 190, висота z = 92, церква z = 0, поле z = −100, містечко z = −217
+const FRM_MP = {
+  riv: 190, W: 60,
+  zones: [{ p: [0, 171], r: 13, name: 'Міст' }, { p: [0, 92], r: 14, name: 'Висота' }, { p: [0, 2], r: 16, name: 'Церква' }, { p: [0, -100], r: 16, name: 'Поле' }, { p: [0, -217], r: 13, name: 'Містечко' }],
+  fb: [[112, 250], [36, 200], [-56, 120], [-156, 20], [-283, -70]],
+  spawn: [116, 40, -52, -152, -279],
+  rally: [[0, 213], [0, 131], [0, 38], [0, -62], [0, -168]],
+  back: [232, 134, 42, -58, -166], // звідки підходить поповнення
+  hills: [[-44, 226, 2.2, 6], [42, 208, 2, 6], [-46, 150, 2.4, 7], [47, 134, 2.2, 6], [-50, 74, 2, 6], [50, 92, 1.8, 6], [-44, -24, 2.6, 6], [45, 22, 2.2, 6], [-40, 40, 1.8, 6],
+    [-50, -62, 2, 6], [50, -70, 2.2, 6], [-52, -140, 1.8, 6], [52, -146, 2, 6]]
+};
+const MR_DZ = 105; // містечко «Фронту» зсунуте на стільки
+const mrRoadX = z => 1.6 * Math.sin(z / 37) * sstep(22, 45, Math.abs(z)) * sstep(12, 32, Math.abs(z - 190)) * sstep(-157, -138, z);
+const mrSide = [[[-60, 36], [-30, 30], [-19, 6]], [[-60, 118], [-34, 108], [-18, 128], [0, 132]], [[60, -100], [30, -98], [0, -100], [-30, -103], [-60, -100]], [[0, 206], [-20, 212], [-38, 206], [-38, 172], [-22, 160], [0, 156]], [[0, 206], [20, 213], [38, 206], [38, 172], [24, 158], [0, 156]]];
+const mrField = [[-52, -92, -20, -64], [20, -92, 52, -62], [-52, -140, -20, -110], [20, -138, 52, -108], [-54, 134, -26, 150]]; // рілля: x0, z0, x1, z1
+function mrH(x, z) {
+  let h = .2 * (1 + Math.sin(x * .13 + 1) * Math.cos(z * .11)) + .12 * (1 + Math.sin(x * .05 - z * .07));
+  for (const [hx, hz, hh, s] of FRM_MP.hills) { const d2 = (x - hx) ** 2 + (z - hz) ** 2; if (d2 < 9 * s * s) h += hh * Math.exp(-d2 / (2 * s * s)); }
+  h *= 1 - .75 * (1 - sstep(4, 9, Math.abs(x)));
+  h += 5.2 * (1 - sstep(17, 50, Math.hypot(x * .92, z - 1))) + 6.6 * (1 - sstep(14, 42, Math.hypot(x * .88, z - 92)));
+  const d = Math.abs(z - rivZ(x));
+  if (d < RIV.hw + RIV.bank) {
+    let bed = RIV.bed; for (const fx of RIV.fords) bed = Math.max(bed, RIV.bed + (RIV.fordBed - RIV.bed) * sstep(RIV.fordHW + 4, RIV.fordHW, Math.abs(x - fx)));
+    h += (bed - h) * sstep(RIV.hw + RIV.bank, RIV.hw - 1.5, d);
+  }
+  if (d < RIV.hw + RIV.bank + 7) h += (Math.min(h, RIV.deck - .12) - h) * sstep(RIV.bridgeHW + 5, RIV.bridgeHW + 1, Math.abs(x));
+  const town = sstep(-153, -167, z);
+  return h * (1 - town) + .12 * town;
+}
+// відстань до узбіччя дороги, вулиці, ріллі чи води (менше нуля — на ній): там нема трави
+function mrRoad(x, z) {
+  let d = Math.hypot(x, z) < 30 ? Math.abs(Math.hypot(x, z) - 19) - 2.5 : 99;
+  if (Math.abs(z) > 17) d = Math.min(d, Math.abs(x - mrRoadX(z)) - 2.5);
+  for (const l of mrSide) if (Math.abs(z - l[0][1]) < 60) d = Math.min(d, cmPolyD(x, z, l) - 1.5);
+  if (z < -150) { const q = z - MR_DZ; for (const [vx, z0, z1, w] of FR_ST.v) if (q < z0 && q > z1) d = Math.min(d, Math.abs(x - vx) - w); for (const [hz, , , w] of FR_ST.h) d = Math.min(d, Math.abs(q - hz) - w); d = Math.min(d, Math.max(Math.abs(x) - 13, Math.abs(z + 217) - 13)); }
+  for (const [x0, z0, x1, z1] of mrField) d = Math.min(d, Math.max(x0 - x, x - x1, z0 - z, z - z1));
+  return Math.min(d, Math.abs(z - rivZ(x)) - RIV.hw - 1.5);
+}
+function mrTex() {
+  if (TERR.mrTex) return TERR.mrTex;
+  const S = 1024, H = 3072, c = document.createElement('canvas'); c.width = S; c.height = H;
+  const x = c.getContext('2d'), Wm = (TERR.NX - 1) * TERR.cs, Dm = (TERR.NZ - 1) * TERR.cs, kx = S / Wm, kz = H / Dm, k = (kx + kz) / 2, P = (wx, wz) => [(wx - TERR.ox) * kx, (wz - TERR.oz) * kz];
+  x.fillStyle = '#76793a'; x.fillRect(0, 0, S, H);
+  const cols = ['#6a7334', '#86803f', '#8f8448', '#5f6d30', '#7b703a', '#97884e', '#5b6a2c'];
+  for (let i = 0; i < 5200; i++) { x.globalAlpha = rnd(.08, .26); x.fillStyle = cols[i % cols.length]; x.beginPath(); x.ellipse(rnd(0, S), rnd(0, H), rnd(4, 34), rnd(4, 24), 0, 0, TAU); x.fill(); }
+  x.globalAlpha = 1;
+  for (const [x0, z0, x1, z1] of mrField) {
+    const [a, b] = P(x0, z0), [a1, b1] = P(x1, z1); x.fillStyle = '#a08d45'; x.globalAlpha = .85; x.fillRect(a, b, a1 - a, b1 - b);
+    x.strokeStyle = '#6f6030'; x.globalAlpha = .45; x.lineWidth = 2; for (let u = a + 4; u < a1; u += 9) { x.beginPath(); x.moveTo(u, b); x.lineTo(u, b1); x.stroke(); } x.globalAlpha = 1;
+  }
+  const line = (pts, w, col) => { x.strokeStyle = col; x.lineWidth = w * k; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...P(...p)) : x.moveTo(...P(...p))); x.stroke(); };
+  const riv = []; for (let u = -70; u <= 70; u += 2) riv.push([u, rivZ(u)]);
+  for (const l of mrSide) { line(l, 3, 'rgba(176,145,92,.7)'); line(l, 1.3, 'rgba(200,170,110,.35)'); }
+  line(riv, (RIV.hw + RIV.bank + 1.5) * 2, 'rgba(104,88,56,.75)'); line(riv, (RIV.hw + 1) * 2, '#54472f');
+  const rd = (z0, z1) => { const a = []; for (let z = z0; z >= z1; z -= 3) a.push([mrRoadX(z), z]); return a; };
+  for (const [z0, z1] of [[262, 19], [-19, -157]]) { line(rd(z0, z1), 5, '#b0915c'); line(rd(z0, z1), 2.4, 'rgba(200,170,110,.45)'); }
+  x.strokeStyle = '#b0915c'; x.lineWidth = 5 * k; x.beginPath(); x.ellipse(...P(0, 0), 19 * kx, 19 * kz, 0, 0, TAU); x.stroke();
+  x.fillStyle = '#687538'; x.beginPath(); x.ellipse(...P(0, 0), 16 * kx, 16 * kz, 0, 0, TAU); x.fill();
+  for (const [vx, z0, z1, w] of FR_ST.v) line([[vx, z0 + MR_DZ], [vx, z1 + MR_DZ]], w * 2, '#8d8270');
+  for (const [hz, x0, x1, w] of FR_ST.h) line([[x0, hz + MR_DZ], [x1, hz + MR_DZ]], w * 2, '#8d8270');
+  { const [a, b] = P(-13, -230), [a1, b1] = P(13, -204); x.fillStyle = '#9a8f7c'; x.fillRect(a, b, a1 - a, b1 - b); }
+  for (let i = 0; i < 1400; i++) { x.fillStyle = `rgba(${Math.random() < .5 ? '60,52,42' : '200,190,170'},${rnd(.08, .2)})`; const wx = rnd(-56, 56), wz = rnd(-157, -285); if (mrRoad(wx, wz) > 0) continue; const [ax, az] = P(wx, wz); x.fillRect(ax, az, 3, 2); }
+  for (let i = 0; i < 90; i++) { const [px, pz] = P(rnd(-55, 55), rnd(-150, 160)); x.fillStyle = 'rgba(60,45,25,.3)'; x.beginPath(); x.arc(px, pz, rnd(5, 12), 0, TAU); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return TERR.mrTex = t;
+}
+function mrFree(x, z, m) {
+  if (Math.abs(x) > 57 || z > 246 || z < -280 || mrRoad(x, z) < m) return false;
+  if (Math.abs(z - rivZ(x)) < RIV.hw + RIV.bank + m || (Math.abs(z - 190) < 26 && (Math.abs(x) < 9 + m || RIV.fords.some(f => Math.abs(x - f) < 7 + m)))) return false;
+  if (FRM_MP.zones.some(q => Math.hypot(x - q.p[0], z - q.p[1]) < q.r * .6) || Math.hypot(x, z - 92) < 26) return false;
+  return !obstacles.some(o => Math.abs(x - o.x) < o.w / 2 + m && Math.abs(z - o.z) < o.d / 2 + m);
+}
+// в обох гравців мапа однакова: випадковість — від спільного зерна, незалежно від того, у що хто грав раніше
+function mrBuild() { mpSeeded(MP.seed + 77, mrBuild0); }
+function mrBuild0() {
+  TERR.hills = []; TERR.pads = [];
+  terrFill(mrH); frBuildChurch(NEST.spots);
+  const pick = a => a[Math.floor(Math.random() * a.length)], bag = (x, z, w, d) => addOb('bags', x, z, w, d);
+  const H = (k, x, z, ry) => addOb(k.includes('ruin') ? 'ruin' : 'house', x, z, 6, 6, k, ry);
+  const row = (x, z, n, along) => { for (let i = 0; i < n; i++) fence(x + (along ? i * 3 : 0), z + (along ? 0 : i * 3), along); };
+  // 1) міст: німці на північному березі
+  nestAdd('nest', 8.5, 161); nestAdd('gun', -8, 163);
+  for (const [x, z, w, d] of [[-7.5, 176, 4.2, .5], [7.5, 176, 4.2, .5], [-12.4, 175.4, 4.2, .5], [12.4, 175.4, 4.2, .5], [-7, 155.5, 4.2, .5], [6.5, 154.5, 4.2, .5], [12, 157, 4.2, .5], [-13.5, 158, .5, 4.2], [15.5, 163, .5, 4.2]]) bag(x, z, w, d);
+  addOb('bunker', -14.5, 169.5, 4, 3); addOb('bunker', 14.5, 170, 4, 3);
+  for (const [x, z] of [[-3.8, 149], [-6.4, 148.2], [5.4, 146.6], [8, 147.4], [-20, 151], [-22.6, 150.2], [21, 150], [23.4, 149]]) hog(x, z);
+  H('nhouse', -36, 226, 1.57); H('nbarn', 30, 228, 0); H('house1', 46, 160, 1.57); H('nshed', -46, 163, 1.57); H('ruin1', 32, 140, .3); H('house2', -30, 128, 0);
+  row(-46, 218.5, 5, true); row(22, 221.5, 5, true); row(38, 150.5, 5, true); row(-26, 134.5, 5, false);
+  // 2) висота: гола вершина в мішках, хутір біля підніжжя
+  nestAdd('gun', -6.5, 80); nestAdd('nest', 8, 79);
+  for (const [x, z, w, d] of [[-10, 106.5, 4.2, .5], [-5.2, 107.6, 4.2, .5], [12, 107, 4.2, .5], [16.6, 105.4, 4.2, .5], [-16.5, 101, .5, 4.2], [-17.6, 95, .5, 4.2], [21, 100, .5, 4.2], [22, 94, .5, 4.2],
+    [-13.6, 75.5, 4.2, .5], [-3.9, 73.8, 4.2, .5], [6.4, 74, 4.2, .5], [16.4, 75.6, 4.2, .5], [21, 80, .5, 4.2], [-21, 80, .5, 4.2]]) bag(x, z, w, d);
+  for (const [x, z] of [[4.6, 121], [7.2, 121.6], [-15, 120], [-17.6, 119], [16, 119], [-23, 106], [28, 104], [-7, 64.500], [-9.6, 63.6], [13, 63], [15.6, 63.8], [-28, 75], [29, 76]]) hog(x, z);
+  addOb('wire', -13, 66, 7, .6); addOb('wire', 20, 68.5, 7, .6);
+  H('house3', -46, 96, 1.57); H('nruin', 43, 116, 0); H('ruin2', -38, 66, .4); H('house1', 44, 66, 0);
+  row(-41, 88, 5, false); row(36, 109, 5, true);
+  // 4) поле: відкрите з трьох боків, мішки колом, межі з парканів
+  nestAdd('gun', 5.5, -111); nestAdd('nest', -7, -112.5);
+  for (const [x, z, w, d] of [[-7.5, -117, 4.2, .5], [3, -118, 4.2, .5], [12, -115, 4.2, .5], [-15, -104, .5, 4.2], [-15.5, -96.5, .5, 4.2], [15.5, -106, .5, 4.2], [15, -94.5, .5, 4.2], [-7, -84.5, 4.2, .5], [8, -84, 4.2, .5]]) bag(x, z, w, d);
+  for (const [x, z] of [[-4.6, -127], [-7.2, -126.4], [6, -128], [8.6, -127.2], [-26, -103.5], [-28, -101.5], [27, -96], [29, -94.200], [27, -101.500], [-24, -120], [24, -122]]) hog(x, z);
+  H('ruin2', -44, -52, .3); H('house2', 47, -52, 0); H('nbarn', -47, -147, 0); H('nshed', 46, -145, 1.57);
+  row(-50, -61.5, 9, true); row(22, -59.5, 9, true); row(-17.500, -88, 4, false); row(17.500, -88, 4, false); row(-50, -142.5, 9, true); row(22, -140.5, 9, true);
+  // 5) містечко
+  frTown(MR_DZ); nestAdd('gun', 5.8, -223); nestAdd('nest', -5.8, -223.5);
+  // дерева: верби вздовж річки, гаї на краях, сухі — поодинці; кущі
+  for (let n = 0, tr = 0; n < 12 && tr < 400; tr++) { const x = rnd(-56, 56), z = rivZ(x) + (Math.random() < .5 ? 1 : -1) * rnd(RIV.hw + RIV.bank + 2.5, RIV.hw + RIV.bank + 7); if (Math.abs(x) > 16 && mrFree(x, z, 2)) { tree(pick(TREES_LIVE), x, z); n++; } }
+  for (let n = 0, tr = 0; n < 34 && tr < 900; tr++) { const s = Math.random() < .5 ? -1 : 1, x = s * rnd(24, 56), z = rnd(-150, 244); if (Math.hypot(x, z) > 46 && mrFree(x, z, 2.8)) { tree(pick(n % 4 ? TREES_LIVE : TREES_DEAD), x, z); n++; } }
+  for (let n = 0, tr = 0; n < 60 && tr < 1200; tr++) { const x = rnd(-56, 56), z = rnd(-152, 244); if (mrFree(x, z, 1.2)) { bush(x, z, rnd(.8, 1.4)); n++; } }
+  terrFinish();
+  for (const N of FR.nests) nestOwn(N, null);
+  GR.map = ''; MR.gk = '';
+  mrVis();
+}
+// видно лише відкриту частину: далеке позаду й попереду не малюється (телефону легше)
+function mrVis() {
+  const a = FB.z0 - 40, b = FB.z1 + 40;
+  for (const o of obstacles) o.g.visible = o.z > a && o.z < b;
+  if (TERR.mesh) { const n = (TERR.NX - 1) * 6, j0 = clamp(Math.floor((a - TERR.oz) / TERR.cs), 0, TERR.NZ - 1), j1 = clamp(Math.ceil((b - TERR.oz) / TERR.cs), 0, TERR.NZ - 1); TERR.mesh.geometry.setDrawRange(j0 * n, (j1 - j0) * n); }
+}
+// трава: ділянки лише навколо відкритої частини, будуються по кілька за кадр
+function mrGrass() {
+  const key = MP.seed + ':' + FR.sec;
+  if (MR.gk !== key || GR.map !== 'mr') {
+    if (GR.map !== 'mr') { grassClear(); GR.map = 'mr'; }
+    MR.gk = key; const z0 = FB.z0 - 14, z1 = Math.min(FB.z1 + 8, 258), want = new Set(); MR.gq = [];
+    for (let z = Math.floor(z0 / GR.CW) * GR.CW; z < z1; z += GR.CW) for (let i = 0; i < 9; i++) want.add((-63 + i * GR.CW) + ':' + z);
+    for (const c of GR.ch.slice()) if (!want.delete(c.k)) { GR.g.remove(c.m); c.m.geometry.dispose(); GR.ch.splice(GR.ch.indexOf(c), 1); }
+    MR.gq = [...want].map(k => k.split(':').map(Number)).sort((a, b) => Math.abs(a[1] - cam.target.z) - Math.abs(b[1] - cam.target.z));
+  }
+  for (let n = FR.card ? 6 : 1; n > 0 && MR.gq.length; n--) { const [x, z] = MR.gq.shift(); grassChunk(x, z); }
+}
+
+// --- хвилі: стрільці, фаустники, техніка; gar — гарнізон точки
+const MR_W = [null,
+  { inf: 8, veh: ['sdkfz'] }, { inf: 12, veh: ['sdkfz', 'pz4'] }, { inf: 14, at: 1, veh: ['pz4', 'pz4'] },
+  { inf: 12, at: 1, veh: ['pz4', 'sdkfz'] }, { inf: 14, at: 1, veh: ['pz4', 'pz4', 'sdkfz'] }, { inf: 16, at: 2, veh: ['pz4', 'pz4', 'pz4'] },
+  { inf: 14, at: 2, veh: ['pz4', 'pz4'] }, { inf: 16, at: 2, veh: ['pz4', 'pz4', 'pz4', 'sdkfz'] }, { inf: 18, at: 3, veh: ['tiger', 'pz4', 'pz4'] },
+  { inf: 14, at: 2, veh: ['pz4', 'pz4', 'pz4'] }, { inf: 18, at: 3, veh: ['pz4', 'pz4', 'tiger', 'pz4', 'sdkfz'] }, { inf: 20, at: 3, veh: ['tiger', 'pz4', 'pz4', 'pz4', 'sdkfz'] },
+  { inf: 16, at: 3, veh: ['pz4', 'pz4', 'tiger', 'pz4'] }, { inf: 20, at: 4, veh: ['tiger', 'pz4', 'pz4', 'tiger', 'pz4', 'sdkfz'] }, { inf: 24, at: 4, veh: ['tiger', 'pz4', 'pz4', 'tiger', 'pz4', 'pz4', 'tiger', 'sdkfz'] }];
+// де стоїть гарнізон: техніка [x, z] за порядком, піхота [x, z, радіус, частка]
+const MR_GAR = [
+  { v: [[4, 158], [-6, 168]], i: [[0, 172, 13, .6], [0, 161, 8, .4]] },
+  { v: [[3, 90], [-12, 98]], i: [[0, 98, 13, .6], [0, 82, 9, .4]] },
+  { v: [[3, 22], [-22, 8]], i: [[0, 14, 14, .55], [2, -25, 9, .45]] },
+  { v: [[-11, -98], [11, -99], [0, -122]], i: [[0, -94, 13, .5], [0, -110, 9, .5]] },
+  { v: [[-6, -209], [8.5, -214], [0, -199], [-30, -217]], i: [[0, -212, 12, .5], [0, -223, 9, .3], [0, -196, 7, .2]] }
+];
+const MR_ST = { eacc: [.44, .48, .52, .56, .6], ehp: [3, 3, 4, 4, 5], hp: [1, 1.05, 1.15, 1.2, 1.25], rel: [1.1, 1.05, .95, .9, .85], dmg: [1, 1.05, 1.15, 1.25, 1.35], gun: [0, 1, 1, 2, 3], arm: [0, 0, 0, 1, 1] };
+// з кожною точкою німецькі танки сильніші: гармата, броня, перезарядка
+function mrFoe(t) { const i = FR.sec; t.up = { gun: MR_ST.gun[i], arm: MR_ST.arm[i] }; t.P = Object.assign({}, t.P, { dmg: t.P.dmg * MR_ST.dmg[i] }); }
+function mrSecStats() { const i = FR.sec; FR.eacc = MR_ST.eacc[i]; FR.ehp = MR_ST.ehp[i]; FRONT.foeHp = MR_ST.hp[i]; FRONT.foeReload = MR_ST.rel[i]; }
+const mrInfCap = () => 26;
+function mrSpawnPt(i) {
+  const zs = FRM_MP.spawn[FR.sec];
+  for (let k = 0; k < 40; k++) {
+    let x = rnd(-56, 56), z = zs + rnd(-3, 3);
+    if (FR.sec === 3 && i % 3) { x = (i % 3 === 1 ? -1 : 1) * 57; z = rnd(-136, -72); }                    // поле: з півночі, заходу й сходу
+    if (FR.sec === 4 && i % 3 === 1) { x = (Math.random() < .5 ? -1 : 1) * 57; z = (Math.random() < .5 ? -183 : -251) + rnd(-2, 2); } // містечко: з бічних вулиць
+    if (!deepAt(x, z) && !obstacles.some(o => o.solid && near(o, V(x, 0, z), 1.8))) return V(x, 0, z);
+  }
+  return V(0, 0, zs);
+}
+function mrWave(w) {
+  const W = MR_W[w]; FR.wave = w; FR.waveT = 0; FR.pushT = 0; FR.retreat = false; mrSecStats();
+  let left = W.inf, k = 0;
+  while (left > 0) { const n = Math.min(left, 7 + (k % 2)); FR.queue.push({ n, at: false, t: k * 9 }); left -= n; k++; }
+  for (let i = 0; i < (W.at || 0); i++) FR.queue.push({ n: 1, at: true, t: 4 + i * 7 });
+  W.veh.forEach((v, i) => FR.queue.push({ n: 1, veh: v, t: 5 + i * 3.5 }));
+  label('Ворог!', V(0, 0, FRM_MP.spawn[FR.sec] + 8), LC.crit, true); feed('<b class="r">Німці</b> атакують: хвиля ' + w + (FR.sec === 3 ? ', з трьох боків' : ''));
+}
+function mrGarrison(w) {
+  const W = MR_W[w], G = MR_GAR[FR.sec]; FR.wave = w; mrSecStats();
+  W.veh.forEach((k, i) => { const [x, z] = G.v[i % G.v.length], p = clearPt(V(x, 0, z), 2.4); frSpawnVeh(k, p.x, p.z, true); });
+  let left = W.inf; G.i.forEach(([x, z, r, f], i) => { const n = i === G.i.length - 1 ? left : Math.min(left, Math.round(W.inf * f)); left -= n; frSpawnInf(n, false, true, { x, z, r }); });
+  if (W.at) frSpawnInf(W.at, true, true, { x: G.i[0][0], z: G.i[0][1], r: 9 });
+}
+
+// --- погода: своя для кожної хвилі, гравці її не міняють. d день, n ніч, m світанок, r дощ, f туман
+const MR_WX = ['dddnmrrdnfffdrn', 'dddnmfffdnmrrdn', 'dddrrdnmdfffdnn'];
+const MR_WXN = { d: 'день', n: 'ніч', m: 'світанок', r: 'дощ', f: 'туман' }, MR_WXS = { d: { r: 0, f: 0, n: 0, m: 0 }, n: { r: 0, f: 0, n: 1, m: 0 }, m: { r: 0, f: .12, n: 0, m: 1 }, r: { r: .45, f: 0, n: 0, m: 0 }, f: { r: 0, f: 1, n: 0, m: 0 } };
+const mrWx = w => MR_WX[MP.seed % MR_WX.length][clamp(w, 1, MR_LAST) - 1];
+
+// --- етапи
+function mrStages() {
+  const S = [{ card: '<b>Похід удвох: 15 хвиль</b><br>Міст, висота, церква, поле, містечко. Кожну точку треба відбити, а потім утримати дві хвилі. Після 5-ї хвилі в кожного буде другий танк, після 10-ї третій. Бійців і підбиті танки поповнюють перед наступною хвилею.' }];
+  for (let p = 0; p < 5; p++) {
+    const a = p * 3 + 1;
+    S.push({ open: p, take: a }, { brk: a, T: 28 }, { wave: a + 1 }, { brk: a + 1, T: a + 1 === 5 ? 42 : 28 }, { wave: a + 2 });
+    if (p < 4) S.push({ brk: a + 2, end: 1, T: 34 });
+  }
+  S.push({ win: 'Усі п\'ять точок відбито й утримано. Містечко вільне!' });
+  // третій танк — після 10-ї хвилі
+  for (const s of S) if (s.brk === 5 || s.brk === 10) { s.gift = 1; s.T = 42; }
+  return S;
+}
+function mrGo(n) {
+  if (n === 1 && MP.run) n = FR.stages.findIndex(s => s.open === MP.run.p); // продовження: одразу до збереженої точки
+  const S = FR.stages[n]; FR.st = n; FR.S = CAMP.S = S; FR.t = 0; FR.cardAt = performance.now(); MR.rdy = [false, false]; MR.hot = false;
+  const C = $('#tcard'); FR.card = !!S.card; C.hidden = !S.card; if (S.card) { $('#tctx').innerHTML = S.card; C.classList.remove('low'); }
+  if (S.open !== undefined) mrOpen(S.open);
+  mrStage(S);
+  if (S.take) { FR.wave = S.take; FR.waveT = 0; FR.pushT = 0; FR.retreat = false; CAMP.defend = false; FR.taken = false; frHomes(); }
+  if (S.wave) { mrWave(S.wave); CAMP.defend = true; }
+  if (S.brk) mrBreak(S);
+  if (S.win) mrEnd(true, S.win);
+}
+// спільне для обох: погода, вікна
+function mrStage(S) {
+  const w = S.take || S.wave || (S.brk ? S.brk + 1 : 0) || Math.max(1, FR.wave + (FR.st ? 0 : 1)), k = mrWx(w);
+  if (k !== MR.wx) { const first = !MR.wx; MR.wx = k; Object.assign(WX.want, MR_WXS[k]); if (first) Object.assign(WX, MR_WXS[k]); }
+  if (S.wave && FR.tree) frTreeClose();
+  if (S.wave || S.take) MR.need = [false, false];
+}
+// відкрити частину p: межі, туман, коло, видимі предмети
+function mrSection(p, now) {
+  FR.sec = p; mrSecStats(); const [z0, z1] = FRM_MP.fb[p];
+  Object.assign(FB, { x0: -60, x1: 60, z0, z1 }); fogTo(-60, 60, z0, z1, now); mrVis();
+  const z = FRM_MP.zones[p]; campZone(z.p, z.r, z.name); CAMP.prog = 0; CAMP.defend = false;
+}
+function mrOpen(p) {
+  mrSection(p); const z = FRM_MP.zones[p];
+  for (const t of tanks.filter(t => !t.alive && t.g.position.z > FB.z1 + 5)) mrGone(t);
+  for (const s of soldiers) if (s.team === 'g') { nestLeave(s); s.order = null; s.hold = false; s.dest = null; }
+  mrGarrison(p * 3 + 1); mrSave(p);
+  feed(`Наступна точка: <b>${z.name}</b>. Веди танк до жовтого кола`);
+  mrFocus();
+}
+function mrGone(t) { scene.remove(t.g, t.flag, t.line); if (t.turret && t.turret.parent === scene) scene.remove(t.turret); if (t.bar) t.bar.d.remove(); t.alive = false; tanks.splice(tanks.indexOf(t), 1); }
+function mrFocus() { const t = frMine().find(mpCtl), z = CAMP.zone; if (t) campFocus(t.g.position.x * .5, t.g.position.z - 14); else if (z) campFocus(z.p.x, z.p.z); }
+
+// перерва: зірки обом, ремонт, нові бійці й танки з тилу
+function mrBreak(S) {
+  const w = S.brk, bonus = 10 + w + (S.end ? 25 : 0); CAMP.defend = false; MR.T = S.T;
+  FR.pts += bonus; FR.earned += bonus; MR.loot[0] += bonus; if (!MP.gone) { MP.gp += bonus; MR.loot[1] += bonus; } else { FR.pts += bonus; }
+  for (const t of frMine()) { t.hp = Math.min(t.maxHp, t.hp + t.maxHp * (S.end ? .6 : .3)); t.lagHp = t.hp; }
+  for (const s of frSquad()) { if (s.at) s.rockets = Math.min(3, s.rockets + 1); s.hp = Math.min(s.maxHp, s.hp + 2); }
+  let nt = 0; for (let i = 0; i < FR.picks.length; i++) if (FR.picks[i] && !frMine().some(t => t.frSlot === i)) { mrTank(i); nt++; }
+  const ns = mrSquadFill(0) + (MP.gone ? 0 : mrSquadFill(1));
+  if (nt || ns) feed('З тилу підходять: ' + [ns ? `бійців ${ns}` : '', nt ? `танків ${nt}` : ''].filter(x => x).join(', '));
+  if (S.gift) { MR.need = [true, !MP.gone]; if (MP.gone) { const i = MR.slotN(1); FR.picks[i] = 'med'; mrTank(i); } feed('<b class="g">Кожному ще по танку!</b> Обери, який саме'); }
+  label((S.end ? CAMP.zone.name + ' наш! ' : `Хвилю ${w} відбито! `) + `+${bonus} ★`, CAMP.zone.p, '#b6f07a', true);
+  frHomes();
+}
+MR.slotN = o => (FR.wave >= 10 ? 4 : 2) + o; // місце нового танка
+function mrBack(i) { const z = FRM_MP.back[FR.sec], x = clamp(mrRoadX(z) + (i - 2.5) * 5.5, -22, 22); return clearPt(V(x, 0, Math.min(z, FB.z1 - 5) + (i % 2) * 3), 3); }
+function mrTank(i, at) {
+  const p = at || mrBack(i), t = frVehicle(p.x, p.z, i); t.g.position.y = gY(t.g.position); t.g.rotation.order = 'YXZ';
+  if (!at) { const z = CAMP.zone.p; setOrder(t, clearPt(V(z.x + (i - 2.5) * 5, 0, z.z + (FR.sec ? 11 : 3)), 3)); }
+  return t;
+}
+// вибір нового танка (o — хто обрав)
+function mrPick(o, cls) {
+  if (!MR.need[o] || !FR_CLS[cls]) return; MR.need[o] = false;
+  const i = MR.slotN(o); FR.picks[i] = cls; const t = mrTank(i);
+  feed(`${o && !MP.gone ? 'Другові' : 'До тебе'} їде <b class="${o && !MP.gone ? 'b' : 'g'}">${t.name}</b>`.replace('Другові', MP.host ? mpEsc(MP.other ? MP.other.nick : 'Другові') + ':' : 'Другові'));
+}
+function mrReady(o) { MR.rdy[o] = !MR.rdy[o]; }
+// загін гравця o: 4 стрільці й куплене; at — чи давати фаустника; lim — не більше стількох нових
+function mrSquadFill(o, lim = 99, at = true, start) {
+  return mrAs(o, () => {
+    const alive = frSquad().filter(s => mrOwner(s) === o), want = Math.min(frSquadSize() * mrN(o), alive.filter(s => !s.at).length + lim), z = start || FRM_MP.back[FR.sec]; let add = 0;
+    const mk = tube => { const p = clearPt(V((o ? 5 : -5) + rnd(-3, 3), 0, Math.min(z, FB.z1 - 4) + rnd(-1, 4)), 1), s = frMakeSoldier('g', p.x, p.z, tube); s.own = o; frArm(s); soldiers.push(s); alive.push(s); add++; };
+    while (alive.filter(s => !s.at).length < want && add < 20) mk(false);
+    if (at && (frHas('i2') || frAnyAA()) && !alive.some(s => s.at)) mk(true);
+    if (frHas('w3') && !alive.some(s => s.mgun)) { const s = alive.find(s => !s.at); if (s) { s.mgun = true; s.name = 'Кулеметник'; } }
+    alive.forEach(frArm); return add;
+  });
+}
+function mrStep(dt) {
+  const S = FR.S, mine = frMine(), squad = frSquad(); MR.cd[1] = Math.max(0, MR.cd[1] - dt);
+  for (const t of mine) if (frHasT(t, 'a2') && gameT - t.hitT > 6 && t.hp < t.maxHp) { t.hp = Math.min(t.maxHp, t.hp + t.maxHp * .006 * dt); t.lagHp = Math.max(t.lagHp, t.hp); }
+  const reg = [0, 1].map(o => mrAs(o, () => (frHas('h1') ? 1 / 14 : 1 / 30) * (frHas('h2') ? 2 : 1)));
+  for (const s of squad) if (gameT - s.hitT > 5 && s.hp < s.maxHp) s.hp = Math.min(s.maxHp, s.hp + reg[mrOwner(s)] * dt);
+  if ((FR.cleanT = (FR.cleanT || 0) - dt) <= 0) {
+    FR.cleanT = 3;
+    for (let i = soldiers.length - 1; i >= 0; i--) { const s = soldiers[i]; if (!s.alive && gameT - s.deadT > 14) { scene.remove(s.g); soldiers.splice(i, 1); } }
+    const wr = tanks.filter(t => !t.alive); if (wr.length > 9) mrGone(wr[0]); // старі остови прибираються
+  }
+  if ((MR.conT = (MR.conT || 0) - dt) <= 0) { MR.conT = .5; const foes = [...tanks, ...soldiers].filter(u => u.alive && u.team === 'r'); MR.near = 1e9; for (const u of [...mine, ...squad]) for (const e of foes) MR.near = Math.min(MR.near, dist2(u.g.position, e.g.position)); if (MR.near < 42) MR.hot = true; }
+  FR.march = !!(S && (S.take || S.brk) && !MR.hot && MR.near > 64);
+  if (!S || S.card) return;
+  const z = CAMP.zone, inZ = mine.filter(t => campIn(t)).length + squad.filter(s => dist2(s.g.position, z.p) < z.r).length;
+  if (capVis) capVis.flagMat.color.set(FR.sec > 2 || (FR.sec === 2 && !S.take) ? TEAM.g.light : TEAM.r.light);
+  if (S.brk) {
+    if (MR.rdy[0] && (MP.gone || MR.rdy[1])) MR.T = Math.min(MR.T, FR.t + 1.5);
+    if (FR.t >= MR.T) { for (const o of [0, 1]) if (MR.need[o]) mrPick(o, 'med'); return mrGo(FR.st + 1); }
+    return;
+  }
+  if (!mine.length && !squad.length) return mrEnd(false, `Усі ваші танки й бійці загинули на точці «${z.name}».`);
+  // без танків піхота має 45 с, щоб добити хвилю самій
+  MR.noT = mine.length ? 0 : MR.noT + dt;
+  if (MR.noT > 45) return mrEnd(false, `Усі танки втрачено на точці «${z.name}».`);
+  if (CAMP.defend) {
+    const enZ = tanks.filter(t => t.alive && t.team === 'r' && campIn(t)).length + soldiers.filter(s => s.alive && s.team === 'r' && dist2(s.g.position, z.p) < z.r).length;
+    if (enZ && !inZ) CAMP.prog += dt / 25; else if (inZ && !enZ) CAMP.prog = Math.max(0, CAMP.prog - dt / 12);
+    if (CAMP.prog >= 1) return mrEnd(false, `Німці захопили точку «${z.name}».`);
+  }
+  if (S.take && !MR.hot) FR.waveT = 0; // поки їдемо, час хвилі стоїть
+  const foeV = () => tanks.filter(t => t.alive && t.team === 'r'), foeS = () => soldiers.filter(s => s.alive && s.team === 'r');
+  // затяжна хвиля: спершу всі йдуть на точку, потім недобитки відступають, щоб бій не стояв
+  if (FR.waveT > (S.take ? 110 : 75) && (FR.pushT -= dt) <= 0) {
+    FR.pushT = 10; for (const t of foeV()) if (!campIn(t) && !t.order) { t.hold = false; setOrder(t, clearPt(z.p.clone().add(V(rnd(-8, 8), 0, rnd(-8, 4))), 3)); t.flag.visible = t.line.visible = false; }
+    for (const s of foeS()) s.hold = false;
+  }
+  if (FR.waveT > 200 && !FR.queue.length && !FR.retreat) { FR.retreat = true; feed('Німецька техніка відступає'); for (const t of foeV()) { t.hold = false; t.retreat = true; setOrder(t, V(clamp(t.g.position.x, -40, 40), 0, FB.z0 + 2)); t.flag.visible = t.line.visible = false; } }
+  if (FR.retreat) for (const t of foeV()) if (t.retreat && (t.g.position.z < FB.z0 + 8 || FR.waveT > 240)) mrGone(t);
+  if (FR.waveT > 150 && !FR.queue.length) for (const s of foeS()) if ((FR.waveT > 330 || dist2(s.g.position, z.p) > (FR.waveT > 270 ? 0 : 45)) && (FR.waveT > 330 || ![...mine, ...squad].some(t => dist2(t.g.position, s.g.position) < 26))) { s.alive = false; s.deadT = gameT; scene.remove(s.g); soldiers.splice(soldiers.indexOf(s), 1); }
+  if (S.take && !FR.taken && (inZ || !frFoes())) { FR.taken = true; frHomes(); }
+  if (!frFoes() && (S.take ? inZ : FR.waveT > 2)) { CAMP.prog = 0; if (S.take) label(z.name + ': точку відбито!', z.p, '#b6f07a', true); return mrGo(FR.st + 1); }
+}
+const mrLeft = () => mpGuest() ? Math.max(0, MR.left - (performance.now() - MP.fAt) / 1000) : Math.max(0, MR.T - FR.t);
+function mrBan() {
+  const S = FR.S; if (!S || S.card || S.win || !CAMP.zone || FR.over) return ''; const w = FR.wave, z = CAMP.zone, n = frFoes(), nx = S.brk ? mrWx(S.brk + 1) : '';
+  let b = S.take ? (n ? `Хвиля ${w} з ${MR_LAST} · ${MR.hot ? 'відбийте' : 'їдьте до точки'} «${z.name}» · ворогів: ${n}` : `«${z.name}»: станьте в жовте коло`)
+    : S.wave ? `Хвиля ${w} з ${MR_LAST} · «${z.name}» · ворогів: ${n}`
+    : `Хвилю ${S.brk} відбито · ${nx !== mrWx(S.brk) ? 'далі ' + MR_WXN[nx] + ' · ' : ''}${S.end ? 'далі «' + FRM_MP.zones[FR.sec + 1].name + '»' : 'хвиля ' + (S.brk + 1)} за ${Math.ceil(mrLeft())} с`;
+  if (CAMP.defend && CAMP.prog > .02) b += ` · ворог захоплює: ${Math.round(CAMP.prog * 100)}%`;
+  if (!S.brk && MR.noT > 0) b += ` · танків немає, піхота тримається ще ${Math.ceil(45 - MR.noT)} с`;
+  return b;
+}
+
+// --- початок і кінець
+function mrReset() {
+  const run = MP.run, p = run ? run.p : 0;
+  CAMP.st = -1; CAMP.over = false; CAMP.uid = 100; CAMP.pzN = 0; campZone(null);
+  Object.assign(FR, { respT: 0, lost: 0, march: false, st: -1, S: null, t: 0, sec: p, wave: p * 3, pts: run && MP.host ? run.pts[0] : MR_START, earned: 0, up: new Set(run && MP.host ? run.up[0] : []), ammo: {}, arm: false, smokeCd: 0, queue: [], tree: false, card: false, kills: { inf: 0, veh: 0 }, homes: [], waveT: 0, over: false, taken: false });
+  Object.assign(MR, { as: MP.host ? 0 : 1, T: 0, rdy: [false, false], need: [false, false], cd: [0, 0], left: 0, hot: false, near: 1e9, wx: '', loot: [0, 0], lost: 0, noT: 0, res: null, upK: '', pickK: '', hup: new Set(), upT: 0 });
+  mrSection(p, true); FR.tab = FR.picks[MP.slot];
+  const z = p ? FRM_MP.zones[p - 1].p[1] + 4 : 236;
+  FR.picks.forEach((c, i) => { if (c) mrTank(i, clearPt(V((i % 2 ? 1 : -1) * (3.5 + (i >> 1) * 6), 0, z + (i >> 1) * 5), 3)); });
+}
+function mrStart() {
+  FR.stages = mrStages();
+  for (const t of frMine()) { t.P0 = STATS[t.statK] || t.P0; t.hp0 = frHp0(t); t.maxHp = 0; frApplyVeh(t); t.hp = t.lagHp = t.maxHp; }
+  const z = (MP.run ? FRM_MP.zones[MP.run.p - 1].p[1] : 236) + 7; mrSquadFill(0, 99, true, z); mrSquadFill(1, 99, true, z);
+  cam.dist = innerWidth / innerHeight < 1 ? 82 : 72; const t = frMine().find(t => mrOwner(t) === MP.slot); cam.target.set(0, 0, (t ? t.g.position.z : z) - 10); CAMP.camT = 0;
+  mrGo(0);
+}
+function mrEnd(win, text) {
+  if (FR.over) return; FR.over = true;
+  const w = win ? MR_LAST : Math.max(0, FR.wave - (FR.S.brk ? 0 : 1)), al = o => soldiers.filter(s => s.alive && s.team === 'g' && mrOwner(s) === o).length;
+  if (win) mrSave(-1);
+  MR.res = { win: win ? 1 : 0, w, text, s: [['Відбито хвиль', `${w} з ${MR_LAST}`], ['Час бою', `${Math.floor(gameT / 60)} хв ${Math.round(gameT % 60)} с`], ['Знищено техніки', FR.kills.veh], ['Знищено піхоти', FR.kills.inf], ['Втрачено ваших танків', MR.lost], ['Зароблено ★ (хост і друг)', `${MR.loot[0]} і ${MR.loot[1]}`]] };
+  mrOver(MR.res);
+}
+function mrOver(R) {
+  CAMP.over = true; state = 'over'; tutHide(); campZone(null); $('#objm').hidden = true; frHideUi();
+  const t = $('#wtitle'); t.textContent = R.win ? 'Похід пройдено!' : 'Атаку зупинено'; t.className = R.win ? 'g' : 'r';
+  $('#wsub').textContent = String(R.text).slice(0, 200) + (R.win || R.w < 3 ? '' : ' У лобі можна продовжити з останньої точки.');
+  $('#wstats').innerHTML = (Array.isArray(R.s) ? R.s : []).slice(0, 8).map(r => `<div><small>${mpEsc(r[0])}</small><b>${mpEsc(r[1])}</b></div>`).join('');
+  $('#mrLob').hidden = false; $('#over').hidden = false;
+}
+// збереження в хоста: з якої точки можна продовжити
+function mrSave(p) {
+  if (!MP.host) return;
+  try { if (p < 1) { if (p < 0) localStorage.removeItem(MR_KEY); return; } localStorage.setItem(MR_KEY, JSON.stringify({ p, picks: FR.picks, pts: [FR.pts, MP.gp], up: [[...FR.up], [...(MP.gone ? FR.up : MP.gup)]] })); } catch (e) { }
+}
+function mrRun(o) { // перевірене збереження або null
+  if (!o || typeof o !== 'object' || !(o.p >= 1 && o.p <= 4) || !Array.isArray(o.picks)) return null;
+  const n = o.p > 3 ? 6 : o.p > 1 ? 4 : 2, ups = a => (Array.isArray(a) ? a : []).map(String).filter(k => FR_NODE[k.split(':').pop()]).slice(0, 90), P = Array.isArray(o.pts) ? o.pts : [], U = Array.isArray(o.up) ? o.up : [];
+  return { p: o.p | 0, picks: Array.from({ length: n }, (_, i) => mpCls(o.picks[i])), pts: [clamp(P[0] | 0, 0, 9999), clamp(P[1] | 0, 0, 9999)], up: [ups(U[0]), ups(U[1])] };
+}
+function mrLoad() { try { return mrRun(JSON.parse(localStorage.getItem(MR_KEY) || 'null')); } catch (e) { return null; } }
+// після бою — назад у те саме лобі, зв'язок лишається
+function mrLobby() {
+  const L = MP.link, gone = MP.gone || !MP.up; frHideUi(); mrRestore();
+  document.body.classList.remove('front', 'camp', 'waves', 'mp', 'mpg'); $('#over').hidden = true; $('#mpHud').hidden = true; $('#mpWait').hidden = true; $('#mrLob').hidden = true; state = 'intro';
+  Object.assign(MP, { on: false, started: false, end: false, gone: false, stall: false, ready: false, go: 0, plH: '', clsH: '', run: null });
+  if (MP.other) MP.other.ready = false; if (gone) MP.other = null;
+  if (MP.host) MP.seed = (Math.random() * 4294967295) >>> 0 || 1;
+  if (!L) { $('#mpA').hidden = false; $('#mpB').hidden = true; } mpOpen(); if (L) { MP.host ? mpLobbySend() : mpHello(); mpDraw(); }
+}
+function mrRestore() { if (MR.keep) { FR.nat = MR.keep.nat; FR.picks = MR.keep.picks; MR.keep = null; } FR.up = new Set(); MR.as = 0; }
+$('#mrLob').onclick = mrLobby;
+
+// --- кнопки перерви: «Готовий», вибір нового танка, час у вікні прокачки
+$('#mrReady').onclick = () => { if (mpGuest()) { MR.rdy[1] = !MR.rdy[1]; MR.rdT = performance.now(); mpSend({ t: 'c', k: 'ready', a: [MR.rdy[1]] }); } else MR.rdy[0] = !MR.rdy[0]; };
+$('#mrpick').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (mpGuest()) { mpSend({ t: 'c', k: 'pick', a: [b.dataset.c] }); MR.need[1] = false; MR.pkT = performance.now(); } else mrPick(0, b.dataset.c); };
+function mrUi() {
+  const on = mrOn() && state === 'play' && FR.S, me = MP.slot && !MP.gone ? 1 : 0, S = on ? FR.S : {}, brk = !!S.brk, B = $('#mrReady'), P = $('#mrpick'), left = brk ? Math.ceil(mrLeft()) : 0;
+  const rd = brk && !FR.tree && !MR.need[me]; if (B.hidden === rd) B.hidden = !rd;
+  if (rd) { const o = !MP.gone && MR.rdy[1 - me], t = MR.rdy[me] ? (o || MP.gone ? 'Вирушаємо!' : '✓ Чекаємо друга') : o ? 'Готовий? Друг чекає' : 'Готовий'; if (B.textContent !== t) B.textContent = t; B.setAttribute('aria-pressed', !!MR.rdy[me]); }
+  const need = on && brk && MR.need[me] && !FR.tree; if (P.hidden === !!need) P.hidden = !need;
+  if (need) {
+    const k = FR.nat + FR.wave;
+    if (MR.pickK !== k) { MR.pickK = k; P.innerHTML = `<b></b><div>${Object.keys(FR_CLS).map(c => { const p = frPic(c, true); return `<button data-c="${c}">${p ? `<img src="${p}" alt="">` : ''}<span>${FR_CLS[c].nm}</span></button>`; }).join('')}</div>`; }
+    const t = `${FR.wave >= 10 ? 'Третій' : 'Другий'} танк: обери · ${left} с`; if (P.firstChild.textContent !== t) P.firstChild.textContent = t;
+  } else MR.pickK = '';
+  if (on && FR.tree) { const c = $('#frClose'), t = brk ? `До бою! · ${left} с` : 'До бою!'; if (c && c.textContent !== t) c.textContent = t; }
+}
+
+// --- що ще йде другові в знімку й як він це показує
+function mrPack(f) {
+  Object.assign(f, { left: r2(mrLeft()), rdy: MR.rdy.map(Number), need: MR.need.map(Number), pk: FR.picks.map(c => c || ''), am: FR.ammo, cd: r2(MR.cd[1]), hot: MR.hot ? 1 : 0, mr: FR.march ? 1 : 0, tk: FR.taken ? 1 : 0, q: FR.queue.reduce((a, q) => a + q.n, 0) });
+  f.N = FR.nests.map(N => [N.team === 'g' ? 1 : N.team === 'r' ? 2 : 0, Math.ceil(N.hp), Math.round(wrap(N.h) * 100), N.alive ? 1 : 0]);
+  if (MR.res) f.res = MR.res;
+  if ((MR.crT -= .1) <= 0) { MR.crT = 2; f.hup = [...FR.up]; f.cr = []; obstacles.forEach((o, i) => { if (o.crushed) f.cr.push(i); }); } // раз на 2 с — повна звірка
+}
+function mrApplyF(f) {
+  const S = FR.stages && FR.stages[f.st];
+  if (S && f.st !== MR.gst) { MR.gst = f.st; FR.wave = f.w | 0; const ns = f.sec !== FR.sec && FRM_MP.zones[f.sec]; if (ns) mrSection(f.sec); if (S.open !== undefined || ns) MR.foc = 1; mrStage(S); CAMP.defend = !!S.wave; }
+  if (MR.foc && frMine().some(mpCtl)) { MR.foc = 0; mrFocus(); }
+  MR.left = +f.left || 0; MR.hot = !!f.hot; FR.march = !!f.mr; FR.taken = !!f.tk; MR.cd[1] = FR.smokeCd = +f.cd || 0;
+  const now = performance.now(), fl = a => Array.isArray(a) ? [!!a[0], !!a[1]] : [false, false], r = fl(f.rdy), n = fl(f.need);
+  if (now - (MR.rdT || 0) < 700) r[1] = MR.rdy[1]; if (now - (MR.pkT || 0) < 700) n[1] = false; MR.rdy = r; MR.need = n;
+  if (Array.isArray(f.pk)) FR.picks = f.pk.slice(0, 6).map(c => FR_CLS[c] ? c : undefined);
+  if (f.am && typeof f.am === 'object') for (let i = 1; i < 6; i += 2) FR.ammo[i] = ['auto', 'he', 'ap'].includes(f.am[i]) ? f.am[i] : 'auto';
+  let kit = false;
+  if (Array.isArray(f.hup)) { MR.hup = new Set(f.hup.map(String)); kit = true; }
+  if (MR.upK !== MP.upKey) { MR.upK = MP.upKey; kit = true; }
+  if (kit) for (const t of tanks) if (t.frPlayer) kitApply(t);
+  if (Array.isArray(f.cr)) for (const i of f.cr) { const o = obstacles[i | 0]; if (o && !o.crushed) MP_FXO.crushOb(o, 0); }
+  if (Array.isArray(f.N)) f.N.forEach((e, i) => {
+    const N = FR.nests[i]; if (!N || !Array.isArray(e)) return; const tm = [null, 'g', 'r'][e[0]] || null;
+    if (N.team !== tm) nestOwn(N, tm);
+    if (N.hp !== e[1]) { N.hp = clamp(+e[1] || 0, 0, N.maxHp); N.hitT = gameT; } N.mh = (+e[2] || 0) / 100;
+    N.crew = soldiers.filter(s => s.alive && s.nest === N && s.nestIn); if (N.alive && !e[3]) { N.alive = false; N.hp = 0; nestWreck(N); }
+  });
+  if (f.res && !MP.end) { MP.end = true; MR.res = f.res; mrOver(f.res); }
+}
+function mrGuestFrame(real, k) {
+  for (const N of FR.nests) if (N.alive && N.mh !== undefined) { N.h = angLerp(N.h, N.mh, k); N.piv.rotation.y = N.h; }
+  frSmokeStep(real); if (FR.smokeCd > 0) FR.smokeCd = Math.max(0, FR.smokeCd - real);
+}
+// бійці в знімку: [номер, ознаки, x·10, z·10, напрям·10, здоров'я %, приціл %, віддача %]; мертвий — лише номер і ознаки
+function mrPackS(s) {
+  const b = (s.team === 'g' ? 0 : 1) | (s.kind === 'at' ? 2 : 0) | (s.alive ? 4 : 0) | (s.tube && s.tube.visible ? 8 : 0) | (s.hold ? 16 : 0) | (s.esc ? 32 : 0) | (s.own ? 64 : 0) | (s.nestIn ? 128 : 0) | (s.order ? 256 : 0) | (s.nest ? FR.nests.indexOf(s.nest) + 1 << 9 : 0);
+  if (!s.alive) return [mpId(s), b];
+  const p = s.g.position; return [mpId(s), b, Math.round(p.x * 10), Math.round(p.z * 10), Math.round(wrap(s.g.rotation.y) * 10), Math.ceil(clamp(s.hp / (s.maxHp || 1), 0, 1) * 100), Math.round((s.aim || 0) * 100), Math.round((s.kick || 0) * 100)];
+}
+const MR_FAR = V(9999, 0, 9999), MR_ESC = { alive: true };
+function mrApplyS(list) {
+  const seen = new Set();
+  for (const e of Array.isArray(list) ? list : []) {
+    if (!Array.isArray(e) || e.length < 2) continue; const [id, b, x, z, ry, hp, aim, kick] = e; seen.add(id);
+    let s = MP.byId.get(id); const alive = !!(b & 4);
+    if (!alive) { if (s && s.alive) mpSolDead(s); continue; }
+    if (!s) { const X = (+x || 0) / 10, Z = (+z || 0) / 10; s = frMakeSoldier(b & 1 ? 'r' : 'g', X, Z, !!(b & 2)); s.mid = id; s.own = b & 64 ? 1 : 0; if (s.team === 'g') frArm(s); s.g.position.y = gY(s.g.position); soldiers.push(s); MP.byId.set(id, s); }
+    if (!s.alive) continue;
+    s.mx = (+x || 0) / 10; s.mz = (+z || 0) / 10; s.mry = (+ry || 0) / 10; s.my = gY({ x: s.mx, z: s.mz }); s.aim = (+aim || 0) / 100; s.kick = (+kick || 0) / 100; s.hp = Math.max(.1, s.maxHp * clamp(+hp || 0, 0, 100) / 100);
+    if (s.tube) s.tube.visible = !!(b & 8); s.hold = !!(b & 16); s.esc = b & 32 ? MR_ESC : null; s.order = b & 256 ? MR_FAR : null; s.nest = FR.nests[(b >> 9) - 1] || null; s.nestIn = !!(b & 128);
+  }
+  for (const s of soldiers.slice()) if (!seen.has(s.mid)) { scene.remove(s.g); soldiers.splice(soldiers.indexOf(s), 1); MP.byId.delete(s.mid); sel.delete(s); }
+}
+// хост виконує наказ друга від його імені; вибір, меню й режим прицілу хоста лишаються як були
+function mrExec(k, o) {
+  const mine = u => u && u.alive && u.team === 'g' && (tanks.includes(u) || soldiers.includes(u)) && mrOwner(u) === 1;
+  let a = (Array.isArray(o.a) ? o.a : []).map(mpDec); const arr = v => Array.isArray(v) ? v : [];
+  if (k === 'ready') { MR.rdy[1] = a[0] === true; return; }
+  if (k === 'pick') return mrPick(1, String(a[0]));
+  if (k === 'frBuy') return mpHostBuy(String(a[0]), String(a[1]));
+  const gs = arr(o.s).slice(0, 40).map(id => MP.byId.get(id)).filter(mine), vec = p => p && p.isVector3 && isFinite(p.x + p.z);
+  if (['targetOrder', 'holdOrder', 'attackOrder', 'retreatOrder'].includes(k)) { a[0] = arr(a[0]).filter(u => mine(u) && tanks.includes(u)); if (!a[0].length) return; }
+  if (k === 'targetOrder' && !a[1]) return;
+  if (k === 'frInfHold') a = [arr(a[0]).filter(u => mine(u) && soldiers.includes(u)), a[1] === true];
+  if (k === 'infOrder' && !(mine(a[0]) && soldiers.includes(a[0]))) return;
+  if (k === 'setOrder' && !(mine(a[0]) && tanks.includes(a[0]))) return;
+  if (k === 'nestSend') { if (!a[0] || !a[0].nest || !a[0].alive || a[0].P === undefined) return; a = [a[0], arr(a[1]).filter(u => mine(u) && soldiers.includes(u)).slice(0, a[0].need)]; }
+  if (k === 'nestTarget') { a[0] = arr(a[0]).filter(N => N && N.alive && N.crew && N.crew.some(mine)); if (!a[0].length || !a[1] || !a[1].alive || (a[1].team !== 'r')) return; }
+  const pi = k === 'setOrder' || k === 'infOrder' ? 1 : ['groupOrder', 'frHeAim', 'frSmokeAim'].includes(k) ? 0 : -1;
+  if (pi >= 0) { const p = a[pi]; if (!vec(p)) return; p.x = clamp(p.x, FB.x0, FB.x1); p.z = clamp(p.z, FB.z0, FB.z1); }
+  const kSel = [...sel], kM = { ...menu }, arm = FR.arm, cd = FR.smokeCd, as = MR.as; FR.smokeCd = MR.cd[1]; MR.as = 1; sel.clear(); gs.forEach(u => sel.add(u));
+  try { if (k === 'ammo' || k === 'esc') _frMenu(k); else MP_CMDO[k](...a); }
+  finally { MR.cd[1] = FR.smokeCd; FR.smokeCd = cd; MR.as = as; sel.clear(); kSel.forEach(u => { if (u.alive) sel.add(u); }); Object.assign(menu, kM); FR.arm = arm; renderMenu(); }
+  if (k === 'holdOrder') a[0].forEach(mpPaint);
+}
 
 // ---------- Авіаудар, машинка зв'язку, поломки й «Тест механік» ----------
 // AIR.list — удари: коло на землі з відліком T с, потім n бомб; за командою не розрізняє, шкодить усім у колі.
@@ -8413,7 +8937,7 @@ function pitAdd(x, z, r) {
   dummy.position.set(x, gY({ x, z }), z);
   dummy.rotation.set(Math.atan((th(x, z + r) - th(x, z - r)) / 2 / r) * -1, 0, Math.atan((th(x + r, z) - th(x - r, z)) / 2 / r), 'XYZ'); dummy.scale.set(r, 1, r); dummy.updateMatrix();
   pitMesh.setMatrixAt(i, dummy.matrix); pitMesh.count = Math.min(PITN, AIR.pitI); pitMesh.instanceMatrix.needsUpdate = true;
-  AIR.smk.push({ x, z, till: gameT + rnd(6, 11), t: 0 });
+  AIR.smk.push({ x, z, till: gameT + rnd(6, 11), t: 0 }); if (lookMap()) { grassCut(x, z, r * 1.1); fenceBlast(x, z, r * 1.6); }
 }
 
 // --- удар
@@ -8822,9 +9346,10 @@ function airUi(real, now) {
     const d = t.brk.d, [x, y, v] = sc(upY(t.g.position, 3.4)); d.hidden = !v || !on; if (d.hidden) continue;
     d.style.left = x + 'px'; d.style.top = y - 20 + 'px'; d.style.setProperty('--p', Math.round(t.brk.p * 100) + '%'); d.classList.toggle('mv', !t.brk.still);
   }
-  const show = labOn() && on, own = airOn() && on && frHas('c1'), car = own && airCar('g'), rdy = own && airReady(), B = $('#sup');
+  const show = lookMap() && on, own = airOn() && on && frHas('c1'), car = own && airCar('g'), rdy = own && airReady(), B = $('#sup');
   if (B.hidden === !!own) B.hidden = !own;
   if ($('#lab').hidden === show) $('#lab').hidden = !show;
+  if ($('#labT').hidden !== mrOn()) { $('#labT').hidden = mrOn(); $('#labA').hidden = true; }
   if (!own) { if (AIR.drag || AIR.arm) airDrop(false); return; }
   if ((AIR.drag || AIR.arm) && !rdy) airDrop(false);
   B.classList.toggle('low', innerHeight < 480);
@@ -8854,7 +9379,7 @@ function labBuild() {
   addOb('house', -30, 18, 6, 6, 'nhouse', 1.57); addOb('house', 33, -18, 6, 6, 'nbarn', 0); addOb('ruin', 34, 12, 6, 6, 'nruin', 0); addOb('ruin', -33, -10, 6, 6, 'ruin1', .3);
   for (const [x, z, w, d] of [[-9, 16, 4.2, .5], [10, 15, 4.2, .5], [-8, -20, 4.2, .5], [9, -21, 4.2, .5]]) addOb('bags', x, z, w, d);
   for (const [x, z] of [[-22, 34], [24, 36], [-40, 40], [40, 42], [-22, -34], [26, -38], [-46, 6], [48, -8], [-14, 4], [18, 5]]) tree(TREES_LIVE[(Math.random() * 2) | 0], x, z);
-  terrFinish();
+  labFences(); terrFinish(); grassBuild();
 }
 function labReset() {
   CAMP.st = -1; CAMP.over = false; CAMP.prog = 0; CAMP.defend = false; CAMP.uid = 100; CAMP.pzN = 0; campZone(null);
@@ -8867,7 +9392,7 @@ function labStart() {
   frSquadFill(true);
   FR.S = CAMP.S = { lab: 1 }; FR.foeGo = false; labFoes(); labBtns();
   campFocus(0, 14); cam.dist = innerWidth / innerHeight < 1 ? 95 : 80; cam.target.set(0, 0, 14);
-  FR.S.card = '1'; FR.card = true; FR.cardAt = performance.now(); $('#tctx').innerHTML = '<b>Тест механік</b><br>Хвиль тут нема. Ворожа машинка з антеною час від часу викликає авіаудар. Кнопками зліва удар і поломки можна викликати одразу. Свій авіаудар купи в «★ Прокачка».'; $('#tcard').hidden = false; $('#tcard').classList.remove('ask'); $('#tcard').classList.add('low');
+  FR.S.card = '1'; FR.card = true; FR.cardAt = performance.now(); $('#tctx').innerHTML = '<b>Тест механік</b><br>Тут новий вигляд бою. «🎥 До танка» наближає камеру, а в «⚙ Тест» вмикаються дощ, туман і ніч (можна разом).<br>Хвиль тут нема. Ворожа машинка з антеною час від часу викликає авіаудар. Кнопками зліва удар і поломки можна викликати одразу. Свій авіаудар купи в «★ Прокачка».'; $('#tcard').hidden = false; $('#tcard').classList.remove('ask'); $('#tcard').classList.add('low');
 }
 function labCard() { FR.card = false; FR.S.card = ''; $('#tcard').hidden = true; }
 // вороги стоять за мішками далі від дальності пострілу; машинка зв'язку — позаду
@@ -8898,18 +9423,21 @@ function labBan() {
   return airCar('r') ? (AIR.list.some(S => S.team === 'r') ? 'Авіаудар! Виведи всіх із червоного кола' : AIR.foeAuto ? (AIR.foeCd > 0 ? `Ворожий авіаудар десь за ${Math.ceil(AIR.foeCd)} с` : 'Ворожий авіаудар от-от') : 'Ворог сам не бомбить') : 'Ворожу машину зв\'язку знищено: авіаударів нема';
 }
 function labBtns() {
-  $('#labA').innerHTML = [['tree', '★ Прокачка'], ['foe', 'Удар ворога зараз'], ['auto', 'Ворог бомбить: ' + (AIR.foeAuto ? 'так' : 'ні')], ['go', 'Ворог: ' + (FR.foeGo ? 'наступає' : 'стоїть')], ['cd', 'Мій удар без очікування'], ['heal', 'Відновити всіх']].map(([a, n]) => `<button data-lab="${a}">${n}</button>`).join('')
-    + '<small>Зламати танк:</small><span>' + Object.keys(BRK).map(k => `<button data-lab="b:${k}" aria-label="${{ track: 'Гусениця', eng: 'Двигун', tur: 'Башта', gun: 'Гармата' }[k]}">${BRK_IC[k]}</button>`).join('') + '</span>';
+  $('#labA').innerHTML = wxBtns() + [['look', 'Вигляд: ' + (LOOK.on ? 'новий' : 'старий')], ...(LOOK.on ? [['grass', 'Трава: ' + GR_AM[GR.am]]] : []), ['tree', '★ Прокачка'], ['foe', 'Удар ворога зараз'], ['auto', 'Ворог бомбить: ' + (AIR.foeAuto ? 'так' : 'ні')], ['go', 'Ворог: ' + (FR.foeGo ? 'наступає' : 'стоїть')], ['cd', 'Мій удар без очікування'], ['heal', 'Відновити всіх']].map(([a, n]) => `<button data-lab="${a}">${n}</button>`).join('')
+    + '<small>Зламати танк:</small><span>' + Object.keys(BRK).map(k => `<button data-lab="b:${k}" aria-label="${{ track: 'Гусениця', eng: 'Двигун', tur: 'Башта', gun: 'Гармата' }[k]}">${BRK_IC[k]}</button>`).join('') + '</span>' + (LOOK.on ? `<small id="labF">${lookStat()}</small>` : '');
 }
 $('#labT').onclick = () => { const L = $('#labA'); L.hidden = !L.hidden; $('#labT').setAttribute('aria-expanded', !L.hidden); };
 $('#labA').onclick = e => {
   const b = e.target.closest('button'); if (!b || state !== 'play' || paused || FR.card) return; const a = b.dataset.lab;
+  if (a.startsWith('wx')) WX.want[a[2]] = WX.want[a[2]] ? 0 : 1;
+  if (a === 'look') { LOOK.on = !LOOK.on; TERR.fx = LOOK.on; if (!LOOK.on) cam.dist = Math.max(25, cam.dist); }
+  if (a === 'grass') GR.am = (GR.am + 1) % 3;
   if (a === 'tree') return frTreeOpen(false);
   if (a === 'foe' && !foeAirCall()) label(airCar('r') ? 'Ворог нікого не бачить' : 'Нема ворожої машини зв\'язку', cam.target.clone(), '#ffe08a', true);
   if (a === 'auto') AIR.foeAuto = !AIR.foeAuto;
   if (a === 'go') { FR.foeGo = !FR.foeGo; FR.goT = 0; if (!FR.foeGo) { for (const t of tanks) if (t.alive && t.team === 'r' && !t.car) { t.hold = true; t.holdP = t.g.position.clone(); t.hold0 = t.holdP.clone(); t.auto = null; } for (const s of soldiers) if (s.alive && s.team === 'r') { s.hold = true; s.holdP = s.g.position.clone(); } } }
   if (a === 'cd') { AIR.cd = 0; if (!frHas('c1')) label('Спершу купи машину в «Прокачці»', cam.target.clone(), '#ffe08a', true); }
-  if (a === 'heal') { for (const t of tanks) if (t.alive) { t.hp = t.lagHp = t.maxHp; brkClear(t); } while (frFreeSlot() !== undefined) labTank(); frSquadFill(true); for (const s of soldiers) if (s.alive) s.hp = s.maxHp; if (frHas('c1')) carArrive(); labFoes(); }
+  if (a === 'heal') { for (const t of tanks) if (t.alive) { t.hp = t.lagHp = t.maxHp; brkClear(t); hitClear(t); } while (frFreeSlot() !== undefined) labTank(); frSquadFill(true); for (const s of soldiers) if (s.alive) s.hp = s.maxHp; if (frHas('c1')) carArrive(); labFoes(); }
   if (a.startsWith('b:')) { const v = selVeh().filter(t => !t.car), m = frMine().filter(t => !t.car); (v.length ? v : m.slice(0, 1)).forEach(t => brkSet(t, a.slice(2))); }
   if (a === 'foe' || a === 'heal' || a.startsWith('b:')) $('#labT').onclick(); // панель не затуляє поле
   labBtns();
@@ -8919,6 +9447,485 @@ function labOpen() {
   FR.lab = true; TMAP = null; CAMP.wv = false; CAMP.fr = true; startMode('camp');
 }
 $('#toLab').onclick = labOpen;
+
+// ---------- Новий вигляд бою (проба): густа трава, що приминається, відкат, дим біля дула, деталі на Pz IV, камера ближче ----------
+// Працює лише в «Тест механік» і лише на картинку: правила, рух і влучання не змінює. Вимикач — «⚙ Тест» → «Вигляд».
+const LOOK = { on: true, was: false, fol: null, near: 0, zoomT: 0, back: 0, uT: { value: 0 }, uBl: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 0, 99, 0)) }, bi: 0, fps: 0, fN: 0, fT: 0, slow: 0, lv: 0, shN: false, gm: null, gms: {}, gmk: '', sf: 0 };
+// якщо телефон не встигає, картинка спрощується сходинками: [частка трави, частка крапель дощу, чіткість]
+const LOOK_Q = [[1, 1, 2], [.6, .7, 2], [.4, .45, 1.5], [.4, .35, 1.25], [.3, .3, 1]];
+const lookQ = lv => { LOOK.lv = lv; GR.q = LOOK_Q[lv][0]; const pr = Math.min(devicePixelRatio, LOOK_Q[lv][2]); if (renderer.getPixelRatio() !== pr) renderer.setPixelRatio(pr); };
+const lookOn = () => (labOn() && LOOK.on) || mrOn();
+function lookMap() { return labOn() || mrOn(); } // де взагалі є новий вигляд
+const camMin = () => lookOn() ? 13 : 25;
+// чим ближче камера, тим нижче вона дивиться: 0 — здалеку, 1 — впритул
+const lookNear = () => lookOn() ? sstep(58, 20, cam.dist) : 0;
+
+// --- трава: кущики по 7 травинок, зібрані в ділянки. Кожна ділянка — один виклик малювання; здалеку малюється менше кущиків, але ширших
+// am — скільки трави: 0 — мало, 1 — середньо, 2 — багато (кнопка «Трава» в «⚙ Тест»)
+const GR_AM = ['мало', 'середньо', 'багато'];
+const GR = { ch: [], g: new THREE.Group(), q: 1, am: 1, CW: 14, X0: -66, Z0: -66, NX: 10, NZ: 10, blade: null, mat: null };
+GR.g.visible = false; scene.add(GR.g);
+const lookRoad = (x, z) => mrOn() ? mrRoad(x, z) : labRoad(x, z);
+const labRoad = (x, z) => Math.min(cmPolyD(x, z, cmRoads.lab[0]) - 2.5, cmPolyD(x, z, cmRoads.lab[1]) - 1.6); // відстань до узбіччя
+// густота 0…1: луки плямами, на дорозі трави нема
+function grassD(x, z) {
+  const n = Math.sin(x * .16 + 1.3 * Math.sin(z * .11)) * Math.cos(z * .14 - .9 * Math.sin(x * .08)) + .45 * Math.sin(x * .43 + z * .31);
+  return (.6 + .4 * sstep(-.55, .45, n)) * sstep(.05, 1.6, lookRoad(x, z) + .5 * Math.sin(x * 1.7) * Math.sin(z * 1.3));
+}
+// трава росте острівцями, між ними майже чисто
+const grassMid = (x, z, d) => d * (.16 + .5 * sstep(.05, .75, Math.sin(x * .23 + 1.1 * Math.sin(z * .17 + 2)) * Math.cos(z * .2 - 1.2 * Math.sin(x * .13)) + .4 * Math.sin(x * .55 - z * .47) + .25));
+function grassInit() {
+  // травинка: 3 трикутники; position — зсув від основи травинки (x, висота 0…1, z), aO — де основа в кущику
+  const P = [], O = [], I = [];
+  for (let b = 0; b < 7; b++) {
+    const a = b / 7 * TAU + .5 * Math.sin(b * 7.3), r = .05 + .17 * (b * .618 % 1), ox = Math.sin(a) * r, oz = Math.cos(a) * r, f = a + 1.2 + b, w = .026, h = .62 + .38 * (b * .37 % 1), l = .1 + .2 * (b * .77 % 1), k = P.length / 3;
+    const cx = Math.cos(f) * w, cz = -Math.sin(f) * w, lx = Math.sin(a) * l, lz = Math.cos(a) * l;
+    for (const [u, s] of [[0, 1], [0, -1], [.55, .8], [.55, -.8], [1, 0]]) { P.push(cx * s + lx * u * u, u * h, cz * s + lz * u * u); O.push(ox, oz, cx * s, cz * s); }
+    I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2, k + 2, k + 3, k + 4);
+  }
+  GR.blade = { P: new THREE.Float32BufferAttribute(P, 3), O: new THREE.Float32BufferAttribute(O, 4), I };
+  const m = GR.mat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+  m.onBeforeCompile = s => {
+    s.uniforms.uT = LOOK.uT; s.uniforms.uBl = LOOK.uBl;
+    s.vertexShader = 'attribute vec4 aO;\nattribute vec4 aP;\nattribute vec2 aR;\nattribute vec3 aC;\nattribute vec3 aB;\nuniform float uT;\nuniform vec4 uBl[3];\nvarying vec3 vGc;\n' + s.vertexShader
+      .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);')
+      .replace('#include <begin_vertex>', `
+float gs = aP.w * aB.z, gw = distance(aP.xyz, cameraPosition);
+vec2 wd = aO.zw * clamp((gw - 17.0) / 20.0, 0.0, 3.2); // здалеку травинки ширші, щоб не мерехтіли
+float cr = cos(aR.x), sr = sin(aR.x);
+mat2 R = mat2(cr, -sr, sr, cr);
+vec2 pr = R * (position.xz + wd), bo = R * aO.xy;
+float lie = min(length(aB.xy), 1.0);
+float wv = sin(uT * 1.5 + aP.x * .32 + aP.z * .21) * .11 + sin(uT * 3.7 + aR.y) * .05;
+vec2 bend = aB.xy + vec2(.92, .39) * (wv + .07) * (1.0 - lie);
+for (int i = 0; i < 3; i++) { vec2 q = aP.xz - uBl[i].xy; float ql = length(q); bend += q / max(ql, .2) * uBl[i].w * exp(-uBl[i].z * 2.6) * smoothstep(7.0, .5, ql) * (.75 + .35 * sin(uBl[i].z * 26.0 - ql * 2.5)); }
+float bl = length(bend), ang = min(bl, 1.0) * 1.42, y = position.y * gs;
+vec2 bd = bl > .001 ? bend / bl : vec2(0.0);
+vec3 transformed = vec3(aP.x + (bo.x + pr.x) * gs + bd.x * sin(ang) * y, aP.y + y * cos(ang) + .03 * gs, aP.z + (bo.y + pr.y) * gs + bd.y * sin(ang) * y);
+vGc = aC * mix(.5, 1.18, position.y) * (1.0 - .16 * lie);`);
+    s.fragmentShader = 'varying vec3 vGc;\n' + s.fragmentShader.replace(/gl_FrontFacing/g, 'true').replace('#include <color_fragment>', 'diffuseColor.rgb *= vGc;');
+  };
+}
+function grassClear() { if (!GR.blade) grassInit(); for (const c of GR.ch) { GR.g.remove(c.m); c.m.geometry.dispose(); } GR.ch = []; }
+function grassBuild() { grassClear(); GR.map = 'lab'; for (let j = 0; j < GR.NZ; j++) for (let i = 0; i < GR.NX; i++) grassChunk(GR.X0 + i * GR.CW, GR.Z0 + j * GR.CW); }
+function grassChunk(x0, z0) {
+  const cols = [0x66822f, 0x587529, 0x779038, 0x4b6824, 0x849440].map(c => new THREE.Color(c)), dry = [0xb6a55e, 0xa3974e].map(c => new THREE.Color(c)), c0 = new THREE.Color(), st = .44;
+  const solid = obstacles.filter(o => o.type !== 'bush' && o.type !== 'fence' && o.type !== 'tree' && Math.abs(o.x - x0 - GR.CW / 2) < GR.CW / 2 + o.w && Math.abs(o.z - z0 - GR.CW / 2) < GR.CW / 2 + o.d);
+  {
+    const L = [];
+    for (let u = 0; u < GR.CW; u += st) for (let v = 0; v < GR.CW; v += st) {
+      const x = x0 + u + rnd(0, st), z = z0 + v + rnd(0, st), d = grassD(x, z), q = Math.random(), md = grassMid(x, z, d);
+      if (q > md || solid.some(o => Math.abs(x - o.x) < o.w / 2 + .1 && Math.abs(z - o.z) < o.d / 2 + .1)) continue;
+      L.push([x, z, d, q < md * .22 ? 0 : q < md * .5 ? 1 : 2]);
+    }
+    if (!L.length) return;
+    for (let k = L.length - 1; k > 0; k--) { const r = Math.random() * (k + 1) | 0; [L[k], L[r]] = [L[r], L[k]]; } // порядок випадковий: можна малювати лише частину
+    L.sort((a, b) => a[3] - b[3]); // спершу кущики для «мало», далі додаткові для «середньо» й «багато»
+    const n = L.length, P = new Float32Array(n * 4), R = new Float32Array(n * 2), C = new Float32Array(n * 3), B = new Float32Array(n * 3);
+    L.forEach(([x, z, d], k) => {
+      const tall = Math.random() < .035, a = rnd(0, TAU), l = rnd(0, .16);
+      P.set([x, th(x, z), z, (tall ? rnd(.85, 1.1) : rnd(.4, .68) * (.7 + .45 * d))], k * 4); R.set([rnd(0, TAU), rnd(0, TAU)], k * 2);
+      c0.copy(tall || Math.random() < .1 ? dry[Math.random() * 2 | 0] : cols[Math.random() * 5 | 0]).multiplyScalar(rnd(.85, 1.12)); C.set([c0.r, c0.g, c0.b], k * 3);
+      B.set([Math.sin(a) * l, Math.cos(a) * l, 1], k * 3);
+    });
+    const g = new THREE.InstancedBufferGeometry(), at = (A, s) => new THREE.InstancedBufferAttribute(A, s), aB = at(B, 3).setUsage(THREE.DynamicDrawUsage), aC = at(C, 3);
+    g.setAttribute('position', GR.blade.P); g.setAttribute('aO', GR.blade.O); g.setIndex(GR.blade.I);
+    g.setAttribute('aP', at(P, 4)); g.setAttribute('aR', at(R, 2)); g.setAttribute('aC', aC); g.setAttribute('aB', aB); g.instanceCount = n;
+    g.boundingSphere = new THREE.Sphere(V(x0 + GR.CW / 2, 1, z0 + GR.CW / 2), GR.CW * .72 + 1.5);
+    const m = new THREE.Mesh(g, GR.mat); m.receiveShadow = true; GR.g.add(m);
+    GR.ch.push({ m, g, n, am: [0, 1, 2].map(a => L.filter(l => l[3] <= a).length), P, B, C, aB, aC, x: x0 + GR.CW / 2, z: z0 + GR.CW / 2, k: x0 + ':' + z0 });
+  }
+}
+function grassNear(x, z, r, fn) {
+  const h = GR.CW / 2 + r;
+  for (const c of GR.ch) if (Math.abs(c.x - x) < h && Math.abs(c.z - z) < h) {
+    let ch = false;
+    for (let k = 0; k < c.n; k++) { const dx = c.P[k * 4] - x, dz = c.P[k * 4 + 2] - z; if (dx * dx + dz * dz < r * r && fn(c, k, dx, dz)) ch = true; }
+    if (ch) c.aB.needsUpdate = c.aC.needsUpdate = true;
+  }
+}
+// машина проїхала: під гусеницями трава лягає, під днищем — нахиляється, поруч — розсувається. Слід лишається до кінця бою
+function grassPress(t, dir) {
+  const p = t.g.position, s = Math.sin(t.h), c = Math.cos(t.h), W = t.hw + .1, L = t.hl + .05;
+  grassNear(p.x, p.z, Math.hypot(W + .4, L), (G, k, dx, dz) => {
+    const lx = dx * c - dz * s, lz = dx * s + dz * c, ax = Math.abs(lx); if (ax > W + .4 || Math.abs(lz) > L) return false;
+    const a = ax > W ? .34 : ax > W * .5 ? .97 : .74, B = G.B, i = k * 3; if (Math.hypot(B[i], B[i + 1]) >= a - .02) return false;
+    let bx = s * dir, bz = c * dir; if (ax > W) { const q = Math.sign(lx); bx = c * q; bz = -s * q; }
+    const j = Math.sin(G.P[k * 4] * 9 + G.P[k * 4 + 2] * 5) * .5, cj = Math.cos(j), sj = Math.sin(j);
+    B[i] = (bx * cj - bz * sj) * a; B[i + 1] = (bx * sj + bz * cj) * a; return true;
+  });
+}
+// вирва: у центрі трави нема, по краях обгоріла й лежить від вибуху
+function grassCut(x, z, r) {
+  grassNear(x, z, r * 1.9, (G, k, dx, dz) => {
+    const d = Math.hypot(dx, dz), i = k * 3; if (d < r) { G.B[i + 2] = 0; return true; }
+    const f = 1 - (d - r) / (r * .9), q = 1 - .6 * f; G.B[i] = dx / d * f; G.B[i + 1] = dz / d * f; for (let j = 0; j < 3; j++) G.C[i + j] *= q; return true;
+  });
+}
+
+// --- земля: під густою травою зеленіша, зблизька видно дрібний ґрунт
+function lookGround() {
+  const mp = mrOn() ? 'mr' : 'lab'; if (LOOK.gm && LOOK.gmk === mp) return LOOK.gm;
+  LOOK.gmk = mp; if (LOOK.gms[mp]) return LOOK.gm = LOOK.gms[mp];
+  const src = mrOn() ? mrTex() : labTex(), c = document.createElement('canvas'), S = c.width = src.image.width, HH = c.height = src.image.height, x = c.getContext('2d'); x.drawImage(src.image, 0, 0);
+  const [gx0, gw, gz0, gd] = mrOn() ? [TERR.ox, (TERR.NX - 1) * TERR.cs, TERR.oz, (TERR.NZ - 1) * TERR.cs] : [-66, 132, -100, 172];
+  for (let k = 0; k < 26000 * HH / 1024; k++) { const i = rnd(0, S), j = rnd(0, HH), d = grassD(gx0 + i * gw / S, gz0 + j * gd / HH); if (d < .08) continue; x.fillStyle = `rgba(${84 + (k % 5) * 5},${98 + (k % 7) * 3},40,${(d * .24).toFixed(2)})`; x.beginPath(); x.arc(i, j, rnd(4, 10), 0, TAU); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.repeat.copy(src.repeat); t.offset.copy(src.offset); t.anisotropy = src.anisotropy;
+  const D = document.createElement('canvas'); D.width = D.height = 256; const y = D.getContext('2d'); y.fillStyle = '#808080'; y.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2600; i++) { const v = Math.random() < .55 ? rnd(70, 118) | 0 : rnd(136, 190) | 0, r = Math.random() < .06 ? rnd(2, 4) : rnd(.6, 1.8), px = rnd(0, 256), py = rnd(0, 256); y.fillStyle = `rgba(${v},${v},${v},.55)`; for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) if (px + ox > -5 && px + ox < 261 && py + oy > -5 && py + oy < 261) { y.beginPath(); y.arc(px + ox, py + oy, r, 0, TAU); y.fill(); } }
+  const dt = new THREE.CanvasTexture(D); dt.wrapS = dt.wrapT = THREE.RepeatWrapping; dt.anisotropy = src.anisotropy;
+  const m = LOOK.gm = LOOK.gms[mp] = new THREE.MeshLambertMaterial({ map: t, vertexColors: true });
+  m.onBeforeCompile = s => {
+    s.uniforms.uDet = { value: dt }; s.uniforms.uWet = WX.uWet; s.uniforms.uT = LOOK.uT; s.fragmentShader = 'uniform sampler2D uDet;\nuniform float uWet, uT;\nfloat vh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5); }\nfloat vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(vh(i), vh(i + vec2(1.0, 0.0)), f.x), mix(vh(i + vec2(0.0, 1.0)), vh(i + vec2(1.0, 1.0)), f.x), f.y); }\n' + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+diffuseColor.rgb *= .5 + texture2D(uDet, vFogW.xz * .3).r;
+if (uWet > 0.0) { // дощ: земля темнішає, у низинах калюжі, по них розходяться кола
+  vec2 w = vFogW.xz; float pn = vn(w * .31) * .62 + vn(w * .83 + 7.0) * .28 + vn(w * 2.3) * .1, pd = smoothstep(.68, .75, pn) * uWet;
+  diffuseColor.rgb *= 1.0 - (.34 + .2 * smoothstep(.56, .68, pn)) * uWet; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.4, .43, .43), pd * .5);
+  vec2 c = w * 1.5, id = floor(c); float h = fract(sin(dot(id, vec2(12.9898, 78.233))) * 43758.5), t = fract(uT * 1.1 + h), d = length(fract(c) - .5 - (vec2(h, fract(h * 7.3)) - .5) * .4);
+  diffuseColor.rgb += smoothstep(.055, .0, abs(d - t * .32)) * (1.0 - t) * (.07 + .26 * pd) * uWet * smoothstep(64.0, 24.0, fogDepth);
+}`);
+  };
+  return m;
+}
+
+// --- машини: ствол окремо від башти (відкочується лише він), пилюка знизу, деталі на Pz IV
+function gunSplit(M) {
+  if (M.gunG !== undefined) return;
+  const p = M.tur.attributes.position, ix = M.tur.index ? M.tur.index.array : Array.from({ length: p.count }, (_, i) => i), A = [], B = [];
+  let zt = -9; for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i)) > .24) zt = Math.max(zt, p.getZ(i));
+  for (let i = 0; i < ix.length; i += 3) ([0, 1, 2].every(k => p.getZ(ix[i + k]) > zt + .01) ? A : B).push(ix[i], ix[i + 1], ix[i + 2]);
+  if (A.length < 12 || M.muzLen - zt < .3) { M.gunG = null; return; }
+  const mk = I => { const g = new THREE.BufferGeometry(); for (const k in M.tur.attributes) g.setAttribute(k, M.tur.attributes[k]); g.setIndex(I); return g; };
+  M.gunG = mk(A); M.turB = mk(B);
+}
+const dustPatch = s => {
+  s.uniforms.uWet = WX.uWet;
+  s.vertexShader = 'varying vec3 vLp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLp = position;');
+  s.fragmentShader = 'varying vec3 vLp;\nuniform float uWet;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat dn = .5 + .25 * sin(vLp.x * 9.0 + vLp.z * 5.0) + .25 * sin(vLp.z * 13.0 - vLp.y * 11.0);\ndiffuseColor.rgb = mix(diffuseColor.rgb * (1.0 - .2 * uWet), mix(vec3(.56, .46, .30), vec3(.27, .2, .13), uWet) * (.35 + diffuseColor.g * .9), smoothstep(1.0, .1, vLp.y) * (.34 + .4 * dn));');
+};
+const dustOff = () => {};
+// Pz IV: запасні траки на лобі, носі й башті, запасні котки, ящики, каністри, скатка, трос, інструмент, антена
+function gerKit(key, mat) {
+  const M = MODELS[key]; if (key !== 'pz4' || !M || !M.ok || !M.tur) return {};
+  const hull = [], tur = [], iron = 0x3b362f, ir2 = 0x524a3e, wood = 0x4f4130, can = 0x5b5c3c, tan = 0x6f6750, cloth = 0x6a6748, dk = 0x2a2722;
+  const at = (x, y, z, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)).setPosition(x, y, z), on = (F, x, y, z) => F.m.clone().setPosition(F.p.clone().add(V(x, y, z).applyMatrix4(F.m)));
+  const down = (x, z) => { const r = kitHit(M.geo, x, 9, z, 0, -1, 0); return r ? r.y : 0; }, fr = (x, y) => kitHit(M.geo, x, y, 9, 0, 0, -1);
+  const geoP = (g, m, col, L = hull) => L.push([g, 0, 0, m, col]), cyl = (r, h, n = 9) => new THREE.CylinderGeometry(r, r, h, n);
+  // ланка трака: пластина, гребінь і два пальці
+  const link = (L, m) => { const p = (w, h, d, x, y, z, c) => L.push([w, h, d, m.clone().multiply(at(x, y, z)), c]); p(.05, .23, .12, .025, 0, 0, iron); p(.045, .055, .075, .065, 0, 0, ir2); p(.03, .05, .1, .055, .085, 0, dk); p(.03, .05, .1, .055, -.085, 0, dk); };
+  const z1 = M.hull[1], z0 = M.hull[0];
+  // ряд траків упоперек носа: по нахилу верхньої плити
+  { const ya = down(-.3, z1 - .5), a = V(-.3, ya, z1 - .5), b = V(.3, down(.3, z1 - .5), z1 - .5), c = V(-.3, down(-.3, z1 - .72), z1 - .72), F = kitFrame(a, b, c, V(0, 1, 0)); for (let i = 0; i < 9; i++) link(hull, on(F, 0, 0, (i - 4) * .135)); }
+  { const ys = [.62, .5], a = fr(-.3, ys[1]), b = fr(.3, ys[1]), c = fr(-.3, ys[0]); if (a && b && c) { const F = kitFrame(a, b, c, V(0, 0, 1)); for (let i = 0; i < 8; i++) link(hull, on(F, .01, .02, (i - 3.5) * .135)); } }
+  // траки на бортах башти
+  for (const s of [-1, 1]) { const T = M.tur.boundingBox, H = M.turY, h = T.max.y - H, q = (y, z) => kitHit(M.tur, s * 4, y, z, -s, 0, 0), zc = .3, a = q(H + h * .22, zc - .16), b = q(H + h * .22, zc + .16), c = q(H + h * .42, zc - .16); if (a && b && c) { const F = kitFrame(a, b, c, V(s, 0, 0)); for (let i = 0; i < 3; i++) link(tur, on(F, .01, .05, (i - 1) * .135)); } }
+  // запасні котки на лівій полиці
+  for (const z of [-.95, -1.32]) { const x = M.W / 2 - .17, y = down(x, z), r = .165; geoP(cyl(r, .07, 14), at(x, y + .04, z), dk); geoP(cyl(r * .72, .09, 12), at(x, y + .045, z), tan); geoP(cyl(r * .25, .12, 8), at(x, y + .05, z), ir2); }
+  // кормова плита: ящик, скатка, каністри
+  { const z = z0 + .42, y = down(0, z); hull.push([.52, .17, .24, at(-.3, y + .085, z), wood], [.54, .03, .26, at(-.3, y + .17, z), 0x5b4c38], [.03, .18, .25, at(-.42, y + .088, z), iron], [.03, .18, .25, at(-.18, y + .088, z), iron]);
+    geoP(cyl(.1, .62, 10), at(.34, y + .1, z - .03, 0, 0, Math.PI / 2), cloth); for (const u of [-.18, .18]) geoP(cyl(.106, .035, 10), at(.34 + u, y + .1, z - .03, 0, 0, Math.PI / 2), wood); }
+  for (const z of [-.98, -1.12, -1.26]) { const x = -(M.W / 2 - .17), y = down(x, z); hull.push([.24, .27, .1, at(x, y + .135, z), can], [.05, .05, .08, at(x + .05, y + .29, z), dk], [.17, .17, .108, at(x, y + .13, z, 0, 0, .78), 0x4d4e33]); }
+  // лопата й лом на полиці, домкрат, трос
+  { const x = -(M.W / 2 - .1), y = down(x, .75) + .03; hull.push([.035, .035, .8, at(x, y, .72), wood], [.12, .025, .2, at(x, y, 1.2), iron], [.025, .025, .7, at(x + .1, y, .7), iron]); const x2 = M.W / 2 - .11, y2 = down(x2, .7) + .05; hull.push([.09, .09, .5, at(x2, y2, .75), ir2], [.13, .12, .1, at(x2, y2 + .01, .95), iron]); }
+  { const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14, x = -.62 + 1.24 * u, z = z1 - .86 - .1 * Math.sin(u * Math.PI); pts.push(V(x, down(x, z) + .025, z)); } geoP(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 18, .02, 5), at(0, 0, 0), 0x47423a); }
+  // антена з флажком-сталевою основою
+  { const x = M.W / 2 - .34, z = -.55, y = down(x, z); geoP(cyl(.03, .08, 6), at(x, y + .04, z), dk); geoP(new THREE.CylinderGeometry(.006, .011, 1.15, 4), at(x, y + .63, z - .05, -.09), dk); }
+  // фара на лівому крилі
+  { const x = -.62, z = z1 - .3, y = down(x, z); geoP(cyl(.055, .09, 10), at(x, y + .09, z, Math.PI / 2), iron); geoP(cyl(.045, .02, 10), at(x, y + .09, z + .05, Math.PI / 2), 0xd8cfa8); hull.push([.03, .06, .03, at(x, y + .03, z), iron]); }
+  return { hull: kitMesh(hull, mat), tur: kitMesh(tur, mat) };
+}
+function lookTank(t, on) {
+  const M = MODELS[t.model]; t.lk = on;
+  if (!M || !t.mat || t.nest) return;
+  if (M.tur && t.barrel.isMesh) {
+    gunSplit(M);
+    if (M.gunG) {
+      if (!t.gunM) { t.gunM = new THREE.Mesh(M.gunG, t.fmat); t.gunM.castShadow = true; t.gunM.position.y = t.barrel.position.y; t.turret.add(t.gunM); }
+      t.gunM.visible = on; t.barrel.geometry = on ? M.turB : M.tur; t.kickAmt = on ? 0 : .12; if (on) t.barrel.position.z = 0;
+    }
+  }
+  for (const m of [t.mat, t.fmat]) { m.onBeforeCompile = on ? dustPatch : dustOff; m.needsUpdate = true; }
+  if (t.team === 'r' && t.model === 'pz4') {
+    if (on && !t.gkit) { const m = t.gkitM = new THREE.MeshLambertMaterial({ vertexColors: true }), K = gerKit('pz4', m); t.gkit = [K.hull, K.tur].filter(o => o); if (K.hull) t.turret.parent.add(K.hull); if (K.tur) { K.tur.position.y = -M.turY; t.turret.add(K.tur); } }
+    for (const o of t.gkit || []) o.visible = on;
+  }
+  if (!on && t.body0) t.body0.rotation.set(0, 0, 0);
+  for (const m of t.hits || []) m.visible = on;
+}
+// --- постріл: хвиля по траві, дим, що довго висить і пливе за вітром
+function lookShot(t, p, a) {
+  const d = V(Math.sin(a), 0, Math.cos(a)), g = p.clone().addScaledVector(d, .6);
+  LOOK.uBl.value[LOOK.bi++ % 3].set(g.x, g.z, 0, 1.1); t.rc = 0;
+  for (let i = 0; i < 9; i++) { const k = rnd(.4, 3.4); puff(p.clone().addScaledVector(d, k).add(V(rnd(-.3, .3), rnd(-.25, .25), rnd(-.3, .3))), { spr: true, color: i % 3 ? 0xd6cfbe : 0xbdb5a2, size: rnd(1.1, 1.9), v: V(WIND.x * rnd(.25, .6) + d.x * rnd(.1, .7), rnd(.12, .34), WIND.z * rnd(.25, .6) + d.z * rnd(.1, .7)), max: rnd(3.6, 6.2), grow: .2, op: rnd(.24, .38), fi: .25 }); }
+}
+// --- щокадру
+function lookFrame(real, now) {
+  const on = lookOn();
+  if (on !== LOOK.was) { LOOK.was = on; GR.g.visible = on; if (!on) { LOOK.fol = null; lookShadow(false); lookQ(0); renderer.shadowMap.autoUpdate = true; } else if (LOOK.lv0 > LOOK.lv) lookQ(LOOK.lv0); }
+  $('#labC').hidden = !on;
+  if (!lookMap()) return;
+  if (mrOn()) mrGrass();
+  const run = state === 'play' && !paused && !campCard(), dt = run ? real * speed : 0;
+  if (TERR.mesh) { const m = on ? lookGround() : LOOK.gm0; if (on && TERR.mesh.material !== m) { LOOK.gm0 = TERR.mesh.material; TERR.mesh.material = m; } else if (!on && m && TERR.mesh.material === LOOK.gm) TERR.mesh.material = m; }
+  LOOK.uT.value += on ? real : 0; for (const b of LOOK.uBl.value) b.z += dt;
+  for (const t of tanks) {
+    const p = t.g.position;
+    if (!!t.lk !== on && t.turret) { if (!t.body0 && t.model && !t.car && !t.hq) t.body0 = t.turret.parent; lookTank(t, on); }
+    // слід у траві — навіть коли новий вигляд вимкнено, щоб після ввімкнення він був правдивий
+    if (!t.lp) { t.lp = p.clone(); grassPress(t, 1); }
+    const mv = Math.hypot(p.x - t.lp.x, p.z - t.lp.z);
+    if (mv > .22) {
+      const f = (p.x - t.lp.x) * Math.sin(t.h) + (p.z - t.lp.z) * Math.cos(t.h) < 0 ? -1 : 1; grassPress(t, f); t.lp.copy(p);
+      if (on && t.alive && WX.r < .5 && (t.ldst = (t.ldst || 0) + mv) > .5) { // пил з-під обох гусениць: на дорозі густий, у траві ледь помітний
+        t.ldst = 0; const rd = clamp(1 - lookRoad(p.x, p.z) / 1.5, 0, 1), s = Math.sin(t.h), c = Math.cos(t.h);
+        for (const q of [-1, 1]) puff(V(p.x - s * f * t.hl + c * q * t.hw * .8, p.y + .2, p.z - c * f * t.hl - s * q * t.hw * .8), { spr: true, color: rd > .4 ? 0xc9ab78 : 0xa39a6c, size: rnd(.7, 1.1), v: V(WIND.x * .5 - s * f * .4, rnd(.25, .5), WIND.z * .5 - c * f * .4), max: rnd(1.2, 2) + rd, grow: .55, op: .16 + .24 * rd, fi: .12 });
+      }
+    }
+    if (!t.alive) {
+      if (!t.lb) { t.lb = 1; if (t.gkitM) t.gkitM.color.set(0x4a4440); grassNear(p.x, p.z, 3, (G, k, dx, dz) => { const f = clamp(1.25 - Math.hypot(dx, dz) / 3, 0, 1); for (let j = 0; j < 3; j++) G.C[k * 3 + j] *= 1 - .8 * f; G.B[k * 3 + 2] *= 1 - .45 * f; return true; }); }
+      continue;
+    }
+    if (!on || t.rc === undefined || !t.body0) continue;
+    // відкат ствола: різко назад, повільно вперед; корпус хитається від пострілу; ствол ще кілька секунд димить
+    const r = t.rc += dt, z = r < .05 ? r / .05 : 1 - sstep(.05, .75, r), w = r < 1.4 ? .06 * Math.exp(-4 * r) * Math.sin(13 * r) : 0;
+    if (t.gunM) t.gunM.position.z = -.26 * z; if (t.kit) for (const o of t.kit) if (o.parent === t.barrel) o.position.z = -.26 * z;
+    t.body0.rotation.x = -Math.cos(t.tur) * w; t.body0.rotation.z = Math.sin(t.tur) * w;
+    if (dt && r > .25 && r < 3 && (t.wsp = (t.wsp || 0) - dt) <= 0) { t.wsp = .13; puff(muzzleP(t), { spr: true, color: 0xcfc8b8, size: rnd(.22, .34), v: V(WIND.x * .45, rnd(.4, .7), WIND.z * .45), max: 1.7, grow: .9, op: .42 * (1 - r / 3.2), fi: .1 }); }
+  }
+  if (!on) return;
+  // камера за танком
+  const u = selVeh().find(t => t.team === 'g' && t.alive && mpCtl(t));
+  if (LOOK.fol) {
+    if (ptrs.size === 1 && drag > 8) lookFollow(false); // повів мапу пальцем — камера вільна
+    else { if (u) LOOK.fol = u; if (LOOK.fol.alive) { CAMP.camT = 0; camFly = null; cam.target.lerp(V(LOOK.fol.g.position.x, 0, LOOK.fol.g.position.z), 1 - Math.exp(-5 * real)); } else lookFollow(false); }
+  }
+  if (LOOK.zoomT > 0) { if (ptrs.size > 1) LOOK.zoomT = 0; else { LOOK.zoomT -= real; cam.dist += (LOOK.near - cam.dist) * (1 - Math.exp(-5 * real)); } }
+  $('#labC').setAttribute('aria-pressed', !!LOOK.fol);
+  // здалеку травинок малюється менше
+  const c = Math.cos(cam.pitch), cy = cam.dist * Math.sin(cam.pitch), cz = cam.target.z + cam.dist * c;
+  for (const G of GR.ch) { const d = Math.hypot(G.x - cam.target.x, cy, G.z - cz); G.g.instanceCount = Math.ceil(G.am[GR.am] * GR.q * (d < 36 ? 1 : Math.max(.14, 36 / d * 36 / d))); }
+  lookShadow(cam.dist < 45);
+  { const slow = LOOK.lv >= 2; renderer.shadowMap.autoUpdate = !slow; if (slow && ++LOOK.sf % (LOOK.lv > 3 ? 3 : 2) === 0) renderer.shadowMap.needsUpdate = true; } // слабкий телефон: тіні оновлюються не щокадру
+  if (LOOK.shN) { sun.position.set(cam.target.x - 40, 38, cam.target.z - 35); sun.target.position.set(cam.target.x, 0, cam.target.z - 10); }
+  // кадри за секунду; якщо телефон не встигає — трави менше
+  LOOK.fN++; if (!LOOK.fT || now - LOOK.fT > 3000) { LOOK.fT = now; LOOK.fN = 0; }
+  else if (now - LOOK.fT > 1000) {
+    LOOK.fps = Math.round(LOOK.fN * 1000 / (now - LOOK.fT)); LOOK.fT = now; LOOK.fN = 0;
+    LOOK.slow = run && LOOK.fps < 34 ? LOOK.slow + 1 : 0; if (LOOK.slow >= 3 && LOOK.lv < LOOK_Q.length - 1) { lookQ(LOOK.lv + 1); LOOK.slow = 0; try { localStorage.setItem('tankLookLv', LOOK.lv); } catch (e) { } }
+    if ($('#labF')) $('#labF').textContent = lookStat();
+  }
+}
+try { LOOK.lv0 = clamp((+localStorage.getItem('tankLookLv') || 0) - 1, 0, LOOK_Q.length - 1); } catch (e) { LOOK.lv0 = 0; } // наступного разу — одразу майже та сама сходинка
+const lookStat = () => !LOOK.fps ? 'Швидкість гри: вимірюю…' : `Швидкість гри: ${LOOK.fps >= 50 ? 'плавно' : LOOK.fps >= 34 ? 'нормально' : 'гальмує'} (${LOOK.fps} кадрів/с)` + (LOOK.lv ? '. Картинку спрощено, щоб не гальмувало' : '');
+// зблизька тіні чіткіші: сонце освітлює меншу ділянку
+function lookShadow(n) {
+  if (LOOK.shN === n) return; LOOK.shN = n; const C = sun.shadow.camera;
+  Object.assign(C, n ? { left: -36, right: 36, top: 36, bottom: -36 } : { left: -72, right: 72, top: 82, bottom: -82 }); C.updateProjectionMatrix(); sun.shadow.bias = n ? -.0008 : -.0012;
+}
+function lookFollow(on) {
+  if (!on) { LOOK.fol = null; return; }
+  const t = selVeh().find(t => t.team === 'g' && t.alive) || frMine().find(t => !t.car && mpCtl(t)); if (!t) return;
+  LOOK.back = cam.dist > 40 ? cam.dist : 80; LOOK.fol = t; LOOK.near = innerWidth / innerHeight < 1 ? 23 : 18; LOOK.zoomT = 1.4;
+}
+$('#labC').onclick = () => { if (LOOK.fol) { LOOK.near = LOOK.back; LOOK.zoomT = 1.4; lookFollow(false); } else lookFollow(true); };
+
+// ---------- Погода й ніч (проба): дощ, туман, ніч — лише в «Тест механік» з новим виглядом, лише картинка й звук ----------
+// Три незалежні перемикачі, їх можна поєднувати. r, f, n — наскільки зараз дощить, туманно й темно (0…1), плавно йдуть до вибраного.
+const WX = { want: { r: 0, f: 0, n: 0, m: 0 }, r: 0, f: 0, n: 0, m: 0, k: 0, amb: new THREE.Color(1, 1, 1), uWet: { value: 0 }, uRn: { value: 0 }, bolt: 0, boltT: 9, thun: 0, chirp: 2, glow: [], rain: null, snd: null, base: null };
+const WX_CALM = matchMedia('(prefers-reduced-motion: reduce)');
+// світло: день → дощ → туман → ніч (кожне накладається на попереднє)
+const WX_SET = [
+  ['m', 0xffb27a, .62, 0xf4cdb4, 0x6b5a4c, .62, 0xdca98a],
+  ['r', 0xa9b8c2, .4, 0xccd8de, 0x4c4c45, .8, 0x8a9497],
+  ['f', 0xe6e2d6, .5, 0xe6e6e0, 0x6a675c, .84, 0xbdc0ba],
+  ['n', 0x8db0ff, .5, 0x50699c, 0x141822, .74, 0x0d1524]
+].map(([k, s, si, h, g, hi, sky]) => ({ k, s: new THREE.Color(s), si, h: new THREE.Color(h), g: new THREE.Color(g), hi, sky: new THREE.Color(sky) }));
+const wxNightFog = new THREE.Color(0x27344a);
+function wxLight() {
+  const B = WX.base || (WX.base = { s: sun.color.clone(), si: sun.intensity, h: hemi.color.clone(), g: hemi.groundColor.clone(), hi: hemi.intensity, sky: new THREE.Color(SKY) });
+  sun.color.copy(B.s); hemi.color.copy(B.h); hemi.groundColor.copy(B.g); const sky = scene.fog.color.copy(B.sky); let si = B.si, hi = B.hi;
+  for (const W of WX_SET) { const k = WX[W.k]; if (!k) continue; sun.color.lerp(W.s, k); hemi.color.lerp(W.h, k); hemi.groundColor.lerp(W.g, k); sky.lerp(W.sky, k); si += (W.si - si) * k; hi += (W.hi - hi) * k; }
+  if (WX.n && WX.f) sky.lerp(wxNightFog, WX.n * WX.f * .7);
+  sun.intensity = si + WX.bolt * .7; hemi.intensity = hi + WX.bolt * 1.1;
+  // дим і пил самі не освітлюються — фарбуємо їх під теперішнє світло
+  WX.amb.setRGB(1, 1, 1).lerp(new THREE.Color(.78, .84, .88), WX.r).lerp(new THREE.Color(.17, .21, .3), WX.n);
+  scene.background.copy(sky);
+  // серпанок рахується від камери, тож межі їдуть за наближенням
+  let a = 110, b = 230; const D = cam.dist;
+  for (const [k, x, y] of [[WX.r, D * .95, D + 105], [WX.f, D * .74, D + 48], [WX.n, D * .95, D + 90]]) { a += (Math.min(a, x) - a) * k; b += (Math.min(b, y) - b) * k; }
+  scene.fog.near = a; scene.fog.far = b;
+}
+const wxHex = new THREE.Color();
+const wxTint = c => wxHex.set(c).multiply(WX.amb).getHex();
+// --- краплі: один меш, рух рахує відеокарта; об'єм дощу стоїть на місці, коли камера їде
+const RAIN_N = 1100;
+function wxRain() {
+  const P = [], S = [], I = [];
+  for (let i = 0; i < RAIN_N; i++) { const s = [Math.random(), Math.random(), Math.random(), rnd(.85, 1.25)], k = i * 4; for (const [x, y] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) { P.push(x, y, 0); S.push(...s); } I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aS', new THREE.Float32BufferAttribute(S, 4)); g.setIndex(I);
+  const m = WX.rain = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    uniforms: { uT: LOOK.uT, uC: { value: new THREE.Vector3() }, uB: { value: new THREE.Vector3() }, uW: { value: 1 }, uA: { value: 0 }, uK: { value: new THREE.Color() } },
+    vertexShader: `attribute vec4 aS; uniform float uT, uW; uniform vec3 uC, uB; varying float vA;
+void main() { float y = fract(aS.y - uT * aS.w * 26.0 / uB.y) * uB.y, l = uB.y * .045 * aS.w;
+  vec2 q = mod(aS.xz * uB.xz - uC.xz, uB.xz) + uC.xz - uB.xz * .5;
+  vec3 p = vec3(q.x + (y + position.y * l) * .16 + position.x * uW, y + position.y * l, q.y); vA = position.y;
+  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
+    fragmentShader: 'uniform float uA; uniform vec3 uK; varying float vA; void main() { gl_FragColor = vec4(uK, uA * (1.0 - vA * .8)); }' }));
+  m.frustumCulled = false; m.renderOrder = 6; m.visible = false; scene.add(m);
+}
+// --- відблиски на землі: фари своїх машин і полум'я підбитих. Це не справжнє світло, а м'які плями — телефону майже нічого не коштує
+const wxGlowMat = (col, map) => new THREE.MeshBasicMaterial({ map, color: col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -400 });
+let wxBeamT = null, wxLampM = null, wxBeamM = null, wxShellM = null;
+const wxPlane = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+function wxBeamTex() {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'), d = x.createImageData(64, 128);
+  for (let j = 0; j < 128; j++) for (let i = 0; i < 64; i++) { // конус: вузький біля фари, широкий і слабкий удалині
+    const v = j / 127, u = Math.abs(i / 63 - .5) * 2, w = .3 + .7 * v, e = clamp(1 - u / w, 0, 1), a = e * e * (3 - 2 * e) * Math.pow(1 - v, 1.3) * Math.min(1, v * 14), k = (j * 64 + i) * 4;
+    d.data[k] = d.data[k + 1] = d.data[k + 2] = 255 * a; d.data[k + 3] = 255;
+  }
+  x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.flipY = false; return t;
+}
+function wxLamps(t, on) {
+  if (!on) { if (t.lamp) t.lamp.visible = false; return; }
+  if (!t.lamp) {
+    if (!wxBeamM) { wxBeamT = wxBeamTex(); wxBeamM = wxGlowMat(0xf0cc7c, wxBeamT); wxLampM = new THREE.SpriteMaterial({ map: fireTex(), color: 0xffe6b0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }); }
+    const G = t.lamp = new THREE.Group(), L = 10, W = 8;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-W / 2, 0, 0, W / 2, 0, 0, -W / 2, 0, L, W / 2, 0, L], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 1, 1], 2)); g.setIndex([0, 2, 1, 1, 2, 3]);
+    const b = new THREE.Mesh(g, wxBeamM); b.position.set(0, .16, t.hl * .9); b.renderOrder = 1; G.add(b);
+    for (const s of [-1, 1]) { const l = new THREE.Sprite(wxLampM); l.scale.setScalar(.34); l.position.set(s * t.hw * .62, .74, t.hl + .04); G.add(l); }
+    t.g.add(G);
+  }
+  t.lamp.visible = true;
+}
+function wxFire(i, p, k) {
+  let m = WX.glow[i]; if (!m) { m = WX.glow[i] = new THREE.Mesh(wxPlane, wxGlowMat(0x9a4a14, fireTex())); m.renderOrder = 1; scene.add(m); }
+  m.visible = k > .01; if (!m.visible) return; m.position.set(p.x, gY(p) + .2, p.z); m.scale.setScalar(13 + 1.5 * k); m.material.opacity = k;
+}
+// --- звук: дощ, грім, цвіркуни
+function wxSound(real) {
+  const c = SND.ctx, on = c && c.state === 'running' && SND.on && FON.nat && state === 'play';
+  if (!WX.snd && on && WX.r > .02) {
+    const s = c.createBufferSource(); s.buffer = SND.noise; s.loop = true; const g = c.createGain(); g.gain.value = 0;
+    for (const [ty, f, q, v] of [['bandpass', 1500, .4, .5], ['highpass', 5200, .5, .22], ['lowpass', 380, .6, .35]]) { const F = c.createBiquadFilter(), G = c.createGain(); F.type = ty; F.frequency.value = f; F.Q.value = q; G.gain.value = v; s.connect(F); F.connect(G); G.connect(g); }
+    g.connect(SND.bus); s.start(); WX.snd = { s, g, v: 0 };
+  }
+  if (WX.snd) { const v = on ? .13 * WX.r * (paused ? .4 : 1) : 0; if (Math.abs(v - WX.snd.v) > .004 || (!v && WX.snd.v)) { WX.snd.g.gain.setTargetAtTime(v, c.currentTime, .2); WX.snd.v = v; } if (!lookOn()) { WX.snd.s.stop(c.currentTime + 1); WX.snd = null; } }
+  if (!on || paused) return;
+  if (WX.thun > 0 && (WX.thun -= real) <= 0) { const T = c.currentTime + .02, k = rnd(.5, .9); sNoise(SND.bus, T, 3.2, .5 * k, 'lowpass', 420, 60, .6, .05); sNoise(SND.bus, T + .35, 2.6, .35 * k, 'lowpass', 240, 45, .6, .25); sNoise(SND.verb, T, .5, .3 * k, 'bandpass', 700, 180, .5, .01); }
+  if (WX.n > .6 && WX.r < .3 && (WX.chirp -= real) <= 0) { WX.chirp = rnd(.7, 2.2); if (c.currentTime - FON.hot > 3) { const f = rnd(3900, 4600), T = c.currentTime + .02; for (let i = 0; i < 3; i++) sTone(SND.bus, T + i * .055, f, f * .98, .04, rnd(.008, .016), 'sine', .008); } }
+}
+const wxBirds = () => 1 - Math.max(WX.r * .9, WX.n * .92, WX.f * .3); // у дощ і вночі пташки мовчать
+// --- щокадру
+function wxFrame(real) {
+  const on = lookOn();
+  let go = false;
+  for (const k of ['r', 'f', 'n', 'm']) { const w = on ? WX.want[k] : 0, wt = mrOn() ? 5 : 1.6; if (WX[k] !== w) { WX[k] = on ? WX[k] + clamp(w - WX[k], -real / wt, real / wt) : 0; go = true; } }
+  const k = Math.max(WX.r, WX.f, WX.n, WX.m); if (!k && !WX.k && !go) return; WX.k = k;
+  // блискавка: один короткий подвійний спалах раз на 12–25 с, грім із запізненням
+  if (WX.r > .7 && state === 'play' && !paused) { if ((WX.boltT -= real) <= 0) { WX.boltT = rnd(12, 25); if (!WX_CALM.matches) WX.bolt = 1; WX.thun = rnd(.8, 2.4); } }
+  WX.bolt = WX.bolt > .02 && WX.r ? WX.bolt * Math.exp(-real * 7) : 0;
+  wxLight();
+  WX.uWet.value = WX.r; FOGW[0] = WX.f * .62; FOGW[1] += real; 
+  if (WX.r && !WX.rain) wxRain();
+  if (WX.rain) {
+    const R = WX.rain, U = R.material.uniforms, D = cam.dist, A = Math.max(1, innerWidth / innerHeight); R.visible = WX.r > .01;
+    U.uC.value.set(cam.target.x, 0, cam.target.z); U.uB.value.set(D * 1.05 * A, D * .82, D * 1.35); U.uW.value = D * .0006; U.uA.value = .3 * (mrOn() ? Math.min(1, WX.r * 1.9) : WX.r) * (1 - .45 * WX.n) + WX.bolt * .2;
+    U.uK.value.setRGB(.86, .92, .96).lerp(new THREE.Color(.45, .56, .75), WX.n); R.geometry.setDrawRange(0, Math.round(RAIN_N * LOOK_Q[LOOK.lv][1] * (mrOn() ? Math.min(1, WX.r * 1.1) : 1)) * 6);
+  }
+  // ніч: фари в своїх, відблиски пожеж
+  let gi = 0; const lit = WX.n > .05;
+  for (const t of tanks) {
+    if (t.team === 'g') wxLamps(t, lit && t.alive);
+    if (!t.alive && lit && t.burn > 0 && gi < 6) wxFire(gi++, t.g.position, WX.n * (.62 + .1 * Math.sin(LOOK.uT.value * 11 + t.uid) + .08 * Math.sin(LOOK.uT.value * 23.7)) * Math.min(1, t.burn / 4));
+  }
+  for (; gi < WX.glow.length; gi++) WX.glow[gi].visible = false;
+  if (wxBeamM) { wxBeamM.opacity = .62 * WX.n; wxLampM.opacity = WX.n; }
+  for (const S of FR.smokes || []) S.g.traverse(o => { if (o.isSprite) { const u = o.userData; u.c0 = u.c0 || o.material.color.clone(); o.material.color.copy(u.c0).multiply(WX.amb); } });
+}
+const wxBtns = () => LOOK.on ? '<div class="wx">' + [['r', '🌧', 'Дощ'], ['f', '🌫', 'Туман'], ['n', '🌙', 'Ніч']].map(([k, i, n]) => `<button data-lab="wx${k}" aria-pressed="${!!WX.want[k]}"><i>${i}</i>${n}</button>`).join('') + '</div>' : '';
+
+// ---------- Сліди влучань, іскри й дерев'яні паркани (проба, «Тест механік») ----------
+// Кожне влучання лишає на броні слід там, куди справді прийшов снаряд: пробоїна, подряпина від рикошету чи вм'ятина
+const HIT = { max: 14, mats: null, geo: new THREE.PlaneGeometry(1, 1), ray: new THREE.Raycaster() };
+const streakGeo = new THREE.BoxGeometry(.022, .022, .5);
+function hitMats() {
+  if (HIT.mats) return HIT.mats;
+  const mk = draw => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.translate(64, 64); draw(x); return new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -8 }); };
+  const blob = (x, r, col, j = .16, n = 18) => { x.fillStyle = col; x.beginPath(); for (let i = 0; i < n; i++) { const a = i / n * TAU, q = r * (1 + rnd(-j, j)); x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.fill(); };
+  const soot = (x, r, a) => { const g = x.createRadialGradient(0, 0, r * .3, 0, 0, r); g.addColorStop(0, `rgba(18,14,10,${a})`); g.addColorStop(1, 'rgba(18,14,10,0)'); x.fillStyle = g; x.fillRect(-64, -64, 128, 128); };
+  return HIT.mats = {
+    pen: mk(x => { soot(x, 63, .85); blob(x, 27, '#8f8a80'); blob(x, 22, '#c9c2b4', .2); blob(x, 17, '#0b0908', .1); }),
+    ric: mk(x => { x.scale(1, .3); soot(x, 62, .5); x.fillStyle = '#6f6a62'; x.beginPath(); x.moveTo(-54, 0); x.quadraticCurveTo(-10, -44, 56, -7); x.lineTo(60, 5); x.quadraticCurveTo(-6, 46, -54, 0); x.fill(); x.fillStyle = '#e2dccd'; x.beginPath(); x.moveTo(-44, 0); x.quadraticCurveTo(-8, -24, 52, -3); x.quadraticCurveTo(0, 26, -44, 0); x.fill(); }),
+    dent: mk(x => { soot(x, 58, .6); blob(x, 22, '#77726a', .1); blob(x, 16, '#b9b3a6', .14); blob(x, 11, '#4a453e', .1); })
+  };
+}
+const hitA = new THREE.Vector3(), hitN = new THREE.Vector3(), hitM = new THREE.Matrix4();
+function hitMark(t, from, dir, kind, size) {
+  if (!t.body0) return null;
+  t.g.updateMatrixWorld(true);
+  const parts = [t.body0.children.find(o => o.isMesh && o.geometry === (MODELS[t.model] || {}).geo), t.barrel.isMesh && t.barrel].filter(o => o);
+  const cast = d => { HIT.ray.set(from, d); HIT.ray.far = 9; return HIT.ray.intersectObjects(parts, false)[0]; };
+  // зіткнення рахується коробкою, а модель вужча: якщо промінь пройшов повз — повернути його до корпусу на тій самій висоті
+  let h = cast(dir); if (!h) h = cast(hitA.set(t.g.position.x, clamp(from.y, t.g.position.y + .45, t.g.position.y + 1), t.g.position.z).sub(from).normalize().clone());
+  if (!h) return null;
+  const m = new THREE.Mesh(HIT.geo, hitMats()[kind]), n = hitN.copy(h.face.normal).normalize(), o = h.object;
+  // довга вісь подряпини — уздовж польоту снаряда по броні
+  const u = dir.clone().transformDirection(hitM.copy(o.matrixWorld).invert()); u.addScaledVector(n, -u.dot(n)); if (u.lengthSq() < .3) { u.set(n.z, 0, -n.x); if (u.lengthSq() < .01) u.set(1, 0, 0); } u.normalize();
+  m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u, n.clone().cross(u), n));
+  m.position.copy(o.worldToLocal(h.point.clone())).addScaledVector(n, .012); m.scale.setScalar(size); m.receiveShadow = true; o.add(m);
+  (t.hits = t.hits || []).push(m); if (t.hits.length > HIT.max) { const q = t.hits.shift(); q.parent.remove(q); }
+  return { p: h.point.clone(), n: n.clone().transformDirection(o.matrixWorld) };
+}
+// сніп іскор-рисок у напрямку d (розкид k)
+function sparkFan(p, d, n, k, v0, v1, col = 0xffc868) {
+  for (let i = 0; i < n; i++) { const v = V(d.x + rnd(-k, k), d.y + rnd(-k * .4, k), d.z + rnd(-k, k)).normalize().multiplyScalar(rnd(v0, v1)); puff(p, { geo: streakGeo, add: true, color: i % 3 ? col : 0xfff2c0, size: rnd(.5, 1.1), rot: Math.atan2(v.x, v.z), v, grav: 15, max: rnd(.22, .6) }); }
+}
+function lookHit(s, t, prev, kind) { if (lookOn()) lookHitV(s.v, t, prev, kind); }
+function lookHitV(sv, t, prev, kind) {
+  const d = sv.clone().normalize(), from = prev.clone().addScaledVector(d, -1.6), h = hitMark(t, from, d, kind, kind === 'ric' ? .8 : kind === 'pen' ? rnd(.48, .56) : .44), p = h ? h.p : prev.clone(), n = h ? h.n : d.clone().negate();
+  if (kind === 'ric') { const r = d.clone().addScaledVector(n, -2 * d.dot(n)); r.y = Math.max(r.y, .1); sparkFan(p, r, 26, .34, 9, 24); puff(p, { spr: true, add: true, tex: fireTex(), color: 0xffe0a0, size: 1.3, max: .1, grow: 4 }); flashLight(p, .9, .1, 7); }
+  else if (kind === 'dent') { sparkFan(p, n, 14, .8, 4, 13); flashLight(p, .7, .08, 6); }
+  else { sparkFan(p, n, 12, .7, 3, 10, 0xff8a38); puff(p, { spr: true, add: true, tex: fireTex(), color: 0xffa040, size: 1.6, max: .16, grow: 3 }); for (let i = 0; i < 4; i++) puff(p, { spr: true, color: 0x2c2723, size: rnd(.4, .7), v: V(n.x * .7 + WIND.x * .4, rnd(.7, 1.3), n.z * .7 + WIND.z * .4), max: rnd(1.4, 2.4), grow: .7, op: .55, fi: .1 }); flashLight(p, 1, .14, 8); }
+}
+const hitClear = t => { for (const m of t.hits || []) m.parent && m.parent.remove(m); t.hits = []; };
+// снаряд у будинок: хмара тиньку, що сиплеться стіною, й дрібні уламки
+function lookWall(p) {
+  for (let i = 0; i < 9; i++) puff(p.clone().add(V(rnd(-.7, .7), rnd(-.5, .5), rnd(-.7, .7))), { spr: true, color: i % 2 ? 0xd2c6aa : 0xb3a68a, size: rnd(.9, 1.6), v: V(rnd(-.7, .7) + WIND.x * .3, rnd(-.5, .5), rnd(-.7, .7) + WIND.z * .3), max: rnd(1.6, 3.2), grow: .5, op: .5, fi: .06 });
+  for (let i = 0; i < 12; i++) puff(p, { color: i % 3 ? 0xa89a80 : 0x8c5a42, size: rnd(.05, .13), v: V(rnd(-3.5, 3.5), rnd(.5, 4), rnd(-3.5, 3.5)), grav: 14, max: rnd(.6, 1.1) });
+}
+
+// --- паркани: ланка 3 м, танк чи вибух ламає її на дошки. Піхоту, снаряди й машини вони не спиняють
+const FEN = { mat: null, up: null, down: null };
+function fenceInit() {
+  FEN.mat = new THREE.MeshLambertMaterial({ vertexColors: true }); const A = [], B = [], cols = [0x7d6a4c, 0x6d5b40, 0x8a7654, 0x5f4f38];
+  const at = (x, y, z, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)).setPosition(x, y, z);
+  for (const x of [-1.42, 0, 1.42]) A.push([.11, 1.05, .11, at(x, .5, 0, .03 * Math.sin(x * 9), 0, .04 * Math.sin(x * 5)), cols[3]]);
+  [.34, .64, .92].forEach((y, i) => A.push([3.04, .12, .045, at(0, y, .07, 0, 0, .02 * (i - 1)), cols[i]]));
+  for (let i = 0; i < 11; i++) { const l = i % 4 === 0 ? 1.7 : .5 + .11 * i % .9; B.push([l, .045, .12, at(-1.3 + i * .26, .04 + .018 * (i % 3), .5 * Math.sin(i * 2.7), .1 * Math.sin(i), i * 1.9, .05 * Math.sin(i * 3)), cols[i % 4]]); }
+  for (const x of [-1.42, 1.42]) B.push([.11, .4, .11, at(x, .17, 0, .3 * x, 0, .25), cols[3]]);
+  FEN.up = kitMesh(A, FEN.mat).geometry; FEN.down = kitMesh(B, FEN.mat).geometry;
+}
+function fence(x, z, along) {
+  if (!FEN.up) fenceInit();
+  const g = new THREE.Group(), m = new THREE.Mesh(FEN.up, FEN.mat); g.position.set(x, 0, z); m.rotation.y = along ? 0 : Math.PI / 2; m.castShadow = m.receiveShadow = true; g.add(m);
+  mkOb('fence', x, z, along ? 3 : .3, along ? .3 : 3, g, { crush: true });
+}
+function fenceBreak(o, dir) {
+  if (o.crushed) return; o.crushed = true;
+  const m = o.g.children[0]; m.geometry = FEN.down; m.castShadow = false; const p = V(o.x, gY(o) + .5, o.z); sWall(p, true);
+  const s = Math.sin(dir || 0), c = Math.cos(dir || 0);
+  for (let i = 0; i < 12; i++) puff(p.clone().add(V(rnd(-o.w / 2, o.w / 2), rnd(-.2, .4), rnd(-o.d / 2, o.d / 2))), { geo: streakGeo, color: i % 2 ? 0x8a7654 : 0x5f4f38, size: rnd(.8, 2), rot: rnd(0, TAU), v: V(s * rnd(1, 4) + rnd(-1.5, 1.5), rnd(2, 5), c * rnd(1, 4) + rnd(-1.5, 1.5)), grav: 13, max: rnd(.6, 1.1) });
+}
+function fenceBlast(x, z, r) { for (const o of obstacles) if (o.type === 'fence' && !o.crushed && near(o, { x, z }, r)) fenceBreak(o, Math.atan2(o.x - x, o.z - z)); }
+function labFences() {
+  for (const x of [-35.5, -32.5, -29.5, -26.5]) fence(x, 23.5, true); for (const z of [22, 19, 13]) fence(-24.9, z, false); // двір хати, з боку поля прохід
+  for (const x of [28.5, 31.5, 34.5, 37.5]) fence(x, -13.2, true); for (const z of [-14.7, -17.7, -20.7]) fence(27, z, false);
+  for (const x of [-19.5, -16.5, -13.5, -10.5]) fence(x, 9.5, true); for (const x of [9, 12, 15, 18, 21]) fence(x, 5.5, true); // межі поля просто на шляху танків
+  for (const x of [-20, -17, -14, 12, 15, 18]) fence(x, -12, true);
+}
+
+// черга зенітки лишає дрібні вм'ятини
+function lookPock(t, a, b) { if (lookOn() && t.alive) { const d = b.clone().sub(a).normalize(); hitMark(t, b.clone().addScaledVector(d, -3), d, 'dent', rnd(.15, .21)); } }
 
 // ---------- Кнопки ----------
 const modeBtns = document.querySelectorAll('.modes button[data-m]');
@@ -8930,7 +9937,7 @@ function startMode(m) {
   document.body.classList.toggle('tut', m === 'tut'); document.body.classList.toggle('camp', m === 'camp'); tutHide();
   document.body.classList.toggle('waves', m === 'camp' && (CAMP.wv || CAMP.fr)); document.body.classList.toggle('front', m === 'camp' && !!CAMP.fr); document.body.classList.toggle('labm', m === 'camp' && labOn()); $('#shop').hidden = true; frHideUi();
   $('#again').textContent = m === 'tut' || m === 'camp' ? 'Ще раз' : 'Ще бій'; $('#next').hidden = true; $('#wst').hidden = true; $('#over').dataset.m = 'again'; $('#objm').hidden = true;
-  reset(); state = 'play'; fonCue('start');
+  FRM = MP.on && m === 'camp' ? FRM_MP : FRM_1; reset(); state = 'play'; fonCue('start');
   if (m === 'tut') tutCam(); else if (prev === 'tut' || m === 'camp') fitCam();
   if (m === 'camp' && CAMP.wv) wvStart();
   if (m === 'camp' && CAMP.fr) frStart();
@@ -8972,7 +9979,7 @@ $('#texit').onclick = () => $('#tomenu').onclick();
 $('#tomenu').onclick = () => { mpQuit(); introProgress(); subOv().forEach(o => o.hidden = true); frHideUi(); document.body.classList.remove('front'); $('#camps').hidden = true; tutHide(); campZone(null); $('#objm').hidden = true; document.body.classList.remove('tut', 'camp', 'waves'); $('#shop').hidden = true; $('#over').hidden = true; state = 'intro'; $('#intro').hidden = false; };
 $('#snd').onclick = sndToggle; $('#snd').textContent = SND.on ? '🔊' : '🔇';
 // пауза: меню з «Продовжити», «Почати заново» і «Головне меню»
-const MODE_NAME = () => MODE === 'tut' ? 'Навчання' : MODE === 'camp' ? (cmOn() ? cmM().title : labOn() ? 'Тест механік' : CAMP.fr ? FR_NAME : CAMP.wv ? 'Оборона рубежу' : campMis().title) : TMAP === 'hill' ? 'Висота' : MODE === 'cap' ? 'Захоплення точки' : MODE === 'test' ? 'Переправа' : 'Бій';
+const MODE_NAME = () => MODE === 'tut' ? 'Навчання' : MODE === 'camp' ? (cmOn() ? cmM().title : labOn() ? 'Тест механік' : mrOn() ? 'Похід удвох: 15 хвиль' : CAMP.fr ? FR_NAME : CAMP.wv ? 'Оборона рубежу' : campMis().title) : TMAP === 'hill' ? 'Висота' : MODE === 'cap' ? 'Захоплення точки' : MODE === 'test' ? 'Переправа' : 'Бій';
 function setPause(on) {
   paused = on && !MP.on; $('#pause').textContent = paused ? '▶' : '||';
   $('#pausem').hidden = !on; if (on) { $('#pmode').textContent = MODE_NAME(); $('#pgoal').hidden = !cmOn(); if (cmOn()) $('#pgoal').innerHTML = cmGoalList(FR.S ? (FR.tl ? 0 : 2) | (cmGoalOk() ? 4 : 0) : 0); }
@@ -9017,13 +10024,13 @@ function loop(now) {
     if (panelT <= 0) { panelT = .5; renderMenu(); }
     $('#time').textContent = gameT.toFixed(1) + ' с';
   } else if (state !== 'play') { stepFx(real); stepFlying(real); stepLabels(real); stepTracers(real); stepRockets(real); }
-  if (MP.on && MP.host) { if (FR.card && performance.now() - FR.cardAt > 3500) frEv(); mpHostFrame(real); }
+  if (MP.on && MP.host) { if (FR.card && performance.now() - FR.cardAt > (FR.st ? 3500 : 9000)) frEv(); mpHostFrame(real); }
   if (idleUi !== (state === 'intro')) document.body.classList.toggle('idle', idleUi = state === 'intro'); // у меню бойові кнопки й рахунок сховано
   if (MODE === 'tut' && state === 'play') tutUi(real, now);
   if (MODE === 'camp' && state === 'play') campUi(real, now);
   if (camFly) { if (ptrs.size) camFly = null; else { cam.target.lerp(camFly, 1 - Math.exp(-4 * real)); if (cam.target.distanceTo(camFly) < .3) camFly = null; } }
   stepLights(real); if (TERR.on && TERR.water) TERR.water.material.map.offset.x -= real * .03;
-  stepFog(real); frFrame(real); arrowDraw(); aimUi(now);
+  stepFog(real); frFrame(real); lookFrame(real, now); wxFrame(real); wxSound(real); arrowDraw(); aimUi(now);
   placeCam();
   if (airOn()) { if (AIR.shake > 0) { const k = AIR.shake * AIR.shake * .35; camera.position.x += rnd(-k, k); camera.position.y += rnd(-k, k); } camera.updateMatrixWorld(); }
   airUi(real, now); sndUpdate(real); fonUpdate();

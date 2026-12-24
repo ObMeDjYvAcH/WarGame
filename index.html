@@ -7671,9 +7671,12 @@ $('#coNew').onclick = e => { const b = e.currentTarget; if (!b.dataset.s) { b.da
 $('#cback').onclick = () => { cmLeave(); $('#camps').hidden = true; $('#intro').hidden = false; introProgress(); };
 
 // ---------- Мультиплеєр: зв'язок ----------
-// Пряме з'єднання телефон—телефон (WebRTC через PeerJS). Хост рахує весь бій, друг бачить копію і шле накази.
+// Два шляхи одразу: пряме з'єднання телефон—телефон (WebRTC через PeerJS) і запасний через проміжний сервер (MQTT),
+// бо мобільні мережі часто не пускають пряме. Йдемо прямим, коли воно є. Хост рахує весь бій, друг бачить копію і шле накази.
 // Поза інтернетом (localhost, тест) — BroadcastChannel між вкладками одного браузера.
-const MP_PROTO = 2, MP_PEER = 'tb2x2-', MP_LIB = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+const MP_PROTO = 3, MP_PEER = 'tb2x2-', MP_LIB = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';
+const MP_LIB2 = 'https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js'; // запасний шлях: загальнодоступні MQTT-сервери
+const MP_RELAY = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const MP_BLUE = 0x4a90ff, MP_DROP = 30; // колір друга; через скільки секунд без зв'язку друг вважається таким, що вийшов
 const MP = { on: false, host: false, slot: 0, link: null, up: false, code: '', nick: '', cls: 'med', nat: 'us', ready: false, other: null, go: 0, started: false,
   lastIn: 0, rtt: 0, pg: 0, pgT: {}, iv: 0, seed: 1, ev: [], sendT: 0, nid: 1, byId: new Map(), gp: 0, gup: new Set(), gTree: false, gone: false, stall: false,
@@ -7682,48 +7685,122 @@ const mpEsc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt
 const mpLocal = () => /^(localhost|127\.|\[::1\])/.test(location.hostname) || /[#&]local\b/.test(location.hash);
 const mpGuest = () => MP.on && !MP.host;
 const mpHostOn = () => MP.on && MP.host && !MP.gone;
-function mpLoadLib() {
-  if (window.Peer) return Promise.resolve(true);
-  return new Promise(r => { const s = document.createElement('script'); s.src = MP_LIB; s.onload = () => r(!!window.Peer); s.onerror = () => r(false); document.head.append(s); });
+function mpLoadLib(src, name) {
+  if (window[name]) return Promise.resolve(true);
+  return new Promise(r => { const s = document.createElement('script'); s.src = src; s.onload = () => r(!!window[name]); s.onerror = () => { s.remove(); r(false); }; document.head.append(s); });
 }
 // між вкладками: усе те саме, що й мережею, але без інтернету
 function mpLinkBC(code, host) {
   const bc = new BroadcastChannel('tb-mp-' + code), me = host ? 'h' : 'g', to = host ? 'g' : 'h';
-  const L = { send(o) { if (!MP.cut) bc.postMessage({ to, o }); }, close() { try { bc.postMessage({ to, o: { t: 'bye' } }); bc.close(); } catch (e) { } }, dial() { L.send({ t: 'knock' }); } };
+  const L = { send(o) { if (!MP.cut) bc.postMessage({ to, o }); }, close() { try { bc.postMessage({ to, o: { t: 'bye' } }); bc.close(); } catch (e) { } }, dial() { if (!MP.up) L.send({ t: 'knock' }); }, wake() { }, slow: () => false, online: () => true };
   bc.onmessage = e => { const d = e.data; if (!d || d.to !== me || MP.cut) return; if (!MP.up) mpUp(); mpMsg(d.o); };
   if (!host) L.dial();
   return Promise.resolve(L);
 }
-function mpLinkPeer(code, host) {
-  return mpLoadLib().then(ok => new Promise((res, rej) => {
-    if (!ok) return rej('lib');
-    const id = MP_PEER + code.toLowerCase();
-    let peer, conn = null, done = false;
-    const opt = window.__mpOpt || { debug: 0 };
-    try { peer = host ? new Peer(id, opt) : new Peer(opt); } catch (e) { return rej('webrtc'); }
-    const L = {
-      send(o) { if (conn && conn.open && !MP.cut) try { conn.send(o); } catch (e) { } },
-      close() { try { if (conn && conn.open) conn.send({ t: 'bye' }); } catch (e) { } setTimeout(() => { try { peer.destroy(); } catch (e) { } }, 150); },
-      dial() { if (host || peer.destroyed || peer.disconnected) return; bind(peer.connect(id, { reliable: true, serialization: 'json' })); }
-    };
-    function bind(c) {
-      c.on('open', () => { if (conn && conn !== c) try { conn.close(); } catch (e) { } conn = c; mpUp(); });
-      c.on('data', d => { if (c === conn && !MP.cut) mpMsg(d); });
-      c.on('close', () => { if (c === conn) { conn = null; mpDown(); } });
-      c.on('error', () => { });
-    }
-    peer.on('open', () => { if (!done) { done = true; res(L); } if (!host && !conn) L.dial(); });
-    if (host) peer.on('connection', c => bind(c)); // друг перепідключився — новий канал замінює старий
-    peer.on('disconnected', () => { setTimeout(() => { try { if (!peer.destroyed) peer.reconnect(); } catch (e) { } }, 1500); });
-    peer.on('error', e => {
-      const t = e && e.type || 'err';
-      if (!done) { done = true; rej(t); return; }
-      if (t === 'peer-unavailable' && !MP.started) mpStatus('Лобі з кодом ' + MP.code + ' не знайдено. Перевір код: друг має тримати лобі відкритим.', true);
+function mpLinkNet(code, host) {
+  const id = MP_PEER + code.toLowerCase(), sid = Math.random().toString(36).slice(2, 12); // sid — «підпис» цього гравця в лобі
+  const topic = 'tb2x2/3/' + code.toLowerCase() + '/', opt = window.__mpOpt || { debug: 0 };
+  let closed = false, mate = '', seq = 0, seen = new Set(), lastS = 0; // mate — sid друга
+  let peer = null, conn = null, pend = null, connIn = 0, nextDial = 0, wait = 1500; // прямий шлях
+  const cl = []; let via = null; // запасний шлях; via — сервер, через який друг відповів
+  // чужого не пускаємо, поки друг на зв'язку
+  const mateOk = who => { if (who === mate) return true; if (mate && (MP.started || MP.up)) return false; mate = who; seen = new Set(); lastS = 0; return true; };
+  // те саме повідомлення може прийти обома шляхами: беремо один раз, старі знімки бою пропускаємо
+  function take(o) {
+    if (MP.cut || closed || !o || typeof o !== 'object') return;
+    const q = +o.q || 0;
+    if (q) { if (seen.has(q)) return; seen.add(q); if (seen.size > 400) seen = new Set([...seen].slice(-200)); }
+    if (o.t === 's') { if (q < lastS) return; lastS = q; }
+    if (!MP.up && o.t !== 'bye') mpUp();
+    mpMsg(o);
+  }
+  const relaySend = (o, to) => {
+    const m = JSON.stringify({ from: sid, to, o }), on = cl.filter(c => c.connected);
+    for (const c of via && via.connected ? [via] : on) c.publish(topic + (host ? 'g' : 'h'), m);
+  };
+  const L = {
+    send(o) {
+      if (MP.cut) return;
+      o = { ...o, q: ++seq };
+      const direct = conn && conn.open;
+      if (direct) try { conn.send(o); } catch (e) { }
+      if (!direct || performance.now() - connIn > 2500) { if (mate || !host) relaySend(o, mate); } // пряме мовчить — дублюємо запасним
+    },
+    close() { L.send({ t: 'bye' }); setTimeout(() => { closed = true; try { peer && peer.destroy(); } catch (e) { } cl.forEach(c => c.end(true)); }, 200); },
+    dial() { // друг стукає в лобі: запасним шляхом щоразу, прямим — по одній спробі
+      if (host || closed) return;
+      if (!MP.up) { via = null; relaySend({ t: 'knock' }, ''); }
+      const now = performance.now();
+      if (conn || pend || now < nextDial || !peer || peer.destroyed || !peer.open) return;
+      let c; try { c = peer.connect(id, { reliable: true, serialization: 'json', metadata: { sid } }); } catch (e) { return; }
+      if (!c) return;
+      pend = c; bind(c); setTimeout(() => { if (pend === c) { dialFail(); try { c.close(); } catch (e) { } } }, 12000);
+    },
+    // повернулися в гру з месенджера: старі з'єднання із серверами могли тихо померти
+    wake(ms) { if (closed || ms < 3000) return; nextDial = 0; try { if (peer && peer.open) peer.disconnect(); } catch (e) { } cl.forEach(c => c.end(true, () => { if (!closed) c.reconnect(); })); },
+    slow: () => !(conn && conn.open),
+    online: () => !!(peer && peer.open) || cl.some(c => c.connected)
+  };
+  function dialFail() { pend = null; nextDial = performance.now() + wait; wait = Math.min(wait * 2, 20000); }
+  function bind(c) {
+    const who = host ? String(c.metadata && c.metadata.sid || c.peer) : '';
+    c.on('open', () => {
+      if (host && !mateOk(who)) { try { c.send({ t: 'full' }); } catch (e) { } setTimeout(() => c.close(), 500); return; }
+      const old = conn; conn = c; connIn = performance.now(); if (pend === c) pend = null; wait = 1500;
+      if (old && old !== c) try { old.close(); } catch (e) { }
+      if (!MP.up && !host) mpHello();
     });
-  }));
+    c.on('data', d => { if (c === conn) { connIn = performance.now(); take(d); } else if (d && d.t === 'full') mpMsg(d); });
+    c.on('close', () => { if (c === conn) { conn = null; if (!cl.some(k => k.connected)) mpDown(); } if (c === pend) dialFail(); });
+    c.on('error', () => { if (c === pend) dialFail(); });
+  }
+  return new Promise((res, rej) => {
+    let done = false, perr = '', rOn = false, rBad = false;
+    const ok = () => { if (!done) { done = true; res(L); } };
+    const bad = e => { if (!done) { done = true; closed = true; try { peer && peer.destroy(); } catch (x) { } cl.forEach(c => c.end(true)); rej(e); } };
+    const check = () => { if (perr && rBad) bad(perr); else if (rOn && (!host || perr)) ok(); }; // хост спершу дізнається, чи вільний код
+    setTimeout(() => { rBad = !rOn; perr = perr || 'network'; check(); }, 10000);
+    function mkPeer() {
+      if (closed) return;
+      let p; try { p = peer = host ? new Peer(id, opt) : new Peer(opt); } catch (e) { perr = 'webrtc'; return check(); }
+      p.on('open', () => { ok(); L.dial(); });
+      if (host) p.on('connection', bind);
+      p.on('disconnected', () => { if (!p.destroyed) setTimeout(() => { try { if (!closed && !p.destroyed && p.disconnected) p.reconnect(); } catch (e) { } }, 1000); });
+      p.on('close', () => { if (!closed) setTimeout(mkPeer, 4000); });
+      p.on('error', e => {
+        const t = e && e.type || 'err';
+        if (t === 'unavailable-id' && host && !done) return bad(t);
+        if (t === 'peer-unavailable') { if (pend) { const c = pend; dialFail(); try { c.close(); } catch (x) { } } return; } // лобі ще не видно на сервері: пробуємо далі
+        perr = perr || t; check();
+      });
+    }
+    mpLoadLib(MP_LIB, 'Peer').then(y => { if (y) mkPeer(); else { perr = 'lib'; check(); } });
+    mpLoadLib(MP_LIB2, 'mqtt').then(y => {
+      if (closed) return;
+      if (!y) { rBad = true; return check(); }
+      for (const u of window.__mpRelay || MP_RELAY) {
+        const c = window.mqtt.connect(u, { keepalive: 15, reconnectPeriod: 2000, connectTimeout: 8000, clean: true, resubscribe: false, queueQoSZero: false, clientId: 'tb' + sid + cl.length });
+        cl.push(c);
+        c.on('error', () => { });
+        c.on('connect', () => c.subscribe(topic + (host ? 'h' : 'g'), () => { rOn = true; check(); L.dial(); }));
+        c.on('message', (tp, m) => {
+          let d; try { d = JSON.parse(m.toString()); } catch (e) { return; }
+          if (closed || MP.cut || !d || typeof d.from !== 'string' || !d.o) return;
+          if (host) { if (!mateOk(d.from)) { c.publish(topic + 'g', JSON.stringify({ from: sid, to: d.from, o: { t: 'full' } })); return; } }
+          else { if (d.to !== sid) return; if (d.o.t === 'full') return mpMsg(d.o); mate = d.from; }
+          via = c; take(d.o);
+        });
+      }
+    });
+  });
 }
 function mpUp() { MP.up = true; MP.lastIn = performance.now(); if (!MP.host) mpHello(); else mpLobbySend(); mpDraw(); }
-function mpDown() { MP.up = false; MP.downAt = performance.now(); mpDraw(); }
+function mpDown() { MP.up = false; MP.downAt = performance.now(); if (!MP.started) mpLost(); mpDraw(); }
+// у лобі друг зник: «Готово» скидаємо, щоб ніхто не чекав старту, якого не буде
+function mpLost() { MP.other = null; MP.ready = false; MP.go = 0; $('#mpGo').hidden = true; }
+{ let hid = 0; const wake = ms => { if (MP.link) MP.link.wake(ms); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hid = performance.now(); else if (hid) { wake(performance.now() - hid); hid = 0; } });
+  addEventListener('online', () => wake(1e6)); }
 function mpSend(o) { if (MP.link) MP.link.send(o); }
 function mpHello() { mpSend({ t: 'hi', v: MP_PROTO, nick: MP.nick, cls: MP.cls, ready: MP.ready }); }
 function mpLobbySend() { if (MP.host) mpSend({ t: 'lb', v: MP_PROTO, nick: MP.nick, cls: MP.cls, ready: MP.ready, nat: MP.nat, go: MP.go, seed: MP.seed }); }
@@ -7737,17 +7814,18 @@ function mpMsg(o) {
     case 'knock': if (MP.host) mpLobbySend(); return;
     case 'pi': mpSend({ t: 'po', n: o.n }); return;
     case 'po': if (MP.pgT[o.n]) { MP.rtt = Math.round(performance.now() - MP.pgT[o.n]); delete MP.pgT[o.n]; } return;
-    case 'bye': MP.up = false; MP.downAt = performance.now() - MP_DROP * 1000; if (MP.started) mpOtherLeft(); else { MP.other = null; MP.go = 0; mpDraw(); } return;
+    case 'bye': MP.up = false; MP.downAt = performance.now() - MP_DROP * 1000; if (MP.started) mpOtherLeft(); else { mpLost(); mpDraw(); } return;
     case 'hi':
       if (!MP.host || MP.started) return;
-      if (o.v !== MP_PROTO) { mpSend({ t: 'old' }); return; }
+      if (o.v !== MP_PROTO) { MP.old = true; mpSend({ t: 'old' }); mpDraw(); return; }
       MP.other = { nick: mpNick(o.nick), cls: mpCls(o.cls), ready: o.ready === true };
       if (MP.go && !MP.other.ready) MP.go = 0;
       mpLobbySend(); mpCheckGo(); mpDraw(); return;
-    case 'old': mpStatus('У друга інша версія гри. Оновіть сторінку обидва.', true); return;
+    case 'full': MP.full = performance.now(); mpDraw(); return;
+    case 'old': MP.old = true; mpStatus('У друга інша версія гри. Оновіть сторінку обидва.', true); return;
     case 'lb':
       if (MP.host || MP.started) return;
-      if (o.v !== MP_PROTO) { mpStatus('У друга інша версія гри. Оновіть сторінку обидва.', true); return; }
+      if (o.v !== MP_PROTO) { MP.old = true; mpDraw(); return; }
       MP.other = { nick: mpNick(o.nick), cls: mpCls(o.cls), ready: o.ready === true };
       MP.nat = FR_VEH[o.nat] ? o.nat : 'us'; MP.seed = o.seed >>> 0 || 1;
       if (o.go && !MP.go && MP.ready) mpCount(); else if (!o.go && MP.go) { MP.go = 0; $('#mpGo').hidden = true; }
@@ -7777,14 +7855,13 @@ const MP_ERR = { lib: 'Не вдалося завантажити модуль �
   'unavailable-id': 'Такий код уже зайнятий, створи лобі ще раз.', network: 'Немає зв\'язку з сервером знайомства. Перевір інтернет.',
   'browser-incompatible': 'Цей браузер не вміє пряме з\'єднання. Спробуй Chrome.', 'server-error': 'Сервер знайомства не відповідає. Спробуй за хвилину.' };
 async function mpEnter(code, host) {
-  Object.assign(MP, { code, host, ready: false, go: 0, started: false, rtt: 0, other: null, up: false, seed: (Math.random() * 4294967295) >>> 0 || 1 });
+  Object.assign(MP, { code, host, ready: false, go: 0, started: false, rtt: 0, other: null, up: false, full: 0, old: false, t0: performance.now(), seed: (Math.random() * 4294967295) >>> 0 || 1 });
   mpStatus('Підключаюсь…'); $('#mpCreate').disabled = $('#mpJoin').disabled = true;
   let L;
-  try { L = await (mpLocal() ? mpLinkBC(code, host) : mpLinkPeer(code, host)); }
+  try { L = await (mpLocal() ? mpLinkBC(code, host) : mpLinkNet(code, host)); }
   catch (e) {
     $('#mpCreate').disabled = $('#mpJoin').disabled = false;
     if (e === 'unavailable-id' && host) return $('#mpCreate').onclick();
-    if (e === 'peer-unavailable') return mpStatus('Лобі з кодом ' + code + ' не знайдено. Перевір код: друг має тримати лобі відкритим.', true);
     mpStatus((MP_ERR[e] || 'Не вдалося підключитися.') + (/claude\.ai|claudeusercontent/.test(location.href) ? ' Усередині Claude прямий зв\'язок заборонений: грай за посиланням на гру з GitHub.' : ''), true); return;
   }
   $('#mpCreate').disabled = $('#mpJoin').disabled = false;
@@ -7792,15 +7869,13 @@ async function mpEnter(code, host) {
   $('#mpA').hidden = true; $('#mpB').hidden = false; $('#mpCodeBig').textContent = code; $('#mpCopyMsg').hidden = true;
   const file = location.protocol === 'file:' || location.protocol === 'content:'; $('#mpCopy').hidden = file; // у файлу посилання нема: друг вводить код
   if (file) { $('#mpCopyMsg').hidden = false; $('#mpCopyMsg').textContent = 'Скажи другу цей код: він вводить його у своїй копії гри.'; }
-  const t0 = performance.now();
   clearInterval(MP.iv);
   MP.iv = setInterval(() => {
     if (MP.up) { MP.pg++; MP.pgT[MP.pg] = performance.now(); delete MP.pgT[MP.pg - 30]; mpSend({ t: 'pi', n: MP.pg }); }
-    if (MP.host && !MP.started) mpLobbySend();
-    if (!MP.host && !MP.up && !MP.started && MP.link) MP.link.dial();
-    if (MP.up && !MP.started && performance.now() - MP.lastIn > 6000) { MP.up = false; if (MP.host) { MP.other = null; MP.go = 0; } }
-    if (!host && !MP.other && performance.now() - t0 > 9000 && !MP.started) mpStatus('Лобі з кодом ' + code + ' не знайдено. Перевір код: друг має тримати лобі відкритим.', true);
-    else if (!MP.started) mpDraw();
+    if (!MP.started && MP.up) MP.host ? mpLobbySend() : mpHello();
+    if (!MP.host && !MP.started && MP.link) MP.link.dial();
+    if (MP.up && !MP.started && performance.now() - MP.lastIn > 6000) mpDown();
+    if (!MP.started) mpDraw();
   }, 1000);
   mpDraw();
 }
@@ -7838,10 +7913,15 @@ function mpDraw() {
   $('#mpNat').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.nat === MP.nat); b.disabled = !MP.host || MP.ready; });
   const ch = Object.entries(FR_CLS).map(([k, c]) => `<button data-cls="${k}" class="${MP.cls === k ? 'on' : ''}" ${MP.ready ? 'disabled' : ''}><b>${mpEsc(k === 'aa' ? FR_VEH[MP.nat][k][1] : c.nm + ': ' + FR_VEH[MP.nat][k][1])}</b><small>${mpEsc(c.d)}</small></button>`).join('');
   if (ch !== MP.clsH) { MP.clsH = ch; $('#mpCls').innerHTML = ch; $('#mpCls').querySelectorAll('button').forEach(b => b.onclick = () => { MP.cls = b.dataset.cls; mpSave(); MP.host ? mpLobbySend() : mpHello(); mpDraw(); }); }
-  const B = $('#mpReady'); B.classList.toggle('on', MP.ready); B.textContent = MP.ready ? '✓ Готово · скасувати' : 'Готово';
+  const B = $('#mpReady'); B.classList.toggle('on', MP.ready); B.disabled = !o; B.textContent = !o ? (MP.host ? 'Чекаємо на друга…' : 'Шукаю лобі…') : MP.ready ? '✓ Готово · скасувати' : 'Готово';
   const lag = MP.rtt && o ? ` · затримка ${MP.rtt} мс` : '';
-  if (MP.go) mpStatus('Старт!' + lag);
-  else if (!o) mpStatus(MP.host ? 'Надішли другу код або посилання. Лобі тримай відкритим.' : 'Шукаю лобі…');
+  const now = performance.now();
+  if (MP.old) mpStatus('У друга інша версія гри. Оновіть сторінку обидва.', true);
+  else if (MP.go) mpStatus('Старт!' + lag);
+  else if (!o && !MP.link.online()) mpStatus('Немає зв\'язку з сервером. Перевір інтернет. Пробую ще…', true);
+  else if (!o && MP.host) mpStatus('Надішли другу код або посилання й повернися сюди. Коли друг зайде, тут з\'явиться його нік.');
+  else if (!o && now - MP.full < 4000 && MP.full) mpStatus('У цьому лобі вже грають двоє. Попроси друга створити нове.', true);
+  else if (!o) now - MP.t0 > 12000 ? mpStatus('Поки не бачу лобі ' + MP.code + '. Перевір код і попроси друга відкрити гру на екрані лобі. Шукаю далі…', true) : mpStatus('Шукаю лобі…');
   else mpStatus((MP.ready ? (o.ready ? '' : 'Чекаємо, поки друг натисне «Готово».') : 'Обери танк і натисни «Готово».') + lag);
 }
 $('#mpCreate').onclick = () => { if (!mpNickOk()) return; let c = ''; for (let i = 0; i < 4; i++) c += MP_CODE_ABC[Math.random() * MP_CODE_ABC.length | 0]; mpEnter(c, true); };
@@ -7852,7 +7932,7 @@ $('#mpJoin').onclick = () => {
   mpEnter(c, false);
 };
 $('#mpCode').onkeydown = e => { if (e.key === 'Enter') $('#mpJoin').onclick(); };
-$('#mpReady').onclick = () => { MP.ready = !MP.ready; if (MP.host) { mpLobbySend(); mpCheckGo(); } else { mpHello(); if (!MP.ready) { MP.go = 0; $('#mpGo').hidden = true; } } mpDraw(); };
+$('#mpReady').onclick = () => { if (!MP.other || !MP.up) return; MP.ready = !MP.ready; if (MP.host) { mpLobbySend(); mpCheckGo(); } else { mpHello(); if (!MP.ready) { MP.go = 0; $('#mpGo').hidden = true; } } mpDraw(); };
 $('#mpNat').querySelectorAll('button').forEach(b => b.onclick = () => { if (!MP.host || MP.ready) return; MP.nat = b.dataset.nat; MP.clsH = ''; mpSave(); mpLobbySend(); mpDraw(); });
 $('#mpCopy').onclick = () => {
   const url = location.href.split('#')[0] + '#mp-' + MP.code.toLowerCase(), m = $('#mpCopyMsg');
@@ -8045,7 +8125,7 @@ function mpHostFrame(real) {
   for (const r of rockets) { const id = r.mid || (r.mid = MP.nid++); live.add(id); if (!MP.sh.has(id)) { MP.sh.set(id, 1); MP.ev.push(['sh', [id, 1, [r2(r.m.position.x), r2(r.m.position.y), r2(r.m.position.z)], [r2(r.v.x), r2(r.v.y), r2(r.v.z)], 0]]); } }
   for (const id of MP.sh.keys()) if (!live.has(id)) { MP.sh.delete(id); MP.ev.push(['she', [id]]); }
   if ((MP.sendT -= real) > 0 || !MP.up) return;
-  MP.sendT = .1;
+  MP.sendT = MP.link && MP.link.slow() ? .15 : .1; // запасним шляхом — трохи рідше
   const T = tanks.map(t => [mpId(t), t.mk || (t.kind === 'apc' ? 'sdkfz' : 'pz4'), t.team === 'g' ? 0 : 1, t.armK === 'jumbo' ? 1 : 0, t.mpSlot ?? -1, t.frSlot ?? -1, String(t.name || '').slice(0, 40),
     r2(t.g.position.x), r2(t.g.position.y), r2(t.g.position.z), r3(t.g.rotation.y), r3(t.g.rotation.x), r3(t.g.rotation.z), r3(t.turret ? t.turret.rotation.y : 0),
     Math.round(t.hp), Math.round(t.maxHp), t.alive ? 1 : 0, t.flag.visible ? [r2(t.flag.position.x), r2(t.flag.position.z)] : 0, t.line.visible && t.order ? [r2(t.order.x), r2(t.order.z)] : 0, t.hold ? 1 : 0, t.brk ? 1 : 0]);
